@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select branch — Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+  .branch-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+  .branch-card {
+    border: 1.5px solid var(--border); border-radius: 14px; padding: 16px; cursor: pointer;
+    background: var(--surface); transition: all var(--t-fast) var(--ease); text-align: left;
+  }
+  .branch-card:hover { border-color: var(--border-strong); box-shadow: var(--sh-sm); transform: translateY(-1px); }
+  .branch-card.on { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary); }
+  .branch-card .b-name { font-weight: 700; font-size: var(--fs-14); margin-top: 10px; }
+  .branch-card .b-meta { font-size: var(--fs-11); color: var(--text-3); margin-top: 3px; }
+  .branch-card .b-check { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: flex; align-items: center; justify-content: center; color: transparent; transition: all var(--t-fast); }
+  .branch-card.on .b-check { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .branch-card .b-check svg { width: 11px; height: 11px; }
+  @media (max-width: 760px) { .branch-pick { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="state-page">
+  <div class="state-card" style="width:min(680px,100%);text-align:left">
+    <div class="row gap-3" style="position:absolute;top:26px;left:30px">
+      <span class="logo-mark" style="width:30px;height:30px;border-radius:9px" id="logoMark"></span>
+      <span class="strong" style="font-size:13px;color:var(--text-2)">Platform</span>
+    </div>
+    <div class="center" style="padding-top:8px">
+      <div class="eyebrow"><span data-hi="building"></span>Signed in as Super Admin</div>
+      <div class="state-title" style="margin-top:10px">Choose your branch context</div>
+      <p class="state-desc" style="max-width:460px;margin-left:auto;margin-right:auto">Leads, people and tickets are scoped per branch. You can switch anytime from the top bar — we remember your last pick.</p>
+    </div>
+    <div class="branch-pick" id="branchGrid"></div>
+    <div class="row-between mt-6">
+      <label class="row gap-2" style="cursor:pointer">
+        <label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label>
+        <span class="small muted">Remember this choice on this device</span>
+      </label>
+      <button class="btn btn-primary btn-lg" id="continueBtn">Continue <span data-ci="arrow-right"></span></button>
+    </div>
+    <div class="state-code center">TENANT: PLATFORM · 6 LOCATIONS · ROLE: SUPER ADMIN</div>
+  </div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 15);
+document.querySelector('[data-hi]').innerHTML = I('building', 13);
+document.querySelector('[data-ci]').innerHTML = I('arrow-right', 15);
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+(function () {
+  var ics = ['mapPin', 'building', 'building-2', 'building', 'building-2', 'building'];
+  var counts = [1102, 648, 401, 214, 96];
+  var grid = document.getElementById('branchGrid');
+  Data.BRANCH_SHORT.forEach(function (b, i) {
+    var card = document.createElement('button');
+    card.className = 'branch-card' + (i === 0 ? ' on' : '');
+    card.innerHTML =
+      '<div class="row-between"><span class="kpi-ico indigo">' + I(i === 0 ? 'grid' : ics[i], 14) + '</span><span class="b-check">' + I('check', 11) + '</span></div>' +
+      '<div class="b-name">' + b + '</div>' +
+      '<div class="b-meta">' + (i === 0 ? 'Cross-branch view · ' + counts.reduce(function (a, c) { return a + c; }, 0) + ' leads' : counts[i - 1] + ' leads · 248 people share') + '</div>';
+    card.addEventListener('click', function () {
+      grid.querySelectorAll('.branch-card').forEach(function (c) { c.classList.remove('on'); });
+      card.classList.add('on');
+    });
+    grid.appendChild(card);
+  });
+  document.getElementById('continueBtn').addEventListener('click', function () {
+    var pick = document.querySelector('.branch-card.on .b-name').textContent;
+    UI.toast('Branch set: ' + pick, 'success', 'You can switch anytime from the top bar');
+    setTimeout(function () { location.href = '../lms/01-leads.html'; }, 1000);
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

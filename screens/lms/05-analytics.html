@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS · Analytics — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+
+.an-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .an-grid { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">Lead management</div></div>
+      </div>
+      <div class="sb-section-title">Pipeline</div>
+      <a class="nav-item" href="01-leads.html"><span id="n1"></span><span class="nav-label">Leads</span></a>
+      <a class="nav-item" href="02-follow-ups.html"><span id="n2"></span><span class="nav-label">Follow-ups</span><span class="nav-badge">14</span></a>
+      <a class="nav-item" href="03-assignments.html"><span id="n3"></span><span class="nav-label">Assignments</span></a>
+      <a class="nav-item" href="04-bulk-assign.html"><span id="n4"></span><span class="nav-label">Bulk assign</span></a>
+      <div class="sb-section-title">Insights</div>
+      <a class="nav-item on" href="05-analytics.html"><span id="n5"></span><span class="nav-label">Analytics</span></a>
+      <a class="nav-item" href="06-leads-history.html"><span id="n6"></span><span class="nav-label">Leads history</span></a>
+      <div class="sb-section-title">Inbox</div>
+      <a class="nav-item" href="07-whatsapp.html"><span id="n7"></span><span class="nav-label">WhatsApp</span><span class="nav-badge">7</span></a>
+      <div class="sb-section-title">People</div>
+      <a class="nav-item" href="08-team.html"><span id="n8"></span><span class="nav-label">Team</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search analytics">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill on" href="01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Analytics</div>
+          <div class="page-sub"><span>Pipeline performance · last 30 days</span><span class="sep">·</span><span class="small faint">Compared with previous period</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="sel" data-menu="menu-team"><span data-mi="users"></span><span class="lbl faint">Team&nbsp;</span><span class="val">All teams</span><span class="chev" data-chev2></span></button>
+          <button class="sel" data-menu="menu-asource"><span data-mi="globe"></span><span class="lbl faint">Source&nbsp;</span><span class="val">All sources</span><span class="chev" data-chev2></span></button>
+        </div>
+      </div>
+
+      <div class="banner info mb-4"><span data-mi="info"></span><div class="b-text">Demo analytics use seeded prototype data.</div></div>
+
+      <!-- KPI row -->
+      <div class="grid grid-kpi mb-5" style="gap:12px">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Conversion rate</span><span class="kpi-ico green" id="k1"></span></div>
+          <div class="kpi-value tnum">7.2%</div>
+          <div class="kpi-meta"><span class="delta up" id="d1"></span>+6% vs last month</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Avg response time</span><span class="kpi-ico teal" id="k2"></span></div>
+          <div class="kpi-value tnum">42m</div>
+          <div class="kpi-meta"><span class="delta down" id="d2"></span>−12m vs target</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Leads contacted</span><span class="kpi-ico blue" id="k3"></span></div>
+          <div class="kpi-value tnum">1,486</div>
+          <div class="kpi-meta">of 2,408 leads</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Visits completed</span><span class="kpi-ico purple" id="k4"></span></div>
+          <div class="kpi-value tnum">284</div>
+          <div class="kpi-meta">78% show-up rate</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Won value</span><span class="kpi-ico indigo" id="k5"></span></div>
+          <div class="kpi-value tnum">₹48.2L</div>
+          <div class="kpi-meta">173 memberships</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Stale leads &gt;7d</span><span class="kpi-ico red" id="k6"></span></div>
+          <div class="kpi-value tnum">96</div>
+          <div class="kpi-meta">needs a sweep this week</div>
+        </div>
+      </div>
+
+      <!-- Charts grid -->
+      <div class="an-grid mb-5">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="title">Leads by week</div><div class="sub">Created vs converted · W40–W47</div></div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap" id="chartLine"></div>
+            <div class="legend mt-3">
+              <span class="li"><span class="sw round" style="background:#5458E8"></span>Created</span>
+              <span class="li"><span class="sw round" style="background:#0E9F5D"></span>Converted</span>
+              <span class="li faint">Weekly totals · all branches</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div><div class="title">Source mix</div><div class="sub">Share of 2,408 total leads</div></div>
+          </div>
+          <div class="card-body">
+            <div class="row gap-6 wrap" style="align-items:center">
+              <span class="ring-meter" id="chartDonut"><span class="val tnum">2,408</span></span>
+              <div class="stack-2 grow" style="min-width:190px">
+                <div class="row-between"><span class="li small"><span class="sw round" style="background:#0E9F5D"></span>WhatsApp</span><span class="small strong tnum">487 · 20%</span></div>
+                <div class="row-between"><span class="li small"><span class="sw round" style="background:#1D7FDB"></span>Website Form</span><span class="small strong tnum">602 · 25%</span></div>
+                <div class="row-between"><span class="li small"><span class="sw round" style="background:#C77E14"></span>Referral</span><span class="small strong tnum">543 · 23%</span></div>
+                <div class="row-between"><span class="li small"><span class="sw round" style="background:#0E9384"></span>Walk-in</span><span class="small strong tnum">127 · 5%</span></div>
+                <div class="row-between"><span class="li small"><span class="sw round" style="background:#8A4FDB"></span>Instagram</span><span class="small strong tnum">231 · 10%</span></div>
+                <div class="row-between"><span class="li small"><span class="sw round" style="background:#646B7C"></span>Unknown</span><span class="small strong tnum">418 · 17%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div><div class="title">Stage funnel</div><div class="sub">Leads currently in each stage</div></div>
+            <span class="chip gray">Live</span>
+          </div>
+          <div class="card-body">
+            <div class="bar-row"><span class="bl">New</span><div class="hbar"><i style="width:54%;background:#1D7FDB"></i></div><span class="bv">386</span></div>
+            <div class="bar-row"><span class="bl">Contacting</span><div class="hbar"><i style="width:100%;background:#C77E14"></i></div><span class="bv">712</span></div>
+            <div class="bar-row"><span class="bl">Visit</span><div class="hbar"><i style="width:40%;background:#8A4FDB"></i></div><span class="bv">284</span></div>
+            <div class="bar-row"><span class="bl">Qualified</span><div class="hbar"><i style="width:28%;background:#0E9384"></i></div><span class="bv">203</span></div>
+            <div class="bar-row"><span class="bl">Converted</span><div class="hbar"><i style="width:24%;background:#0E9F5D"></i></div><span class="bv">173</span></div>
+            <div class="bar-row"><span class="bl">Unqualified</span><div class="hbar"><i style="width:36%;background:#E0383C"></i></div><span class="bv">254</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div><div class="title">Agent leaderboard</div><div class="sub">By leads handled · last 30 days</div></div>
+            <a class="link-btn" href="08-team.html">View team<span class="lb" data-lb="arrow-right"></span></a>
+          </div>
+          <div class="card-body" style="padding-top:6px">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th style="width:44px">#</th>
+                  <th>Agent</th>
+                  <th style="width:80px">Leads</th>
+                  <th style="width:96px">Converted</th>
+                  <th style="width:90px">Conv rate</th>
+                  <th style="width:100px">Trend</th>
+                </tr>
+              </thead>
+              <tbody id="lbRows"><!-- rendered by JS --></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu align-right" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Lead management</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-team" style="width:220px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All teams<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Sales — Delhi"><span data-mi="users"></span>Sales — Delhi<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Sales — NCR"><span data-mi="users"></span>Sales — NCR<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-asource" style="width:210px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All sources<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="WhatsApp"><span data-mi="whatsapp"></span>WhatsApp<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Website Form"><span data-mi="globe"></span>Website Form<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Referral"><span data-mi="users"></span>Referral<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Walk-in"><span data-mi="mapPin"></span>Walk-in<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Instagram"><span data-mi="camera"></span>Instagram<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Unknown"><span data-mi="help"></span>Unknown<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+var USER_NAME = 'Super Admin';
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('target', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml(USER_NAME, 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml(USER_NAME, 1);
+var navIcons = { n1: 'target', n2: 'phone-call', n3: 'users', n4: 'layers', n5: 'bar-chart', n6: 'history', n7: 'whatsapp', n8: 'users' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1: 'target', m2: 'grid', m3: 'kanban', m4: 'inbox', m5: 'shield', m6: 'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 13); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-chev2]').forEach(function (el) { el.innerHTML = I('chevron-down', 13); });
+document.querySelectorAll('[data-ls]').forEach(function (el) { el.innerHTML = I('search', 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('.modal [data-modal-close], .drawer [data-drawer-close]').forEach(function (el) { if (!el.innerHTML.trim()) el.innerHTML = I('x', 16); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.lms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- page icons ---------- */
+document.getElementById('k1').innerHTML = I('trending-up', 14);
+document.getElementById('k2').innerHTML = I('timer', 14);
+document.getElementById('k3').innerHTML = I('phone-call', 14);
+document.getElementById('k4').innerHTML = I('calendar-check', 14);
+document.getElementById('k5').innerHTML = I('wallet', 14);
+document.getElementById('k6').innerHTML = I('alert-triangle', 14);
+document.getElementById('d1').innerHTML = I('arrow-up-right', 10) + ' +6%';
+document.getElementById('d2').innerHTML = I('arrow-down', 10) + ' −12m';
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+
+/* ---------- scope menus: toast on change ---------- */
+['menu-team', 'menu-asource'].forEach(function (id) {
+  var m = document.getElementById(id);
+  m.addEventListener('click', function (e) {
+    if (e.target.closest('[data-menu-option]')) UI.toast('Analytics view updated', 'info', 'KPIs and charts recalculated for the new scope');
+  });
+});
+
+/* ---------- charts (Charts lives in ui.js — inject on DOMContentLoaded) ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  document.getElementById('chartLine').innerHTML = Charts.line([
+    { name: 'Created', color: '#5458E8', values: [286, 298, 275, 312, 330, 296, 308, 303] },
+    { name: 'Converted', color: '#0E9F5D', values: [18, 21, 19, 24, 22, 20, 25, 24] }
+  ], 620, 220, { xLabels: ['W40', 'W41', 'W42', 'W43', 'W44', 'W45', 'W46', 'W47'] });
+  document.getElementById('chartDonut').insertAdjacentHTML('afterbegin', Charts.donut([
+    { label: 'WhatsApp', value: 20, color: '#0E9F5D' },
+    { label: 'Website', value: 25, color: '#1D7FDB' },
+    { label: 'Referral', value: 23, color: '#C77E14' },
+    { label: 'Walk-in', value: 5, color: '#0E9384' },
+    { label: 'Instagram', value: 10, color: '#8A4FDB' },
+    { label: 'Unknown', value: 17, color: '#646B7C' }
+  ], 132, 16));
+  document.querySelectorAll('[data-spark]').forEach(function (el) {
+    el.innerHTML = Charts.spark(LEADERBOARD[el.getAttribute('data-spark')].trend, 84, 24, '#5458E8', { fill: true, dot: true });
+  });
+});
+
+/* ---------- agent leaderboard ---------- */
+var LEADERBOARD = [
+  { name: 'Arjun Mehta', leads: 312, conv: 28, trend: [22, 26, 24, 30, 28, 33, 31, 36] },
+  { name: 'Deepali Hooda', leads: 298, conv: 24, trend: [20, 24, 22, 27, 25, 29, 28, 31] },
+  { name: 'Zara Eapen', leads: 286, conv: 22, trend: [18, 21, 24, 22, 26, 24, 28, 27] },
+  { name: 'Omkar Qureshi', leads: 274, conv: 21, trend: [19, 18, 22, 21, 24, 23, 26, 25] },
+  { name: 'Chetan Ghosh', leads: 251, conv: 17, trend: [16, 18, 17, 20, 19, 21, 20, 22] },
+  { name: 'Jyoti Lamba', leads: 233, conv: 14, trend: [14, 13, 16, 15, 17, 16, 18, 17] }
+];
+document.getElementById('lbRows').innerHTML = LEADERBOARD.map(function (a, i) {
+  var rate = (a.conv / a.leads * 100).toFixed(1);
+  return '<tr><td class="small faint tnum">#' + (i + 1) + '</td>' +
+    '<td><div class="row gap-2 nowrap">' + Data.avatarHtml(a.name, 2) + '<span class="small strong">' + a.name + '</span></div></td>' +
+    '<td class="tnum small strong">' + a.leads + '</td>' +
+    '<td class="tnum small">' + a.conv + '</td>' +
+    '<td class="tnum small">' + rate + '%</td>' +
+    '<td><span data-spark="' + i + '"></span></td></tr>';
+}).join(''); /* spark svgs are injected in the DOMContentLoaded block above, once Charts (ui.js) is available */
+
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

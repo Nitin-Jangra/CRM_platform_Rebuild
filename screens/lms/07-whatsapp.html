@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS · WhatsApp inbox — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+
+.wa-grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: stretch; }
+.wa-pane { height: calc(100vh - var(--topbar-h) - 212px); min-height: 540px; display: flex; flex-direction: column; overflow: hidden; }
+.wa-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.wa-item { display: flex; gap: 10px; padding: 10px 11px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: all var(--t-fast); background: var(--surface); align-items: flex-start; }
+.wa-item:hover { border-color: var(--border-strong); box-shadow: var(--sh-xs); }
+.wa-item.on { border-color: var(--primary); background: var(--primary-soft); }
+.wa-scroll { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.wa-msg { max-width: 72%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+.wa-in { background: var(--surface-3); border-top-left-radius: 4px; }
+.wa-out { background: var(--primary-soft); color: var(--primary-text); margin-left: auto; border-top-right-radius: 4px; }
+.wa-time { font-size: 10px; opacity: 0.65; margin-top: 4px; text-align: right; }
+.wa-chip-tiny { font-size: 10px; height: 18px; padding: 0 7px; }
+@media (max-width: 1024px) {
+  .wa-grid { grid-template-columns: 1fr; }
+  .wa-pane { height: auto; min-height: 0; }
+  .wa-list { max-height: 380px; }
+  .wa-scroll { max-height: 420px; }
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">Lead management</div></div>
+      </div>
+      <div class="sb-section-title">Pipeline</div>
+      <a class="nav-item" href="01-leads.html"><span id="n1"></span><span class="nav-label">Leads</span></a>
+      <a class="nav-item" href="02-follow-ups.html"><span id="n2"></span><span class="nav-label">Follow-ups</span><span class="nav-badge">14</span></a>
+      <a class="nav-item" href="03-assignments.html"><span id="n3"></span><span class="nav-label">Assignments</span></a>
+      <a class="nav-item" href="04-bulk-assign.html"><span id="n4"></span><span class="nav-label">Bulk assign</span></a>
+      <div class="sb-section-title">Insights</div>
+      <a class="nav-item" href="05-analytics.html"><span id="n5"></span><span class="nav-label">Analytics</span></a>
+      <a class="nav-item" href="06-leads-history.html"><span id="n6"></span><span class="nav-label">Leads history</span></a>
+      <div class="sb-section-title">Inbox</div>
+      <a class="nav-item on" href="07-whatsapp.html"><span id="n7"></span><span class="nav-label">WhatsApp</span><span class="nav-badge">7</span></a>
+      <div class="sb-section-title">People</div>
+      <a class="nav-item" href="08-team.html"><span id="n8"></span><span class="nav-label">Team</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search chats or messages">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill on" href="01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">WhatsApp inbox</div>
+          <div class="page-sub"><span><strong>7 unread</strong> messages across 5 chats</span><span class="sep">·</span><span class="small faint">Business number · +91-98990-11223</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Chats synced|success|5 conversations are up to date"><span id="syncIc"></span>Sync chats</button>
+          <button class="btn btn-primary" data-toast="Broadcast composer|info|Pick leads from the pipeline to queue a broadcast"><span id="bcastIc"></span>New broadcast</button>
+        </div>
+      </div>
+
+      <div class="wa-grid">
+        <!-- LEFT: chat list -->
+        <div class="card wa-pane">
+          <div style="padding:12px 12px 10px;border-bottom:1px solid var(--border)">
+            <div class="input-wrap">
+              <span class="lead" data-ls="search"></span>
+              <input class="input sm" id="waSearch" type="text" placeholder="Search chats">
+            </div>
+            <div class="mt-3" data-chipgroup id="waPills">
+              <div class="pill-tabs" style="display:flex;width:100%">
+                <button class="pill-tab on" data-chip="all" style="flex:1;justify-content:center">All <span class="badge-count">5</span></button>
+                <button class="pill-tab" data-chip="unread" style="flex:1;justify-content:center">Unread <span class="badge-count">7</span></button>
+                <button class="pill-tab" data-chip="mine" style="flex:1;justify-content:center">Mine <span class="badge-count">2</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="wa-list" id="waList"><!-- chats injected by JS --></div>
+        </div>
+
+        <!-- RIGHT: conversation -->
+        <div class="card wa-pane">
+          <div id="waHead" style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px"></div>
+          <div class="wa-scroll" id="waMsgs"><!-- messages injected by JS --></div>
+          <div style="border-top:1px solid var(--border);padding:12px 14px;display:flex;gap:10px;align-items:center">
+            <button class="btn-icon" data-toast="Attachment picker|info|Share pricing PDFs, images or the timetable" data-bi="paperclip" data-tip="Attach"></button>
+            <input class="input grow" id="waInput" type="text" placeholder="Type a message">
+            <button class="btn btn-primary" id="waSend" data-toast="Message sent|success"><span data-bi="send"></span>Send</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu align-right" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Lead management</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+var USER_NAME = 'Super Admin';
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('target', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml(USER_NAME, 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml(USER_NAME, 1);
+var navIcons = { n1: 'target', n2: 'phone-call', n3: 'users', n4: 'layers', n5: 'bar-chart', n6: 'history', n7: 'whatsapp', n8: 'users' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1: 'target', m2: 'grid', m3: 'kanban', m4: 'inbox', m5: 'shield', m6: 'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 13); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-chev2]').forEach(function (el) { el.innerHTML = I('chevron-down', 13); });
+document.querySelectorAll('[data-ls]').forEach(function (el) { el.innerHTML = I('search', 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('.modal [data-modal-close], .drawer [data-drawer-close]').forEach(function (el) { if (!el.innerHTML.trim()) el.innerHTML = I('x', 16); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.lms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- page icons ---------- */
+document.getElementById('syncIc').innerHTML = I('refresh', 15);
+document.getElementById('bcastIc').innerHTML = I('whatsapp', 15);
+
+/* ---------- whatsapp inbox ---------- */
+Data.WHATSAPP_CHATS[4].mine = false; /* Kavya Reddy is owned by the night shift — page-local scoping */
+var stageChip = { 'New': 'blue', 'Contacting': 'amber', 'Visit scheduled': 'purple', 'Qualified': 'teal', 'Converted': 'green', 'Unqualified': 'red' };
+var leadByChat = {};
+Data.LEADS.forEach(function (l) { if (!leadByChat[l.name]) leadByChat[l.name] = l; });
+var waFilter = 'all', waQuery = '', waCurrent = 0;
+function waClean(t) { return String(t).replace(/[^\x20-\x7E\u20B9\u2013-\u2014\u2018-\u201D\u2026\u2190-\u21FF]/g, '').replace(/\s+/g, ' ').trim(); }
+function renderList() {
+  var wrap = document.getElementById('waList');
+  var chats = Data.WHATSAPP_CHATS.filter(function (c) {
+    if (waFilter === 'unread' && c.unread <= 0) return false;
+    if (waFilter === 'mine' && !c.mine) return false;
+    if (waQuery && c.name.toLowerCase().indexOf(waQuery) === -1) return false;
+    return true;
+  });
+  wrap.innerHTML = chats.length ? chats.map(function (c) {
+    var idx = Data.WHATSAPP_CHATS.indexOf(c);
+    return '<div class="wa-item' + (idx === waCurrent ? ' on' : '') + '" data-chat="' + idx + '">' +
+      Data.avatarHtml(c.name, 0) +
+      '<div class="grow" style="min-width:0">' +
+      '<div class="row-between gap-2"><span class="strong small nowrap">' + c.name + '</span><span class="small faint nowrap">' + c.time + '</span></div>' +
+      '<div class="row gap-2 mt-1"><span class="chip ' + stageChip[c.leadStage] + ' wa-chip-tiny"><span class="dot"></span>' + c.leadStage + '</span>' + (c.unread ? '<span class="badge-count" style="margin-left:auto">' + c.unread + '</span>' : '') + '</div>' +
+      '<div class="small muted truncate mt-1">' + waClean(c.last) + '</div>' +
+      '</div></div>';
+  }).join('') : '<div class="small faint center mt-4">No chats match this filter</div>';
+}
+function renderHead(c) {
+  var lead = leadByChat[c.name];
+  document.getElementById('waHead').innerHTML =
+    Data.avatarHtml(c.name, 0) +
+    '<div class="grow" style="min-width:0"><div class="row gap-2 wrap"><span class="strong">' + c.name + '</span><span class="chip ' + stageChip[c.leadStage] + '"><span class="dot"></span>' + c.leadStage + '</span></div>' +
+    '<div class="small faint mono mt-1">' + (lead ? lead.phone + ' · ' + lead.id : '+91-9000000000') + '</div></div>' +
+    '<button class="btn-icon" data-tip="Voice call" data-toast="Voice call started|info|Dialing from the business number" data-bi="phone-call"></button>' +
+    '<button class="btn-icon" data-tip="More" data-toast="Chat menu|info|Mark unread, assign agent, add note" data-bi="moreV"></button>';
+  document.querySelectorAll('#waHead [data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 14); });
+}
+function renderMsgs(c) {
+  var el = document.getElementById('waMsgs');
+  var html = '<div class="center mb-2"><span class="chip gray wa-chip-tiny">Today</span></div>';
+  html += c.msgs.map(function (m) {
+    return '<div class="wa-msg ' + (m.me ? 'wa-out' : 'wa-in') + '">' + waClean(m.text) + '<div class="wa-time">' + m.time + '</div></div>';
+  }).join('');
+  el.innerHTML = html;
+  el.scrollTop = el.scrollHeight;
+}
+function openChat(idx) {
+  waCurrent = idx;
+  var c = Data.WHATSAPP_CHATS[idx];
+  renderHead(c);
+  renderMsgs(c);
+  renderList();
+}
+document.getElementById('waList').addEventListener('click', function (e) {
+  var item = e.target.closest('[data-chat]');
+  if (item) openChat(parseInt(item.getAttribute('data-chat'), 10));
+});
+document.getElementById('waPills').addEventListener('chipchange', function (e) {
+  waFilter = e.detail.key;
+  renderList();
+});
+document.getElementById('waSearch').addEventListener('input', function () {
+  waQuery = this.value.trim().toLowerCase();
+  renderList();
+});
+document.getElementById('waSend').addEventListener('click', function () {
+  var inp = document.getElementById('waInput');
+  var txt = inp.value.trim();
+  if (!txt) return;
+  var c = Data.WHATSAPP_CHATS[waCurrent];
+  c.msgs.push({ me: true, text: txt, time: 'Just now' });
+  c.last = txt;
+  inp.value = '';
+  openChat(waCurrent);
+});
+renderList();
+openChat(0);
+
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

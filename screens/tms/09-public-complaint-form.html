@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS · Raise a complaint — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+.public-top .logo-text .brand { color: var(--text); }
+.public-top .logo-text .tagline { color: var(--text-3); }
+.trust-row { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 22px; }
+.trust-row .auth-meta-item svg { color: var(--primary-text); }
+.form-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.anon-row { display: flex; align-items: center; gap: 10px; cursor: pointer; width: fit-content; }
+.anon-row .checkbox { flex: none; }
+</style>
+</head>
+<body>
+<div class="public-shell">
+
+  <!-- ================= PUBLIC TOP ================= -->
+  <header class="public-top">
+    <div class="pt-brand">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Ticket desk</div></div>
+    </div>
+    <a class="link-btn" href="11-public-track-ticket.html">Track a ticket<span class="lb" data-lb="arrow-right"></span></a>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <div class="public-body">
+    <div class="public-card">
+
+      <div class="card card-pad">
+        <div class="row-between">
+          <div>
+            <div class="form-title">Raise a complaint</div>
+            <div class="small muted mt-2">Open to residents and guests — no sign-in needed.</div>
+          </div>
+          <span class="file-ico" style="background:var(--primary-soft);color:var(--primary-text)" data-hi="message-square"></span>
+        </div>
+
+        <div class="field mt-6">
+          <label class="label">Branch <span class="req">*</span></label>
+          <select class="select">
+            <option>HQ · Ashok Vihar</option>
+            <option>HQ · Gurgaon Sector 102</option>
+            <option>HQ · Saket</option>
+            <option>HQ · Noida Sector 62</option>
+            <option>HQ · Dwarka</option>
+          </select>
+        </div>
+
+        <div class="field mt-4">
+          <label class="label">Category <span class="req">*</span></label>
+          <select class="select">
+            <option>Housekeeping</option>
+            <option>Electrical</option>
+            <option>Plumbing</option>
+            <option>Equipment</option>
+            <option>IT &amp; Network</option>
+            <option>Security</option>
+          </select>
+        </div>
+
+        <div class="field mt-4">
+          <label class="label">Location or area <span class="hint">optional</span></label>
+          <input class="input" type="text" placeholder="e.g. Block B, 2nd floor washroom near the gym">
+        </div>
+
+        <div class="field mt-4">
+          <label class="label">Description <span class="req">*</span></label>
+          <textarea class="textarea" placeholder="What happened? Where exactly? Since when?"></textarea>
+        </div>
+
+        <div class="field-row mt-4">
+          <div class="field">
+            <label class="label">Your name <span class="req">*</span></label>
+            <input class="input" type="text" placeholder="e.g. Rohan Kapoor">
+          </div>
+          <div class="field">
+            <label class="label">Phone <span class="hint">for status SMS</span></label>
+            <input class="input mono" type="text" placeholder="+91 ·········">
+          </div>
+        </div>
+
+        <label class="anon-row mt-4">
+          <span class="checkbox"><input type="checkbox" id="anonCheck"><span class="box" data-box="check"></span></span>
+          <span class="small strong">Keep me anonymous</span>
+          <span class="small faint">name hidden from the desk team</span>
+        </label>
+
+        <div class="mt-6">
+          <button class="btn btn-primary btn-lg btn-block" data-confirm="Complaint received|Track it with TCK-2026-00031"><span data-si="send"></span>Submit complaint</button>
+          <div class="small faint center mt-3">We reply within one business day.</div>
+        </div>
+      </div>
+
+      <!-- Trust row -->
+      <div class="trust-row">
+        <div class="auth-meta-item"><span data-tr="lock"></span><span>Details stay private with the branch team</span></div>
+        <div class="auth-meta-item"><span data-tr="clock"></span><span>Every ticket is SLA-tracked</span></div>
+        <div class="auth-meta-item"><span data-tr="bell"></span><span>Status updates by SMS</span></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+document.querySelectorAll('[data-hi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-hi'), 16); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-si'), 16); });
+document.querySelectorAll('[data-tr]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tr'), 16); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+
+/* anonymous toggle clears the name field visually */
+document.getElementById('anonCheck').addEventListener('change', function () {
+  var nameField = document.querySelector('input[placeholder="e.g. Rohan Kapoor"]');
+  if (this.checked) {
+    nameField.value = '';
+    nameField.placeholder = 'Hidden — your name stays private';
+    nameField.disabled = true;
+  } else {
+    nameField.placeholder = 'e.g. Rohan Kapoor';
+    nameField.disabled = false;
+  }
+});
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

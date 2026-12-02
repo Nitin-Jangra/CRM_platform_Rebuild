@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · API tokens — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Administration</div><div class="s">Console &amp; modules</div></div>
+      </div>
+      <div class="sb-section-title">Console</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Dashboard</span></a>
+      <a class="nav-item" href="02-team.html"><span id="n2"></span><span class="nav-label">Team</span></a>
+      <a class="nav-item on" href="03-api-tokens.html"><span id="n3"></span><span class="nav-label">API tokens</span></a>
+      <a class="nav-item" href="04-leave-admin.html"><span id="n4"></span><span class="nav-label">Leave admin</span></a>
+      <a class="nav-item" href="05-attendance-admin.html"><span id="n5"></span><span class="nav-label">Attendance admin</span></a>
+      <div class="sb-section-title">Modules</div>
+      <a class="nav-item" href="06-email-and-whatsapp.html"><span id="n6"></span><span class="nav-label">Email &amp; WhatsApp</span></a>
+      <a class="nav-item" href="07-tasks-admin.html"><span id="n7"></span><span class="nav-label">Tasks admin</span></a>
+      <a class="nav-item" href="08-tms-admin.html"><span id="n8"></span><span class="nav-label">TMS admin</span></a>
+      <a class="nav-item" href="09-branding.html"><span id="n9"></span><span class="nav-label">Branding</span></a>
+      <a class="nav-item" href="10-login.html"><span id="n10"></span><span class="nav-label">Login config</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search tokens by name or owner" data-table-search="toktable">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">API tokens</div>
+          <div class="page-sub"><span>Programmatic access for integrations</span><span class="sep">·</span><span class="small faint">Scoped, expiring, revocable</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" data-modal-open="modal-token"><span id="gtIc"></span>Generate token</button>
+        </div>
+      </div>
+
+      <!-- Expiry warning -->
+      <div class="banner warn mb-4">
+        <span data-bi="alert-triangle"></span>
+        <div class="grow"><span class="b-title">lms-webhook-prod expires in 7 days — rotate before 7 Dec</span><div class="b-text">The LMS webhook integration will stop receiving lead events once this token lapses.</div></div>
+        <button class="btn btn-soft btn-sm banner-x" data-toast="Rotation started|info|New secret queued · old token stays valid until 7 Dec">Rotate now</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="dtable" data-table="toktable" data-page-size="9" data-empty="tok-empty">
+            <thead>
+              <tr>
+                <th data-sort="name">Token name <span class="sort-ic" data-si="1"></span></th>
+                <th style="width:170px">Scopes</th>
+                <th style="width:170px">Created by</th>
+                <th data-sort="created" style="width:120px">Created <span class="sort-ic" data-si="2"></span></th>
+                <th style="width:120px">Last used</th>
+                <th style="width:210px">Expiry</th>
+                <th style="width:96px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row data-search="lms-webhook-prod nitin read write" data-sort-name="lms-webhook-prod" data-sort-created="20260812">
+                <td><span class="strong mono">lms-webhook-prod</span></td>
+                <td><div class="row gap-1 wrap"><span class="chip gray small-chip">read</span><span class="chip indigo small-chip">write</span></div></td>
+                <td><div class="row gap-2 nowrap" data-av="Nitin"></div></td>
+                <td class="small tnum muted">12/08/2026</td>
+                <td class="small muted">2h ago</td>
+                <td><div class="row gap-2 nowrap"><span class="small tnum muted">07/12/2026</span><span class="chip amber"><span class="dot"></span>Expiring</span></div></td>
+                <td><div class="row-actions">
+                  <button class="btn-icon sm" data-tip="Copy token" data-toast="Token copied|success|lms-webhook-prod copied to clipboard"><span data-ti="copy"></span></button>
+                  <button class="btn-icon sm" data-tip="Revoke" data-confirm="Token revoked|lms-webhook-prod disabled"><span data-ti="trash"></span></button>
+                </div></td>
+              </tr>
+              <tr data-row data-search="zapier-outbound sana sheikh write" data-sort-name="zapier-outbound" data-sort-created="20260903">
+                <td><span class="strong mono">zapier-outbound</span></td>
+                <td><div class="row gap-1 wrap"><span class="chip indigo small-chip">write</span></div></td>
+                <td><div class="row gap-2 nowrap" data-av="Sana Sheikh"></div></td>
+                <td class="small tnum muted">03/09/2026</td>
+                <td class="small muted">1d ago</td>
+                <td><div class="row gap-2 nowrap"><span class="small tnum muted">03/03/2027</span><span class="chip green"><span class="dot"></span>Active</span></div></td>
+                <td><div class="row-actions">
+                  <button class="btn-icon sm" data-tip="Copy token" data-toast="Token copied|success|zapier-outbound copied to clipboard"><span data-ti="copy"></span></button>
+                  <button class="btn-icon sm" data-tip="Revoke" data-confirm="Token revoked|zapier-outbound disabled"><span data-ti="trash"></span></button>
+                </div></td>
+              </tr>
+              <tr data-row data-search="bi-sync-nightly super admin read" data-sort-name="bi-sync-nightly" data-sort-created="20261018">
+                <td><span class="strong mono">bi-sync-nightly</span></td>
+                <td><div class="row gap-1 wrap"><span class="chip gray small-chip">read</span></div></td>
+                <td><div class="row gap-2 nowrap" data-av="Super Admin"></div></td>
+                <td class="small tnum muted">18/10/2026</td>
+                <td class="small muted">9h ago</td>
+                <td><div class="row gap-2 nowrap"><span class="small tnum muted">16/01/2027</span><span class="chip green"><span class="dot"></span>Active</span></div></td>
+                <td><div class="row-actions">
+                  <button class="btn-icon sm" data-tip="Copy token" data-toast="Token copied|success|bi-sync-nightly copied to clipboard"><span data-ti="copy"></span></button>
+                  <button class="btn-icon sm" data-tip="Revoke" data-confirm="Token revoked|bi-sync-nightly disabled"><span data-ti="trash"></span></button>
+                </div></td>
+              </tr>
+              <tr data-row data-search="kiosk-face-match ravi dutta read write" data-sort-name="kiosk-face-match" data-sort-created="20261022">
+                <td><span class="strong mono">kiosk-face-match</span></td>
+                <td><div class="row gap-1 wrap"><span class="chip gray small-chip">read</span><span class="chip indigo small-chip">write</span></div></td>
+                <td><div class="row gap-2 nowrap" data-av="Ravi Dutta"></div></td>
+                <td class="small tnum muted">22/10/2026</td>
+                <td class="small muted">4m ago</td>
+                <td><div class="row gap-2 nowrap"><span class="small tnum muted">20/01/2027</span><span class="chip green"><span class="dot"></span>Active</span></div></td>
+                <td><div class="row-actions">
+                  <button class="btn-icon sm" data-tip="Copy token" data-toast="Token copied|success|kiosk-face-match copied to clipboard"><span data-ti="copy"></span></button>
+                  <button class="btn-icon sm" data-tip="Revoke" data-confirm="Token revoked|kiosk-face-match disabled"><span data-ti="trash"></span></button>
+                </div></td>
+              </tr>
+              <tr data-row data-search="hrms-payroll-export preeti sabharwal read" data-sort-name="hrms-payroll-export" data-sort-created="20261105">
+                <td><span class="strong mono">hrms-payroll-export</span></td>
+                <td><div class="row gap-1 wrap"><span class="chip gray small-chip">read</span></div></td>
+                <td><div class="row gap-2 nowrap" data-av="Preeti Sabharwal"></div></td>
+                <td class="small tnum muted">05/11/2026</td>
+                <td class="small tnum muted">26/11/2026</td>
+                <td><div class="row gap-2 nowrap"><span class="small tnum muted">05/12/2026</span><span class="chip amber"><span class="dot"></span>Expiring</span></div></td>
+                <td><div class="row-actions">
+                  <button class="btn-icon sm" data-tip="Copy token" data-toast="Token copied|success|hrms-payroll-export copied to clipboard"><span data-ti="copy"></span></button>
+                  <button class="btn-icon sm" data-tip="Revoke" data-confirm="Token revoked|hrms-payroll-export disabled"><span data-ti="trash"></span></button>
+                </div></td>
+              </tr>
+              <tr data-row data-search="whatsapp-broadcast-old nitin write revoked" data-sort-name="whatsapp-broadcast-old" data-sort-created="20260314">
+                <td><span class="strong mono">whatsapp-broadcast-old</span></td>
+                <td><div class="row gap-1 wrap"><span class="chip indigo small-chip">write</span></div></td>
+                <td><div class="row gap-2 nowrap" data-av="Nitin"></div></td>
+                <td class="small tnum muted">14/03/2026</td>
+                <td class="small muted">—</td>
+                <td><div class="row gap-2 nowrap"><span class="small tnum muted">02/10/2026</span><span class="chip gray"><span class="dot"></span>Revoked</span></div></td>
+                <td><div class="row-actions">
+                  <button class="btn-icon sm" data-tip="Copy token" data-toast="Nothing to copy|info|This token was revoked on 2 Oct 2026"><span data-ti="copy"></span></button>
+                  <button class="btn-icon sm" data-tip="Delete" data-confirm="Token deleted|whatsapp-broadcast-old removed from audit"><span data-ti="trash"></span></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty hidden" id="tok-empty">
+          <div class="art indigo" data-art="key"></div>
+          <div class="t">No tokens match your search</div>
+          <div class="s">Search by token name or the person who created it.</div>
+        </div>
+        <div class="pager" data-pager="toktable">
+          <span class="info">—</span>
+          <div class="pages"></div>
+        </div>
+      </div>
+
+      <div class="note mt-4"><span data-ni="info"></span><span class="small muted">Tokens are shown once at creation. Scope chips follow least-privilege: prefer <span class="mono">read</span> unless an integration writes back into the platform.</span></div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs" data-align="right">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Administration</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: GENERATE TOKEN ================= -->
+  <div class="modal" id="modal-token">
+    <div class="modal-head">
+      <div><div class="modal-title">Generate API token</div><div class="modal-sub">The secret is shown once — store it in your integration secrets vault.</div></div>
+      <button class="btn-icon" data-modal-close data-x></button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label class="label">Token name <span class="req">*</span></label><input class="input mono" placeholder="e.g. powerbi-monthly-sync"></div>
+      <div class="field mt-4"><label class="label">Scopes</label>
+        <div class="row gap-4 wrap">
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small mono">read:leads</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small mono">write:leads</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small mono">read:hrms</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small mono">write:hrms</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small mono">read:tickets</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small mono">write:tickets</span></label>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Expiry</label>
+          <select class="select"><option>30 days</option><option>60 days</option><option>90 days</option></select>
+        </div>
+        <div class="field"><label class="label">IP allowlist <span class="hint">optional</span></label><input class="input mono" placeholder="203.0.113.0/24"></div>
+      </div>
+      <div class="banner info mt-4">
+        <span data-bi="info"></span>
+        <div><span class="b-title">Least privilege</span><div class="b-text">Start with read scopes. Every call is logged to the audit trail with the token name attached.</div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Signed as Super Admin</span>
+      <div class="actions"><button class="btn btn-ghost" data-modal-close>Cancel</button><button class="btn btn-primary" data-confirm="Token generated|Copy it now — it will not be shown again">Generate token</button></div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('shield', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('gtIc').innerHTML = I('key', 15);
+var navIcons = { n1:'grid', n2:'users', n3:'key', n4:'plane', n5:'timer', n6:'mail', n7:'kanban', n8:'inbox', n9:'palette', n10:'lock' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-ti]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ti'), 14); });
+document.querySelectorAll('[data-av]').forEach(function (el) {
+  var n = el.getAttribute('data-av');
+  el.innerHTML = Data.avatarHtml(n, 0) + '<span class="small strong">' + n + '</span>';
+});
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+document.querySelectorAll('[data-ni]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ni'), 14); });
+document.querySelectorAll('[data-x]').forEach(function (el) { el.innerHTML = I('x', 16); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'], purple: ['var(--purple-bg)', 'var(--purple-text)'] };
+  Data.NOTIFICATIONS.admin.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.small-chip { font-size: 11px; padding: 2px 8px; }
+</style>
+</body>
+</html>

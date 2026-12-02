@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Email &amp; WhatsApp — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Administration</div><div class="s">Console &amp; modules</div></div>
+      </div>
+      <div class="sb-section-title">Console</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Dashboard</span></a>
+      <a class="nav-item" href="02-team.html"><span id="n2"></span><span class="nav-label">Team</span></a>
+      <a class="nav-item" href="03-api-tokens.html"><span id="n3"></span><span class="nav-label">API tokens</span></a>
+      <a class="nav-item" href="04-leave-admin.html"><span id="n4"></span><span class="nav-label">Leave admin</span></a>
+      <a class="nav-item" href="05-attendance-admin.html"><span id="n5"></span><span class="nav-label">Attendance admin</span></a>
+      <div class="sb-section-title">Modules</div>
+      <a class="nav-item on" href="06-email-and-whatsapp.html"><span id="n6"></span><span class="nav-label">Email &amp; WhatsApp</span></a>
+      <a class="nav-item" href="07-tasks-admin.html"><span id="n7"></span><span class="nav-label">Tasks admin</span></a>
+      <a class="nav-item" href="08-tms-admin.html"><span id="n8"></span><span class="nav-label">TMS admin</span></a>
+      <a class="nav-item" href="09-branding.html"><span id="n9"></span><span class="nav-label">Branding</span></a>
+      <a class="nav-item" href="10-login.html"><span id="n10"></span><span class="nav-label">Login config</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search templates or channel settings">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Email &amp; WhatsApp</div>
+          <div class="page-sub"><span>Outbound channels</span><span class="sep">·</span><span class="small faint">Transactional mail + lead broadcasts</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Diagnostics passed|success|SMTP handshake OK · WABA token valid for 84 days"><span id="dgIc"></span>Run diagnostics</button>
+          <button class="btn btn-primary" data-toast="Template draft opened|info|Start from a blank or copy an approved template"><span id="atIc"></span>Add template</button>
+        </div>
+      </div>
+
+      <!-- Rate limit banner -->
+      <div class="banner info mb-4">
+        <span data-bi="whatsapp"></span>
+        <div><span class="b-title">Broadcast rate limit</span><div class="b-text">WhatsApp broadcasts to leads are rate-limited to 250/day per number. Queue drains in order of lead temperature.</div></div>
+      </div>
+
+      <!-- 2 channel cards -->
+      <div class="ch-grid">
+
+        <!-- Email card -->
+        <div class="card">
+          <div class="card-header"><div><div class="title">Email</div><div class="sub">SMTP transactional channel</div></div><span class="chip green"><span class="dot pulse"></span>Connected</span></div>
+          <div class="card-body">
+            <dl class="dl" style="grid-template-columns:110px 1fr">
+              <dt>SMTP host</dt><dd class="mono">smtp.company.com</dd>
+              <dt>Port</dt><dd class="tnum">587</dd>
+              <dt>From name</dt><dd>Platform</dd>
+              <dt>From email</dt><dd class="mono">no-reply@company.com</dd>
+            </dl>
+            <hr>
+            <div class="row gap-2 wrap">
+              <button class="btn btn-secondary" data-toast="Test email sent|success|Delivered to super.admin@company.com in 1.4s"><span id="teIc"></span>Send test email</button>
+              <button class="btn btn-ghost" data-toast="SMTP credentials rotated|info|New password shared with IT vault">Rotate credentials</button>
+            </div>
+            <div class="note mt-4" style="padding:10px 12px"><span data-ni="mail"></span><span class="small muted">1,284 emails sent in the last 7 days · 99.2% delivered · 0 bounced.</span></div>
+          </div>
+        </div>
+
+        <!-- WhatsApp card -->
+        <div class="card">
+          <div class="card-header"><div><div class="title">WhatsApp</div><div class="sub">Broadcasts and lead conversations</div></div><span class="chip blue"><span class="dot"></span>Meta Cloud API</span></div>
+          <div class="card-body">
+            <dl class="dl" style="grid-template-columns:130px 1fr">
+              <dt>WABA ID</dt><dd class="mono">1029384756102938</dd>
+              <dt>Phone number</dt><dd class="mono">+91-98xxxxxx21</dd>
+              <dt>Template count</dt><dd class="tnum">12</dd>
+              <dt>Quality rating</dt><dd><span class="chip green"><span class="dot"></span>High</span></dd>
+            </dl>
+            <hr>
+            <div class="overline mb-3">Message templates</div>
+            <div class="stack-2">
+              <div class="file-row">
+                <span class="kpi-ico green" style="width:34px;height:34px" data-ki="whatsapp"></span>
+                <div class="grow"><div class="strong mono small">lead_followup_v2</div><div class="tiny faint">Body uses 2 variables · last edited 18 Nov</div></div>
+                <span class="chip gray">en</span>
+                <span class="chip green"><span class="dot"></span>Approved</span>
+                <button class="btn-icon sm" data-tip="Preview" data-toast="Template preview|info|lead_followup_v2 — opens in Meta template manager"><span data-ti="eye"></span></button>
+              </div>
+              <div class="file-row">
+                <span class="kpi-ico amber" style="width:34px;height:34px" data-ki="whatsapp"></span>
+                <div class="grow"><div class="strong mono small">class_reminder_hi</div><div class="tiny faint">Hindi · 24h session reminder · last edited 2 Nov</div></div>
+                <span class="chip gray">hi</span>
+                <span class="chip amber"><span class="dot"></span>Pending</span>
+                <button class="btn-icon sm" data-tip="Preview" data-toast="Template preview|info|class_reminder_hi — awaiting Meta review since 28 Nov"><span data-ti="eye"></span></button>
+              </div>
+              <div class="file-row">
+                <span class="kpi-ico green" style="width:34px;height:34px" data-ki="whatsapp"></span>
+                <div class="grow"><div class="strong mono small">payment_receipt</div><div class="tiny faint">Invoice link variable · last edited 9 Oct</div></div>
+                <span class="chip gray">en</span>
+                <span class="chip green"><span class="dot"></span>Approved</span>
+                <button class="btn-icon sm" data-tip="Preview" data-toast="Template preview|info|payment_receipt — sent after every successful invoice"><span data-ti="eye"></span></button>
+              </div>
+              <div class="file-row">
+                <span class="kpi-ico green" style="width:34px;height:34px" data-ki="whatsapp"></span>
+                <div class="grow"><div class="strong mono small">otp_verification</div><div class="tiny faint">Zero variables · managed automatically</div></div>
+                <span class="chip gray">en</span>
+                <span class="chip green"><span class="dot"></span>Approved</span>
+                <button class="btn-icon sm" data-tip="Preview" data-toast="Template preview|info|otp_verification — 6-digit code, 5 min validity"><span data-ti="eye"></span></button>
+              </div>
+            </div>
+            <button class="btn btn-secondary mt-4" data-toast="Template manager|info|12 templates · 11 approved, 1 pending review">Manage templates</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs" data-align="right">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Administration</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('shield', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('dgIc').innerHTML = I('pulse', 15);
+document.getElementById('atIc').innerHTML = I('plus', 15);
+document.getElementById('teIc').innerHTML = I('send', 14);
+var navIcons = { n1:'grid', n2:'users', n3:'key', n4:'plane', n5:'timer', n6:'mail', n7:'kanban', n8:'inbox', n9:'palette', n10:'lock' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-ki]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ki'), 15); });
+document.querySelectorAll('[data-ti]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ti'), 14); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+document.querySelectorAll('[data-ni]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ni'), 14); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'], purple: ['var(--purple-bg)', 'var(--purple-text)'] };
+  Data.NOTIFICATIONS.admin.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.ch-grid { display:grid; grid-template-columns:1fr 1.35fr; gap:16px; align-items:start; }
+@media (max-width:1024px) { .ch-grid { grid-template-columns:1fr; } }
+</style>
+</body>
+</html>

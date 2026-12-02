@@ -1,0 +1,100 @@
+/* ============================================================
+   PLATFORM REDESIGN — DESIGN TOKENS
+   Modern SaaS premium · light theme · indigo accent
+   ============================================================ */
+
+:root {
+  /* ---- Palette: neutrals ------------------------------------ */
+  --bg:            #F4F5F8;   /* app canvas */
+  --surface:       #FFFFFF;   /* cards, tables */
+  --surface-2:     #FAFBFD;   /* subtle panels, table header */
+  --surface-3:     #F0F2F6;   /* hovers on light */
+  --overlay:       rgba(22, 25, 34, 0.46);
+
+  --sidebar-bg:    #16181D;
+  --sidebar-grad:  linear-gradient(180deg, #191B21 0%, #131519 100%);
+  --sidebar-text:  #9BA1AD;
+  --sidebar-text-strong: #F0F2F6;
+  --sidebar-hover: rgba(255, 255, 255, 0.055);
+  --sidebar-active-bg: rgba(99, 102, 241, 0.20);
+  --sidebar-active-line: #7B7FF2;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+
+  --border:        #E5E7EE;
+  --border-strong: #D4D7E0;
+  --border-dark:   rgba(255, 255, 255, 0.10);
+
+  --text:          #171A21;   /* primary */
+  --text-2:        #4B5160;   /* secondary */
+  --text-3:        #8C92A1;   /* faint / placeholder */
+  --text-invert:   #FFFFFF;
+
+  /* ---- Palette: brand indigo --------------------------------- */
+  --primary:       #5458E8;
+  --primary-hover: #4246D6;
+  --primary-down:  #3438BC;
+  --primary-soft:  #EEEFFC;   /* tinted bg */
+  --primary-soft-2:#DFE1F9;
+  --primary-ring:  rgba(84, 88, 232, 0.28);
+  --primary-text:  #4044CE;   /* links, emphasized */
+  --on-primary:    #FFFFFF;
+
+  --indigo-300:    #A5A9F6;
+  --indigo-400:    #7B80F3;
+
+  /* ---- Status hues ------------------------------------------- */
+  --green:         #0E9F5D;  --green-bg:   #E4F6EC;  --green-text:  #0B7A48;
+  --amber:         #C77E14;  --amber-bg:   #FCF2E1;  --amber-text:  #9A610D;
+  --red:           #E0383C;  --red-bg:     #FDEAEA;  --red-text:    #C22A2E;
+  --blue:          #1D7FDB;  --blue-bg:    #E7F1FC;  --blue-text:   #1663AB;
+  --purple:        #8A4FDB;  --purple-bg:  #F2EAFB;  --purple-text: #6E3AB8;
+  --teal:          #0E9384;  --teal-bg:    #E3F5F2;  --teal-text:   #0B7568;
+  --gray:          #646B7C;  --gray-bg:    #EDF0F4;  --gray-text:   #545B6B;
+  --pink:          #D6437C;  --pink-bg:    #FCE9F1;  --pink-text:   #B23365;
+
+  /* ---- Typography --------------------------------------------- */
+  --font: 'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-11: 11px;   /* overline, micro */
+  --fs-12: 12px;   /* dense, captions */
+  --fs-13: 13px;   /* default body */
+  --fs-14: 14px;   /* emphasized body, input */
+  --fs-15: 15px;
+  --fs-16: 16px;   /* card titles */
+  --fs-18: 18px;
+  --fs-20: 20px;   /* page title */
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;   /* hero numbers, auth */
+
+  /* ---- Spacing (4px grid) ------------------------------------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px;
+
+  /* ---- Radii --------------------------------------------------- */
+  --r-sm: 6px;
+  --r-md: 9px;
+  --r-lg: 13px;
+  --r-xl: 17px;
+  --r-pill: 999px;
+
+  /* ---- Shadows -------------------------------------------------- */
+  --sh-xs: 0 1px 2px rgba(18, 22, 33, 0.05);
+  --sh-sm: 0 1px 2px rgba(18, 22, 33, 0.05), 0 1px 3px rgba(18, 22, 33, 0.06);
+  --sh-md: 0 2px 4px rgba(18, 22, 33, 0.04), 0 6px 16px rgba(18, 22, 33, 0.08);
+  --sh-lg: 0 4px 10px rgba(18, 22, 33, 0.07), 0 18px 44px rgba(18, 22, 33, 0.16);
+  --sh-focus: 0 0 0 3px var(--primary-ring);
+
+  /* ---- Metrics --------------------------------------------------- */
+  --sidebar-w: 250px;
+  --sidebar-w-collapsed: 66px;
+  --topbar-h: 58px;
+  --content-max: 1440px;
+
+  /* ---- Motion ---------------------------------------------------- */
+  --ease: cubic-bezier(0.30, 0.7, 0.40, 1);
+  --t-fast: 140ms;
+  --t-med: 220ms;
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Attendance — sales rep — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR (Me only) ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item on" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Rahul Bhatt</span><span class="u-role">Sales rep</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Attendance</div>
+          <div class="page-sub">November 2026 · personal · general shift 9a–6p</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-modal-open="modal-reg"><span id="editIc"></span>Regularize a punch</button>
+          <button class="btn btn-primary" data-toast="Punch recorded via mobile GPS|success|Location: HQ · Ashok Vihar (14m accuracy)"><span id="pinIc"></span>Punch from mobile</button>
+        </div>
+      </div>
+
+      <!-- Check-in hero -->
+      <div class="card card-pad mb-4" data-checkin-card style="background:linear-gradient(135deg,#5458E8 0%,#4548C9 60%,#3A3DB8 100%);border:0;color:#fff;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.08)"></div>
+        <div style="position:absolute;bottom:-80px;left:30%;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05)"></div>
+        <div class="row-between" style="position:relative">
+          <div>
+            <div class="row gap-2 mb-3">
+              <span class="chip" style="background:rgba(255,255,255,0.18);color:#fff">Today · 30 Nov</span>
+              <span class="chip" style="background:rgba(255,255,255,0.14);color:#E4E6FF" data-live-badge><span class="dot pulse"></span>Not marked yet</span>
+            </div>
+            <div class="row gap-6 wrap mt-4">
+              <div><div class="overline" style="color:#C3C5F5">Working time</div><div class="mono" style="font-size:26px;font-weight:700;margin-top:4px" data-timer data-timer-seconds="0">00:00:00</div></div>
+              <div><div class="overline" style="color:#C3C5F5">In</div><div class="strong tnum" style="font-size:15px;margin-top:6px">—</div></div>
+              <div><div class="overline" style="color:#C3C5F5">Out</div><div class="strong tnum" style="font-size:15px;margin-top:6px">—</div></div>
+              <div><div class="overline" style="color:#C3C5F5">Device</div><div class="strong" style="font-size:15px;margin-top:6px">Mobile GPS</div></div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="mono" style="font-size:15px;color:#D8DAFF" data-clock>01:34:51 PM</div>
+            <button class="btn btn-white btn-lg mt-3" data-checkin style="min-width:150px"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="grid grid-kpi mb-5" style="gap:12px">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Present</span><span class="kpi-ico green" id="k1"></span></div>
+          <div class="kpi-value tnum">21</div>
+          <div class="kpi-meta">days this month</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Late</span><span class="kpi-ico amber" id="k2"></span></div>
+          <div class="kpi-value tnum">2</div>
+          <div class="kpi-meta">after 9:40 AM grace</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Avg hours</span><span class="kpi-ico blue" id="k3"></span></div>
+          <div class="kpi-value tnum">8h 12m</div>
+          <div class="kpi-meta">per working day</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Overtime</span><span class="kpi-ico purple" id="k4"></span></div>
+          <div class="kpi-value tnum">4.5h</div>
+          <div class="kpi-meta">this month · paid at 1.5x</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="att-tabs">
+        <button class="tab on" data-tab="log">Punch log</button>
+        <button class="tab" data-tab="slots">Slot log</button>
+      </div>
+
+      <!-- Pane: punch log -->
+      <div data-pane="att-tabs" data-pane-key="log">
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="dtable" data-table="punch" data-page-size="6">
+              <thead>
+                <tr>
+                  <th data-sort="date" style="width:110px">Date <span class="sort-ic" data-si="1"></span></th>
+                  <th style="width:110px">Punch in</th>
+                  <th style="width:110px">Punch out</th>
+                  <th style="width:150px">Status</th>
+                  <th style="width:80px">Code</th>
+                  <th style="width:170px">Device</th>
+                  <th style="width:80px"></th>
+                </tr>
+              </thead>
+              <tbody id="punchRows"><!-- rendered by JS --></tbody>
+            </table>
+          </div>
+          <div class="pager" data-pager="punch">
+            <span class="info">—</span>
+            <div class="pages"></div>
+          </div>
+        </div>
+        <div class="small faint mt-3">Half days and missed punches can be regularized — Deepali Hooda approves within one working day.</div>
+      </div>
+
+      <!-- Pane: slot log -->
+      <div data-pane="att-tabs" data-pane-key="slots" class="hidden">
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th>Slot</th>
+                  <th style="width:150px">Days</th>
+                  <th style="width:170px">Punch window</th>
+                  <th style="width:140px">Status</th>
+                  <th style="width:220px">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="row gap-3"><span class="kpi-ico indigo" style="width:32px;height:32px" data-sl="timer"></span><span class="cell-main">General · 9a–6p</span></div></td>
+                  <td class="small tnum">Mon – Fri</td>
+                  <td class="small tnum">8:30a – 10:00a</td>
+                  <td><span class="chip green"><span class="dot"></span>Active</span></td>
+                  <td class="small muted">Assigned by Deepali Hooda</td>
+                </tr>
+                <tr>
+                  <td><div class="row gap-3"><span class="kpi-ico teal" style="width:32px;height:32px" data-sl="mapPin"></span><span class="cell-main">Field visits · flexible</span></div></td>
+                  <td class="small tnum">Tue / Thu</td>
+                  <td class="small tnum">9:00a – 11:00a</td>
+                  <td><span class="chip green"><span class="dot"></span>Active</span></td>
+                  <td class="small muted">Sales policy v3 · Nov 2026</td>
+                </tr>
+                <tr>
+                  <td><div class="row gap-3"><span class="kpi-ico amber" style="width:32px;height:32px" data-sl="calendar"></span><span class="cell-main">Saturday support</span></div></td>
+                  <td class="small tnum">Sat · 1st / 3rd</td>
+                  <td class="small tnum">9:00a – 1:00p</td>
+                  <td><span class="chip gray"><span class="dot"></span>Opted out</span></td>
+                  <td class="small muted">Self opted out · 12 Nov</td>
+                </tr>
+                <tr>
+                  <td><div class="row gap-3"><span class="kpi-ico blue" style="width:32px;height:32px" data-sl="sunset"></span><span class="cell-main">Late shift cover</span></div></td>
+                  <td class="small tnum">As rostered</td>
+                  <td class="small tnum">2:00p – 10:00p</td>
+                  <td><span class="chip blue"><span class="dot"></span>Available</span></td>
+                  <td class="small muted">Request via roster planner</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="small faint mt-3">Slots drive the punch grace window — a punch counts as on-time inside the slot window.</div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Rahul Bhatt</div><div class="s">rahul.bhatt@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='90-role-sales-rep-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: REGULARIZE ================= -->
+  <div class="modal" id="modal-reg">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Request regularization</div>
+        <div class="modal-sub">Fix a missed or wrong punch — Deepali Hooda approves within one working day.</div>
+      </div>
+      <button class="btn-icon" data-modal-close id="mclose1"></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Date <span class="req">*</span></label><input class="input" type="date" value="2026-11-26"></div>
+        <div class="field"><label class="label">Issue <span class="req">*</span></label>
+          <select class="select"><option>Missed punch out</option><option>Missed punch in</option><option>Missed both punches</option><option>Wrong time recorded</option></select>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Correct punch in</label><input class="input tnum" type="time" value="10:22"></div>
+        <div class="field"><label class="label">Correct punch out</label><input class="input tnum" type="time" value="18:04"></div>
+      </div>
+      <div class="field mt-4"><label class="label">Reason <span class="req">*</span></label><textarea class="textarea" placeholder="e.g. Client visit at Dwarka — kiosk punch missed on return.">Client meeting ran long; forgot the kiosk punch-out at HQ.</textarea></div>
+      <div class="small faint mt-3">Requests raised within 7 days are auto-approved if no shift clash is detected.</div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Approver: Deepali Hooda · Sales manager</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Regularization submitted|Sent to Deepali Hooda for approval">Submit request</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Rahul Bhatt', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Rahul Bhatt', 1);
+document.getElementById('editIc').innerHTML = I('pencil-line', 15);
+document.getElementById('pinIc').innerHTML = I('mapPin', 15);
+document.getElementById('mclose1').innerHTML = I('x', 16);
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-sl]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-sl'), 14); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+var navIcons = { n1:'grid', n2:'timer', n3:'plane', n4:'wallet', n5:'folder', n6:'user' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.getElementById('k1').innerHTML = I('check-circle', 14);
+document.getElementById('k2').innerHTML = I('clock', 14);
+document.getElementById('k3').innerHTML = I('timer', 14);
+document.getElementById('k4').innerHTML = I('trending-up', 14);
+var cb = document.querySelector('[data-checkin]');
+if (cb) cb.innerHTML = I('play', 15) + ' Check in';
+
+/* notifications */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* punch log — Rahul Bhatt, November 2026 (row 4 matches Data.PUNCH_LOG) */
+(function () {
+  var statusChip = { 'Present': 'green', 'Late': 'amber', 'Half day': 'blue', 'Weekly off': 'gray', 'Holiday': 'gray' };
+  var rows = [
+    { date: '30 Nov 2026', in: '09:47', out: null, status: 'Present', code: 'P', device: 'Mobile GPS', reg: false },
+    { date: '28 Nov 2026', in: null, out: null, status: 'Weekly off', code: 'WO', device: '—', reg: false },
+    { date: '27 Nov 2026', in: '09:58', out: '18:06', status: 'Present', code: 'P', device: 'Mobile GPS', reg: false },
+    { date: '26 Nov 2026', in: '10:22', out: null, status: 'Half day', code: 'HD', device: 'Kiosk · Main gate', reg: true },
+    { date: '25 Nov 2026', in: '09:41', out: '18:12', status: 'Late', code: 'PS', device: 'Mobile GPS', reg: false },
+    { date: '24 Nov 2026', in: null, out: null, status: 'Holiday', code: 'H', device: '—', reg: false }
+  ];
+  document.getElementById('punchRows').innerHTML = rows.map(function (r) {
+    var action = r.reg
+      ? '<button class="btn-icon sm" data-tip="Regularize" data-modal-open="modal-reg">' + I('pencil-line', 14) + '</button>'
+      : '<button class="btn-icon sm" data-tip="Details" data-toast="Punch details|info|' + r.date + ' · ' + r.status + ' · device ' + r.device + '">' + I('eye', 14) + '</button>';
+    return '<tr data-row data-date="2026-11-' + r.date.slice(0, 2) + '" data-sort-date="' + r.date.slice(0, 2) + '"' +
+      ' data-search="' + (r.date + ' ' + r.status + ' ' + r.code + ' ' + r.device).toLowerCase() + '">' +
+      '<td class="small strong tnum">' + r.date + '</td>' +
+      '<td class="small tnum muted">' + (r.in || '—') + '</td>' +
+      '<td class="small tnum muted">' + (r.out || '—') + '</td>' +
+      '<td><span class="chip ' + statusChip[r.status] + '"><span class="dot"></span>' + r.status + '</span></td>' +
+      '<td><span class="chip outline mono">' + r.code + '</span></td>' +
+      '<td class="small muted">' + r.device + '</td>' +
+      '<td><div class="row-actions">' + action + '</div></td></tr>';
+  }).join('');
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

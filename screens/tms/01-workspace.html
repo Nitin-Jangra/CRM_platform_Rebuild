@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS · Workspace — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">Ticket desk</div></div>
+      </div>
+      <div class="sb-section-title">Desk</div>
+      <a class="nav-item on" href="01-workspace.html"><span id="n1"></span><span class="nav-label">Workspace</span></a>
+      <a class="nav-item" href="02-tickets.html"><span id="n2"></span><span class="nav-label">Tickets</span><span class="nav-badge">21</span></a>
+      <a class="nav-item" href="04-reports.html"><span id="n3"></span><span class="nav-label">Reports</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search tickets by number or description">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill on" href="01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Workspace</div>
+          <div class="page-sub"><span>Everything on your desk today</span><span class="sep">·</span><span class="small faint">Monday, 30 November 2026</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Escalation digest sent|success|4 breached tickets were emailed to branch managers"><span id="upIc"></span>Escalation digest</button>
+          <button class="btn btn-primary" data-modal-open="modal-ticket"><span id="plusIc"></span>New ticket</button>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="grid grid-kpi mb-5" style="gap:12px">
+        <div class="kpi" data-toast="Opening tickets filtered to active work|info|Open, In Progress and On hold">
+          <div class="kpi-top"><span class="kpi-label">Open tickets</span><span class="kpi-ico indigo" id="k1"></span></div>
+          <div class="kpi-value tnum" id="kpiOpen">21</div>
+          <div class="kpi-meta">includes In Progress and On hold</div>
+        </div>
+        <div class="kpi" data-toast="Opening SLA monitor|info|4 tickets past SLA — oldest breach 9h">
+          <div class="kpi-top"><span class="kpi-label">SLA breaches</span><span class="kpi-ico red" id="k2"></span></div>
+          <div class="kpi-value tnum" id="kpiBreach">4</div>
+          <div class="kpi-meta">oldest breach 9h — TCK-2026-00030</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Resolved today</span><span class="kpi-ico green" id="k3"></span></div>
+          <div class="kpi-value tnum">6</div>
+          <div class="kpi-meta">4 rated 5/5 by the requester</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">CSAT</span><span class="kpi-ico teal" id="k4"></span></div>
+          <div class="kpi-value tnum">4.6<span style="font-size:14px;color:var(--text-3)">/5</span></div>
+          <div class="kpi-meta">last 30 days · 41 ratings</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="ws">
+        <button class="tab on" data-tab="mine">My worklist <span class="badge-count">6</span></button>
+        <button class="tab" data-tab="branch">Branch overview</button>
+      </div>
+
+      <!-- PANE: My worklist -->
+      <div data-pane="ws" data-pane-key="mine">
+        <div class="stack-3" id="worklist"><!-- rendered by JS --></div>
+        <div class="row-between mt-4">
+          <span class="small faint">Assigned to you and the on-duty desk · updated just now</span>
+          <a class="link-btn" href="02-tickets.html">Open full ticket list<span class="lb" data-lb="arrow-right"></span></a>
+        </div>
+      </div>
+
+      <!-- PANE: Branch overview -->
+      <div data-pane="ws" data-pane-key="branch" class="hidden">
+        <div class="grid grid-2" style="gap:14px" id="branchCards"><!-- rendered by JS --></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu align-right" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Ticket desk</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: NEW TICKET ================= -->
+  <div class="modal wide" id="modal-ticket">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">New ticket</div>
+        <div class="modal-sub">Raise it on behalf of a requester — the SLA clock starts the moment you save.</div>
+      </div>
+      <button class="btn-icon" data-modal-close id="mclose1"></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Requester name <span class="req">*</span></label><input class="input" placeholder="e.g. Aarti Nair"></div>
+        <div class="field"><label class="label">Phone <span class="hint">optional</span></label><input class="input mono" placeholder="+91 ·········"></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Category <span class="req">*</span></label>
+          <select class="select"><option>Housekeeping</option><option>Electrical</option><option>Plumbing</option><option>Equipment</option><option>IT &amp; Network</option><option>Security</option></select>
+        </div>
+        <div class="field"><label class="label">Branch <span class="req">*</span></label>
+          <select class="select"><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+      </div>
+      <div class="field mt-4"><label class="label">Priority</label>
+        <select class="select"><option>3 · Moderate</option><option>1 · Critical</option><option>2 · High</option><option>4 · Low</option></select>
+      </div>
+      <div class="field mt-4"><label class="label">Description <span class="req">*</span></label><textarea class="textarea" placeholder="What is broken, where exactly, and since when?"></textarea></div>
+      <div class="note mt-4" style="align-items:center"><span data-hint-ic></span><div class="small muted">SLA is set automatically: <strong>4h for Critical</strong>, 8h for High, 24h for Moderate and Low. This ticket will be <strong>Due in 24h</strong>.</div></div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Opened by Super Admin · desk</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Ticket created|TCK-2026-00031 · SLA 24h">Create ticket</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('wrench', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('upIc').innerHTML = I('trending-up', 15);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+document.getElementById('mclose1').innerHTML = I('x', 16);
+var navIcons = { n1: 'grid', n2: 'inbox', n3: 'bar-chart' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1: 'target', m2: 'grid', m3: 'kanban', m4: 'inbox', m5: 'shield', m6: 'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.getElementById('k1').innerHTML = I('inbox', 14);
+document.getElementById('k2').innerHTML = I('alert-triangle', 14);
+document.getElementById('k3').innerHTML = I('check-circle', 14);
+document.getElementById('k4').innerHTML = I('star', 14);
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+document.querySelectorAll('[data-hint-ic]').forEach(function (el) { el.innerHTML = I('timer', 16); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.tms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- render my worklist ---------- */
+(function () {
+  var prioChip = { '1 · Critical': 'red', '2 · High': 'amber', '3 · Moderate': 'blue', '4 · Low': 'gray' };
+  var stateChip = { Open: 'gray', 'In Progress': 'blue', 'On hold': 'amber', Resolved: 'green' };
+  var WORK = [
+    { id: 'TCK-2026-00030', desc: 'Card machine not accepting payments', req: 'Portal · Aarti Nair', prio: '2 · High', state: 'Open', due: 'Breached 9h', dueTone: 'red' },
+    { id: 'TCK-2026-00026', desc: 'WiFi drops in yoga room during classes', req: 'Phone · Kavya Menon', prio: '1 · Critical', state: 'In Progress', due: 'SLA 1h left', dueTone: 'amber' },
+    { id: 'TCK-2026-00028', desc: 'Card machine not accepting payments — vendor follow-up', req: 'Portal · Suresh Patel', prio: '2 · High', state: 'In Progress', due: 'SLA 3h left', dueTone: 'amber' },
+    { id: 'TCK-2026-00024', desc: 'Locker #42 key stuck in the changing room', req: 'Walk-in · Imran Sheikh', prio: '3 · Moderate', state: 'On hold', due: 'SLA 9h left', dueTone: 'amber' },
+    { id: 'TCK-2026-00022', desc: 'AC leaking near treadmill row', req: 'Portal · Aarti Nair', prio: '3 · Moderate', state: 'Open', due: 'SLA 12h left', dueTone: 'amber' },
+    { id: 'TCK-2026-00020', desc: 'Front desk printer jammed since morning', req: 'Email · Reception desk', prio: '3 · Moderate', state: 'In Progress', due: 'SLA 20h left', dueTone: 'amber' }
+  ];
+  document.getElementById('worklist').innerHTML = WORK.map(function (w) {
+    return '<div class="file-row" style="align-items:center">' +
+      '<span class="mono strong" style="color:var(--primary-text);font-size:12.5px;min-width:128px"><a href="02-tickets.html" style="color:inherit;text-decoration:none">' + w.id + '</a></span>' +
+      '<div class="grow" style="min-width:0"><div class="strong nowrap" style="font-size:13px">' + w.desc + '</div></div>' +
+      '<span class="chip gray nowrap">' + w.req + '</span>' +
+      '<span class="chip ' + prioChip[w.prio] + ' nowrap">' + w.prio + '</span>' +
+      '<span class="chip ' + stateChip[w.state] + ' nowrap">' + w.state + '</span>' +
+      '<span class="small nowrap tnum" style="min-width:96px;color:' + (w.dueTone === 'red' ? 'var(--red-text)' : 'var(--amber-text)') + ';font-weight:650">' + w.due + '</span>' +
+      '<div class="row-actions">' +
+      '<a class="btn btn-secondary btn-sm" href="02-tickets.html" style="text-decoration:none">Open</a>' +
+      '<button class="btn-icon sm" data-tip="Add note" data-toast="Note added|success|Visible to the desk team on ' + w.id + '">' + I('message-square', 14) + '</button>' +
+      '</div></div>';
+  }).join('');
+
+  /* KPI values computed from shared ticket data */
+  var active = 0, breached = 0;
+  Data.TICKETS.forEach(function (t) {
+    if (t.state !== 'Resolved') active++;
+    if (t.slaBreached && t.state !== 'Resolved') breached++;
+  });
+  document.getElementById('kpiOpen').textContent = active;
+  document.getElementById('kpiBreach').textContent = breached;
+
+  /* branch cards */
+  var BR = [
+    { name: 'HQ · Ashok Vihar', open: 12, prog: 5, breach: 3, cats: [['Housekeeping', 8, 62], ['Equipment', 7, 54], ['Electrical', 6, 46], ['IT & Network', 5, 38], ['Plumbing', 4, 31], ['Security', 2, 15]] },
+    { name: 'HQ · Gurgaon Sector 102', open: 10, prog: 4, breach: 1, cats: [['Housekeeping', 6, 50], ['Plumbing', 5, 42], ['Electrical', 5, 42], ['Equipment', 4, 33], ['IT & Network', 3, 25], ['Security', 2, 17]] }
+  ];
+  document.getElementById('branchCards').innerHTML = BR.map(function (b) {
+    return '<div class="card card-pad">' +
+      '<div class="row-between mb-3"><div><div class="strong" style="font-size:14.5px">' + b.name + '</div><div class="small faint mt-1">Desk load right now</div></div>' +
+      '<a class="link-btn" href="02-tickets.html">View tickets<span class="lb" data-lb="arrow-right"></span></a></div>' +
+      '<div class="row wrap mb-4" style="gap:28px">' +
+      '<div><div class="overline">Open</div><div class="strong tnum" style="font-size:18px">' + b.open + '</div></div>' +
+      '<div><div class="overline">In progress</div><div class="strong tnum" style="font-size:18px">' + b.prog + '</div></div>' +
+      '<div><div class="overline" style="color:var(--red-text)">Breached</div><div class="strong tnum" style="font-size:18px;color:var(--red-text)">' + b.breach + '</div></div>' +
+      '</div>' +
+      b.cats.map(function (c) {
+        return '<div class="mb-3"><div class="row-between mb-2"><span class="small strong">' + c[0] + '</span><span class="small tnum muted">' + c[1] + ' tickets</span></div>' +
+          '<div class="hbar"><i style="width:' + c[2] + '%;background:' + (c[0] === 'Security' ? 'var(--amber)' : 'var(--primary)') + '"></i></div></div>';
+      }).join('') +
+      '</div>';
+  }).join('');
+  document.querySelectorAll('#branchCards [data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

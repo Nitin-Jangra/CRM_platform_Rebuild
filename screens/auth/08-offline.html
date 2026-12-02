@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're offline — Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="state-page">
+  <div class="state-card">
+    <div class="auth-logo" style="position:absolute;top:26px;left:30px;display:flex;align-items:center;gap:10px">
+      <span class="logo-mark" style="width:30px;height:30px;border-radius:9px" id="logoMark"></span>
+      <span class="strong" style="font-size:13px;color:var(--text-2)">Platform</span>
+    </div>
+    <div class="state-ico amber" data-ico="wifiOff"></div>
+    <div class="state-title">You're offline</div>
+    <p class="state-desc">The platform needs a connection to load live data. Unsaved changes made just now are cached locally and will sync the moment you're back online.</p>
+    <div class="state-actions">
+      <button class="btn btn-ghost" id="copyBtn">Copy diagnostics</button>
+      <button class="btn btn-primary" id="retryBtn"><span data-bi="refresh"></span>Try again</button>
+    </div>
+    <div class="state-code">NET-OFFLINE · CACHED 14s AGO · RETRY AUTOMATIC</div>
+    <div class="auth-meta-list" style="text-align:left;margin-top:26px">
+      <div class="auth-meta-item"><span data-ei="check-circle"></span><span>Kiosk punches taken offline keep counting and sync later.</span></div>
+      <div class="auth-meta-item"><span data-ei="info"></span><span>Leads captured offline are queued in the LMS outbox.</span></div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 15);
+document.querySelector('[data-ico]').innerHTML = I('wifiOff', 34);
+document.querySelector('[data-bi]').innerHTML = I('refresh', 15);
+document.querySelectorAll('[data-ei]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ei'), 16); });
+document.getElementById('copyBtn').addEventListener('click', function () { UI.toast('Diagnostics copied', 'info', 'NET-OFFLINE · cached 14s ago'); });
+document.getElementById('retryBtn').addEventListener('click', function () { UI.toast('Reconnecting…', 'info', 'Checking your connection'); setTimeout(function () { location.href = '01-login.html'; }, 1400); });
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS · Team — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">Lead management</div></div>
+      </div>
+      <div class="sb-section-title">Pipeline</div>
+      <a class="nav-item" href="01-leads.html"><span id="n1"></span><span class="nav-label">Leads</span></a>
+      <a class="nav-item" href="02-follow-ups.html"><span id="n2"></span><span class="nav-label">Follow-ups</span><span class="nav-badge">14</span></a>
+      <a class="nav-item" href="03-assignments.html"><span id="n3"></span><span class="nav-label">Assignments</span></a>
+      <a class="nav-item" href="04-bulk-assign.html"><span id="n4"></span><span class="nav-label">Bulk assign</span></a>
+      <div class="sb-section-title">Insights</div>
+      <a class="nav-item" href="05-analytics.html"><span id="n5"></span><span class="nav-label">Analytics</span></a>
+      <a class="nav-item" href="06-leads-history.html"><span id="n6"></span><span class="nav-label">Leads history</span></a>
+      <div class="sb-section-title">Inbox</div>
+      <a class="nav-item" href="07-whatsapp.html"><span id="n7"></span><span class="nav-label">WhatsApp</span><span class="nav-badge">7</span></a>
+      <div class="sb-section-title">People</div>
+      <a class="nav-item on" href="08-team.html"><span id="n8"></span><span class="nav-label">Team</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search agents by name">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill on" href="01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Team</div>
+          <div class="page-sub"><span><strong>8 agents</strong> across 5 branches</span><span class="sep">·</span><span class="small faint">4 online right now</span></div>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="05-analytics.html"><span id="chartIc"></span>Open analytics</a>
+          <button class="btn btn-primary" data-modal-open="modal-invite"><span id="plusIc"></span>Invite agent</button>
+        </div>
+      </div>
+
+      <div class="banner info mb-4"><span data-mi="refresh"></span><div class="b-text">Performance numbers refresh every 15 minutes.</div></div>
+
+      <!-- Agent cards -->
+      <div class="grid grid-auto" id="teamGrid" style="gap:12px"><!-- cards injected by JS --></div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu align-right" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Lead management</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: INVITE AGENT ================= -->
+  <div class="modal wide" id="modal-invite">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Invite an agent</div>
+        <div class="modal-sub">They receive an email with a join link and land on the leads pipeline after setup.</div>
+      </div>
+      <button class="btn-icon" data-modal-close></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Full name <span class="req">*</span></label><input class="input" placeholder="e.g. Meera Krishnan"></div>
+        <div class="field"><label class="label">Work email <span class="req">*</span></label><input class="input" placeholder="name@company.com"></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Branch</label>
+          <select class="select"><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+        <div class="field"><label class="label">Role</label>
+          <select class="select"><option>Sales rep</option><option>Sales manager</option><option>Branch head</option></select>
+        </div>
+      </div>
+      <div class="field mt-4"><label class="label">Welcome note <span class="hint">optional</span></label><textarea class="textarea" placeholder="A short note included in the invite email…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Invite expires in 7 days</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Invite sent|Email queued">Send invite</button>
+      </div>
+    </div>
+  </div>
+
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+var USER_NAME = 'Super Admin';
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('target', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml(USER_NAME, 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml(USER_NAME, 1);
+var navIcons = { n1: 'target', n2: 'phone-call', n3: 'users', n4: 'layers', n5: 'bar-chart', n6: 'history', n7: 'whatsapp', n8: 'users' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1: 'target', m2: 'grid', m3: 'kanban', m4: 'inbox', m5: 'shield', m6: 'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 13); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-chev2]').forEach(function (el) { el.innerHTML = I('chevron-down', 13); });
+document.querySelectorAll('[data-ls]').forEach(function (el) { el.innerHTML = I('search', 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('.modal [data-modal-close], .drawer [data-drawer-close]').forEach(function (el) { if (!el.innerHTML.trim()) el.innerHTML = I('x', 16); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.lms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- page icons ---------- */
+document.getElementById('chartIc').innerHTML = I('bar-chart', 15);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+
+/* ---------- team cards ---------- */
+var TEAM = [
+  { name: 'Deepali Hooda', branch: 'Ashok Vihar', leads: 148, conv: 23, resp: '38m', status: 'Online' },
+  { name: 'Omkar Qureshi', branch: 'Ashok Vihar', leads: 132, conv: 19, resp: '41m', status: 'Online' },
+  { name: 'Zara Eapen', branch: 'Gurgaon Sector 102', leads: 121, conv: 17, resp: '35m', status: 'Online' },
+  { name: 'Chetan Ghosh', branch: 'Gurgaon Sector 102', leads: 118, conv: 14, resp: '52m', status: 'Offline' },
+  { name: 'Jyoti Lamba', branch: 'Saket', leads: 109, conv: 12, resp: '44m', status: 'Away' },
+  { name: 'Arjun Mehta', branch: 'Saket', leads: 156, conv: 26, resp: '33m', status: 'Online' },
+  { name: 'Nisha Verma', branch: 'Noida Sector 62', leads: 96, conv: 11, resp: '47m', status: 'Away' },
+  { name: 'Rahul Bhatt', branch: 'Dwarka', leads: 84, conv: 8, resp: '58m', status: 'Offline' }
+];
+var TEAM_STATUS = { Online: 'green', Away: 'amber', Offline: 'gray' };
+document.getElementById('teamGrid').innerHTML = TEAM.map(function (a) {
+  var dot = a.status === 'Online' ? '<span class="dot pulse"></span>' : '<span class="dot"></span>';
+  return '<div class="card card-pad">' +
+    '<div class="row gap-3">' + Data.avatarHtml(a.name, 3) +
+    '<div class="grow" style="min-width:0"><div class="strong nowrap">' + a.name + '</div><div class="small muted">Sales rep</div></div>' +
+    '<span class="chip ' + TEAM_STATUS[a.status] + '">' + dot + a.status + '</span></div>' +
+    '<div class="mt-3"><span class="chip gray"><span class="dot"></span>HQ · ' + a.branch + '</span></div>' +
+    '<div class="row mt-4" style="gap:20px">' +
+    '<div><div class="overline">Leads</div><div class="strong tnum" style="font-size:16px">' + a.leads + '</div></div>' +
+    '<div><div class="overline">Converted</div><div class="strong tnum" style="font-size:16px">' + a.conv + '</div></div>' +
+    '<div><div class="overline">Response</div><div class="strong tnum" style="font-size:16px">' + a.resp + '</div></div>' +
+    '</div>' +
+    '<div class="row gap-2 mt-4">' +
+    '<button class="btn btn-ghost btn-sm" style="flex:1" data-toast="Lead list filtered|info|Showing pipeline for ' + a.name + '">View leads</button>' +
+    '<button class="btn btn-ghost btn-sm" style="flex:1" data-toast="Chat opened|info|WhatsApp thread with ' + a.name + '">Message</button>' +
+    '</div></div>';
+}).join('');
+
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

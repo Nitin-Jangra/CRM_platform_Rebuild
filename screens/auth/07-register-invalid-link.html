@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation link invalid — Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="state-page">
+  <div class="state-card">
+    <div class="auth-logo" style="position:absolute;top:26px;left:30px;display:flex;align-items:center;gap:10px">
+      <span class="logo-mark" style="width:30px;height:30px;border-radius:9px" id="logoMark"></span>
+      <span class="strong" style="font-size:13px;color:var(--text-2)">Platform</span>
+    </div>
+    <div class="state-ico amber" data-ico="link-off"></div>
+    <div class="state-title">This invitation link is no longer valid</div>
+    <p class="state-desc">Invites expire after 14 days, can only be claimed once, and stop working when the invite is revoked. Ask your manager to send a fresh invitation from Admin · Team.</p>
+    <div class="state-actions">
+      <a class="btn btn-ghost" href="01-login.html">Sign in instead</a>
+      <a class="btn btn-primary" href="../admin/02-team.html">Ask for a new invite</a>
+    </div>
+    <div class="state-code">ERR-AUTH-410 · INVITE-CLAIMED-OR-EXPIRED</div>
+  </div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 15);
+document.querySelector('[data-ico]').innerHTML = I('link-off', 34);
+</script>
+</body>
+</html>

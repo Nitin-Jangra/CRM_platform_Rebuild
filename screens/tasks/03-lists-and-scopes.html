@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks · Lists &amp; scopes — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">Task management</div></div>
+      </div>
+      <div class="sb-section-title">Workspace</div>
+      <a class="nav-item" href="01-my-tasks.html"><span id="n1"></span><span class="nav-label">My tasks</span><span class="nav-badge">12</span></a>
+      <a class="nav-item" href="02-team-tasks.html"><span id="n2"></span><span class="nav-label">Team tasks</span></a>
+      <a class="nav-item on" href="03-lists-and-scopes.html"><span id="n3"></span><span class="nav-label">Lists &amp; scopes</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search lists by name or owner" id="listSearch">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill on" href="03-lists-and-scopes.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Lists &amp; scopes</div>
+          <div class="page-sub"><span><strong>8 lists</strong> across teams</span><span class="sep">·</span><span class="small faint">Scoped lists keep ownership and visibility clear</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Board templates opened|info|Kick off a list from a saved template"><span id="layersIc"></span>Templates</button>
+          <button class="btn btn-primary" data-modal-open="modal-list"><span id="plusIc"></span>New list</button>
+        </div>
+      </div>
+
+      <!-- List cards grid -->
+      <div class="grid grid-auto mb-5" style="gap:14px" id="listGrid"><!-- rendered by JS --></div>
+
+      <!-- Scope note -->
+      <div class="banner info mb-4">
+        <span data-bic="info"></span>
+        <div>
+          <span class="b-title">How scoping works</span>
+          <div class="b-text">A list groups tasks with one owner and one visibility rule. Members see only the lists scoped to their team or branch, so Sales · November never leaks into HR · December.</div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="section-t mt-6"><div class="row gap-2"><span class="t">List activity</span></div><span class="small faint">Last 24 hours</span></div>
+      <div class="timeline">
+        <div class="tl-item accent"><span class="tl-dot" data-tld="kanban"></span>
+          <div class="tl-head"><span class="tl-title">TSK-840 moved to In Progress</span><span class="tl-time">Today · 1:04 PM</span></div>
+          <div class="tl-body">Arjun Mehta started the membership pricing deck in Sales · November.</div>
+        </div>
+        <div class="tl-item red"><span class="tl-dot" data-tld="alert-triangle"></span>
+          <div class="tl-head"><span class="tl-title">TSK-832 breached SLA in Ops · Compliance</span><span class="tl-time">Today · 11:20 AM</span></div>
+          <div class="tl-body">Repeated AC complaints — Gurgaon. Nobody is assigned yet; escalate to branch manager.</div>
+        </div>
+        <div class="tl-item green"><span class="tl-dot" data-tld="check-circle"></span>
+          <div class="tl-head"><span class="tl-title">TSK-834 completed in Marketing</span><span class="tl-time">Yesterday · 6:41 PM</span></div>
+          <div class="tl-body">Quarterly member NPS survey launched by Omkar Qureshi — 5/5 subtasks done.</div>
+        </div>
+        <div class="tl-item"><span class="tl-dot" data-tld="plus"></span>
+          <div class="tl-head"><span class="tl-title">List created · Facilities</span><span class="tl-time">Yesterday · 9:15 AM</span></div>
+          <div class="tl-body">Scoped to Ops team · owner Imran Qureshi · 4 tasks imported from the maintenance log.</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu align-right" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Task management</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: NEW LIST ================= -->
+  <div class="modal" id="modal-list">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">New list</div>
+        <div class="modal-sub">A list is a scoped container — one owner, one visibility rule.</div>
+      </div>
+      <button class="btn-icon" data-modal-close id="mclose1"></button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label class="label">List name <span class="req">*</span></label><input class="input" placeholder="e.g. Sales · December"></div>
+      <div class="field mt-4"><label class="label">Owner</label>
+        <select class="select"><option>Deepali Hooda</option><option>Super Admin</option><option>Jyoti Lamba</option><option>Chetan Ghosh</option><option>Zara Eapen</option><option>Rahul Bhatt</option><option>Imran Qureshi</option></select>
+      </div>
+      <div class="field mt-4"><label class="label">Visibility</label>
+        <select class="select"><option>Team — members of the owning team</option><option>Private — only you and the owner</option><option>Branch — everyone in the branch</option><option>All branches — everyone company-wide</option></select>
+      </div>
+      <label class="row gap-2 mt-4" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small muted">Copy task templates from Sales · November</span></label>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Created by Super Admin · just now</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="List created|Sales · December">Create list</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('clipboard-check', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('layersIc').innerHTML = I('layers', 15);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+document.getElementById('mclose1').innerHTML = I('x', 16);
+var navIcons = { n1: 'kanban', n2: 'users', n3: 'listChecks' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1: 'target', m2: 'grid', m3: 'kanban', m4: 'inbox', m5: 'shield', m6: 'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-bic]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bic'), 15); });
+document.querySelectorAll('[data-tld]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tld'), 8); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.tasks.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- render list cards ---------- */
+(function () {
+  var LISTS = [
+    { name: 'Sales · November', tasks: 12, open: 4, owner: 'Deepali Hooda', pct: 66, vis: 'Team', tone: 'indigo' },
+    { name: 'Finance', tasks: 9, open: 2, owner: 'Nisha Verma', pct: 78, vis: 'Team', tone: 'blue' },
+    { name: 'HR · December', tasks: 7, open: 5, owner: 'Jyoti Lamba', pct: 29, vis: 'Team', tone: 'purple' },
+    { name: 'Ops · Compliance', tasks: 6, open: 2, owner: 'Chetan Ghosh', pct: 67, vis: 'Branch', tone: 'teal' },
+    { name: 'Marketing', tasks: 5, open: 2, owner: 'Zara Eapen', pct: 60, vis: 'Team', tone: 'amber' },
+    { name: 'Product', tasks: 8, open: 3, owner: 'Rahul Bhatt', pct: 62, vis: 'Team', tone: 'green' },
+    { name: 'Facilities', tasks: 4, open: 2, owner: 'Imran Qureshi', pct: 50, vis: 'Branch', tone: 'gray' },
+    { name: 'Leadership', tasks: 3, open: 1, owner: 'Super Admin', pct: 67, vis: 'Private', tone: 'red' }
+  ];
+  var grid = document.getElementById('listGrid');
+  var html = LISTS.map(function (l) {
+    return '<div class="card card-pad" data-list-card data-name="' + l.name.toLowerCase() + '" data-owner="' + l.owner.toLowerCase() + '">' +
+      '<div class="row-between mb-2"><span class="kpi-ico ' + l.tone + '" data-lc="list"></span><span class="chip gray">' + l.vis + '</span></div>' +
+      '<div class="strong" style="font-size:14.5px">' + l.name + '</div>' +
+      '<div class="small muted mt-1 tnum">' + l.tasks + ' tasks · ' + l.open + ' open · owner ' + l.owner + '</div>' +
+      '<div class="row-between mt-3 mb-2"><span class="xsmall faint">Completion</span><span class="xsmall strong tnum">' + l.pct + '%</span></div>' +
+      '<div class="hbar"><i style="width:' + l.pct + '%;background:' + (l.pct >= 66 ? 'var(--green)' : 'var(--primary)') + '"></i></div>' +
+      '<div class="row-between mt-4"><button class="link-btn" data-open-list="' + l.name + '">Open list<span class="lb" data-lb="arrow-right"></span></button>' +
+      '<button class="btn-icon sm" data-tip="More" data-toast="List menu|info|Rename, duplicate, archive or export">' + I('moreV', 14) + '</button></div>' +
+      '</div>';
+  }).join('');
+  html += '<button class="card card-pad" data-add-card data-modal-open="modal-list" style="border-style:dashed;border-width:1.5px;background:transparent;display:flex;flex-direction:column;align-items:flex-start;gap:10px;cursor:pointer;min-height:170px;color:var(--text-2)">' +
+    '<span class="kpi-ico indigo" data-lc="plus"></span>' +
+    '<div class="strong" style="font-size:14px">New list</div>' +
+    '<div class="small faint" style="line-height:1.5">Spin up a scoped list for a sprint, month or branch — takes about 20 seconds.</div>' +
+    '</button>';
+  grid.innerHTML = html;
+
+  /* icon hooks inside rendered cards */
+  document.querySelectorAll('#listGrid [data-lc]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lc'), 15); });
+  document.querySelectorAll('#listGrid [data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+
+  /* open list toast */
+  document.querySelectorAll('[data-open-list]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      UI.toast('Opening ' + b.getAttribute('data-open-list'), 'info', 'The list board opens with the same filters you left');
+    });
+  });
+
+  /* simple search over cards */
+  document.getElementById('listSearch').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    document.querySelectorAll('#listGrid [data-list-card]').forEach(function (c) {
+      var hit = !q || c.getAttribute('data-name').indexOf(q) !== -1 || c.getAttribute('data-owner').indexOf(q) !== -1;
+      c.style.display = hit ? '' : 'none';
+    });
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Work from home — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item on" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Work from home</div>
+          <div class="page-sub">Requests and approvals</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" data-modal-open="modal-wfh"><span id="plusIc"></span>Request WFH</button>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="grid grid-kpi mb-5" style="gap:12px">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">On WFH today</span><span class="kpi-ico blue" id="k1"></span></div>
+          <div class="kpi-value tnum">4</div>
+          <div class="kpi-meta">across all branches</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Pending approvals</span><span class="kpi-ico amber" id="k2"></span></div>
+          <div class="kpi-value tnum">2</div>
+          <div class="kpi-meta">waiting for you · SLA 24 h</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Approved this month</span><span class="kpi-ico green" id="k3"></span></div>
+          <div class="kpi-value tnum">11</div>
+          <div class="kpi-meta">Nov 1–30 · all managers</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="wfh">
+        <button class="tab on" data-tab="req">Requests</button>
+        <button class="tab" data-tab="cal">Calendar</button>
+      </div>
+
+      <!-- ============ PANE: REQUESTS ============ -->
+      <div data-pane="wfh" data-pane-key="req">
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="dtable" data-table="wfhreq" data-page-size="8">
+              <thead>
+                <tr>
+                  <th data-sort="name">Employee <span class="sort-ic" data-si="1"></span></th>
+                  <th style="width:200px">Dates</th>
+                  <th style="width:80px">Days</th>
+                  <th>Reason</th>
+                  <th data-sort="status" style="width:130px">Status <span class="sort-ic" data-si="2"></span></th>
+                  <th style="width:190px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="wfhRows"><!-- rendered by JS --></tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="wfhreq-empty">
+            <div class="art indigo" data-art="home"></div>
+            <div class="t">No WFH requests</div>
+            <div class="s">Requests raised by your team will appear here for review.</div>
+          </div>
+          <div class="pager" data-pager="wfhreq">
+            <span class="info">—</span>
+            <div class="pages"></div>
+          </div>
+        </div>
+        <div class="small faint mt-3">Showing the latest 6 requests · WFH does not consume leave balance and is excluded from late-punch scoring</div>
+      </div>
+
+      <!-- ============ PANE: CALENDAR ============ -->
+      <div data-pane="wfh" data-pane-key="cal" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="title">November 2026 · WFH calendar</div><div class="sub">Who is working from home, day by day · today is Mon 30 Nov</div></div>
+            <div class="row gap-2">
+              <span class="chip gray"><span class="dot"></span>Approved</span>
+              <span class="chip amber"><span class="dot"></span>Pending</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="cal" id="wfhCal"><!-- rendered by JS --></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: REQUEST WFH ================= -->
+  <div class="modal" id="modal-wfh">
+    <div class="modal-head">
+      <div><div class="modal-title">Request work from home</div><div class="modal-sub">Your manager and HR will be notified for review.</div></div>
+      <button class="btn-icon" data-modal-close data-x></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">From date <span class="req">*</span></label><input class="input tnum" type="date" value="2026-12-01"></div>
+        <div class="field"><label class="label">To date <span class="req">*</span></label><input class="input tnum" type="date" value="2026-12-02"></div>
+      </div>
+      <div class="field mt-4"><label class="label">Reason <span class="req">*</span></label>
+        <select class="select"><option>Personal</option><option>Internet outage</option><option>Doctor visit</option></select>
+      </div>
+      <div class="field mt-4"><label class="label">Note</label><textarea class="textarea" placeholder="Add context for your manager — deliverables, availability on call…"></textarea></div>
+      <label class="row gap-3 mt-4" style="cursor:pointer">
+        <label class="switch"><input type="checkbox"><span class="track"></span></label>
+        <span class="small strong">Half day <span class="faint">(second half only)</span></span>
+      </label>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">WFH does not consume leave balance</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="WFH request sent|Your manager will review it">Submit request</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+document.querySelectorAll('[data-x]').forEach(function (el) { el.innerHTML = I('x', 16); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.getElementById('k1').innerHTML = I('home', 14);
+document.getElementById('k2').innerHTML = I('clipboard-list', 14);
+document.getElementById('k3').innerHTML = I('check-circle', 14);
+
+/* notifications */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- WFH data (page-local) ---------- */
+var empByName = {};
+Data.EMPLOYEES.forEach(function (e) { empByName[e.name] = e; });
+var WFH = [
+  { name: 'Lata Krishnan', from: '30/11/2026', to: '01/12/2026', days: 3, reason: 'Internet outage at home — ISP fibre cut in the area', status: 'Pending' },
+  { name: 'Preeti Sabharwal', from: '02/12/2026', to: '02/12/2026', days: 1, reason: 'Doctor visit — annual health check-up', status: 'Pending' },
+  { name: 'Sameer Kulkarni', from: '24/11/2026', to: '25/11/2026', days: 2, reason: 'Personal — family function out of town', status: 'Approved' },
+  { name: 'Ayesha Siddiqui', from: '26/11/2026', to: '27/11/2026', days: 2, reason: 'Internet outage — building maintenance work', status: 'Approved' },
+  { name: 'Nandini Rao', from: '20/11/2026', to: '20/11/2026', days: 1, reason: 'Personal', status: 'Approved' },
+  { name: 'Vivek Chauhan', from: '18/11/2026', to: '18/11/2026', days: 1, reason: 'Doctor visit — physiotherapy session', status: 'Rejected' }
+];
+var wfhChip = { 'Pending': 'amber', 'Approved': 'green', 'Rejected': 'red' };
+
+/* ---------- render requests ---------- */
+(function () {
+  document.getElementById('wfhRows').innerHTML = WFH.map(function (r) {
+    var e = empByName[r.name] || {};
+    var c = wfhChip[r.status] || 'gray';
+    var search = (r.name + ' ' + (e.id || '') + ' ' + r.reason + ' ' + r.status).toLowerCase();
+    var actions;
+    if (r.status === 'Pending') {
+      actions = '<div class="row-actions">' +
+        '<button class="btn btn-soft btn-sm" data-confirm="WFH approved|Calendar updated · ' + r.name.split(' ')[0] + ' notified">Approve</button>' +
+        '<button class="btn btn-danger-soft btn-sm" data-confirm="WFH declined|' + r.name.split(' ')[0] + ' will be notified">Decline</button>' +
+        '</div>';
+    } else {
+      actions = '<div class="row-actions"><span class="small faint">—</span></div>';
+    }
+    return '<tr data-row data-status="' + r.status + '" data-search="' + search + '" data-sort-name="' + r.name.toLowerCase() + '" data-sort-status="' + r.status + '">' +
+      '<td><div class="row gap-3" style="min-width:190px">' + Data.avatarHtml(r.name, 0) + '<div class="grow"><div class="cell-main nowrap">' + r.name + '</div><div class="cell-sub mono nowrap">' + (e.id || 'EMP-2000') + '</div></div></div></td>' +
+      '<td class="small tnum strong nowrap">' + r.from + (r.from !== r.to ? ' – ' + r.to : '') + '</td>' +
+      '<td class="tnum strong">' + r.days + '</td>' +
+      '<td class="small muted truncate" style="max-width:260px">' + r.reason + '</td>' +
+      '<td><span class="chip ' + c + '"><span class="dot"></span>' + r.status + '</span></td>' +
+      '<td>' + actions + '</td>' +
+      '</tr>';
+  }).join('');
+})();
+
+/* ---------- render calendar (5 weeks · Mon 2 Nov – Sun 6 Dec) ---------- */
+(function () {
+  var cells = [];
+  /* day entries: [dayNum, inMonth, weekend, today] */
+  var wfhMap = {
+    12: [['Rupali Desai', 0]], 16: [['Imran Qureshi', 0]], 20: [['Nandini Rao', 0]],
+    24: [['Sameer Kulkarni', 0]], 25: [['Sameer Kulkarni', 0]],
+    26: [['Ayesha Siddiqui', 0]], 27: [['Ayesha Siddiqui', 0]],
+    30: [['Lata Krishnan', 1], ['Preeti Sabharwal', 1]]
+  };
+  var decMap = { 1: [['Lata Krishnan', 1]], 2: [['Preeti Sabharwal', 1]], 3: [['Lata Krishnan', 1]] };
+  function cellHtml(day, inMonth, weekend, today, map) {
+    var entries = map[day] || [];
+    var chips = entries.map(function (en) {
+      var first = en[0].split(' ')[0];
+      var av = Data.avatarHtml(en[0], 2).replace('avatar sm', 'avatar xs');
+      return '<span class="cal-chip' + (en[1] ? ' pending' : '') + '">' + av + '<span class="truncate">' + first + '</span></span>';
+    }).join('');
+    return '<div class="cal-d' + (weekend ? ' we' : '') + (!inMonth ? ' out' : '') + (today ? ' today' : '') + '">' +
+      '<div class="cal-n tnum">' + day + '</div>' +
+      '<div class="cal-chips">' + chips + '</div>' +
+      '</div>';
+  }
+  var html = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) {
+    return '<div class="cal-h">' + d + '</div>';
+  }).join('');
+  /* Nov 2026: Mon 2 Nov starts the grid; today is Mon 30 Nov */
+  for (var d = 2; d <= 8; d++) html += cellHtml(d, true, d >= 7, false, wfhMap);
+  for (var d = 9; d <= 15; d++) html += cellHtml(d, true, d >= 14, false, wfhMap);
+  for (var d = 16; d <= 22; d++) html += cellHtml(d, true, d >= 21, false, wfhMap);
+  for (var d = 23; d <= 29; d++) html += cellHtml(d, true, d >= 28, false, wfhMap);
+  html += cellHtml(30, true, false, true, wfhMap);
+  for (var d = 1; d <= 6; d++) html += cellHtml(d, false, d >= 5, false, decMap);
+  document.getElementById('wfhCal').innerHTML = html;
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.cal-h { background: var(--surface-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding: 8px 10px; }
+.cal-d { background: var(--surface); min-height: 92px; padding: 8px 9px; }
+.cal-d.we { background: var(--surface-2); }
+.cal-d.out { background: var(--surface-2); }
+.cal-d.out .cal-n { color: var(--text-3); opacity: 0.65; }
+.cal-d.today { box-shadow: inset 0 0 0 2px var(--primary); background: var(--primary-soft); }
+.cal-n { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.cal-chips { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.cal-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px 2px 3px; font-size: 10.5px; font-weight: 600; color: var(--text-2); max-width: 100%; }
+.cal-chip.pending { border-style: dashed; background: var(--amber-bg); border-color: var(--amber-bg); color: var(--amber-text); }
+.cal-chip .avatar { width: 18px; height: 18px; font-size: 8px; }
+@media (max-width: 900px) { .cal-d { min-height: 64px; } .cal-chip { display: none; } }
+</style>
+</body>
+</html>

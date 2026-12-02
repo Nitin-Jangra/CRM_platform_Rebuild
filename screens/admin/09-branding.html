@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Branding — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Administration</div><div class="s">Console &amp; modules</div></div>
+      </div>
+      <div class="sb-section-title">Console</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Dashboard</span></a>
+      <a class="nav-item" href="02-team.html"><span id="n2"></span><span class="nav-label">Team</span></a>
+      <a class="nav-item" href="03-api-tokens.html"><span id="n3"></span><span class="nav-label">API tokens</span></a>
+      <a class="nav-item" href="04-leave-admin.html"><span id="n4"></span><span class="nav-label">Leave admin</span></a>
+      <a class="nav-item" href="05-attendance-admin.html"><span id="n5"></span><span class="nav-label">Attendance admin</span></a>
+      <div class="sb-section-title">Modules</div>
+      <a class="nav-item" href="06-email-and-whatsapp.html"><span id="n6"></span><span class="nav-label">Email &amp; WhatsApp</span></a>
+      <a class="nav-item" href="07-tasks-admin.html"><span id="n7"></span><span class="nav-label">Tasks admin</span></a>
+      <a class="nav-item" href="08-tms-admin.html"><span id="n8"></span><span class="nav-label">TMS admin</span></a>
+      <a class="nav-item on" href="09-branding.html"><span id="n9"></span><span class="nav-label">Branding</span></a>
+      <a class="nav-item" href="10-login.html"><span id="n10"></span><span class="nav-label">Login config</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search admin pages and settings">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Branding</div>
+          <div class="page-sub"><span>Tenant look across web, kiosk and emails</span><span class="sep">·</span><span class="small faint">Tenant: Platform</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Theme JSON copied|success|Paste into env config or share with support"><span id="cpIc"></span>Copy theme JSON</button>
+        </div>
+      </div>
+
+      <!-- Brand grid -->
+      <div class="brand-grid">
+
+        <!-- LEFT rail: Theme -->
+        <div class="card">
+          <div class="card-header"><div><div class="title">Theme</div><div class="sub">Primary color, radius and logo</div></div></div>
+          <div class="card-body stack-3">
+
+            <!-- Primary color row -->
+            <div class="sw-row">
+              <span class="small muted" style="width:64px;flex:none;font-weight:600">Primary</span>
+              <span class="swatch" id="primarySwatch" style="background:#5458E8"></span>
+              <input class="input mono" id="primaryHex" value="#5458E8" style="width:104px;height:30px;font-size:12px" aria-label="Primary color hex value">
+              <span class="tiny faint" style="margin-left:auto">HEX</span>
+            </div>
+
+            <!-- Preset swatches -->
+            <div class="sw-row">
+              <span class="small muted" style="width:64px;flex:none;font-weight:600">Presets</span>
+              <div class="row gap-2">
+                <button class="sw-preset on" data-color="#5458E8" style="background:#5458E8;color:#5458E8" data-tip="Indigo" aria-label="Indigo preset"></button>
+                <button class="sw-preset" data-color="#0E9384" style="background:#0E9384;color:#0E9384" data-tip="Teal" aria-label="Teal preset"></button>
+                <button class="sw-preset" data-color="#1D7FDB" style="background:#1D7FDB;color:#1D7FDB" data-tip="Blue" aria-label="Blue preset"></button>
+                <button class="sw-preset" data-color="#8A4FDB" style="background:#8A4FDB;color:#8A4FDB" data-tip="Purple" aria-label="Purple preset"></button>
+              </div>
+            </div>
+
+            <!-- Radius segment -->
+            <div class="sw-row">
+              <span class="small muted" style="width:64px;flex:none;font-weight:600">Radius</span>
+              <div class="seg" id="radiusSeg">
+                <button data-radius="4">Sharp 4px</button>
+                <button data-radius="10" class="on">Soft 10px</button>
+                <button data-radius="16">Rounded 16px</button>
+              </div>
+            </div>
+
+            <!-- Logo row -->
+            <div class="sw-row" style="padding-top:4px;border-top:1px dashed var(--border)">
+              <span class="logo-mark" id="logoPrev"></span>
+              <div class="grow">
+                <div class="strong small">Logo</div>
+                <div class="tiny faint">PNG or SVG · min 64px, square</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-toast="Logo upload opens the file picker|info">Upload</button>
+              <button class="btn btn-ghost btn-sm" data-toast="Logo reset|info|Default Platform mark restored">Reset</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: Live preview -->
+        <div class="card">
+          <div class="card-header"><div><div class="title">Live preview</div><div class="sub">Member web app · follows the tokens on the left</div></div><span class="chip indigo"><span class="dot pulse"></span>Live</span></div>
+          <div class="card-body">
+
+            <div id="brandPreview">
+              <div class="bp-shell">
+                <!-- mini sidebar -->
+                <div class="bp-side">
+                  <div class="bp-brand"><span class="logo-mark" id="bpLogo"></span>Platform</div>
+                  <div class="bp-nav">
+                    <div class="bp-navrow on"><span data-bpi="target"></span>Leads</div>
+                    <div class="bp-navrow"><span data-bpi="phone-call"></span>Follow-ups</div>
+                    <div class="bp-navrow"><span data-bpi="users"></span>Team</div>
+                  </div>
+                </div>
+                <!-- mini main -->
+                <div class="bp-main">
+                  <div class="bp-top">
+                    <div class="bp-search"><span data-bpi="search"></span>Search leads by name or phone</div>
+                    <span class="bp-avdot">DK</span>
+                  </div>
+                  <div class="bp-content">
+                    <div class="bp-kpi">
+                      <div class="bp-kpi-label">Leads this month</div>
+                      <div class="bp-kpi-value tnum">1,187</div>
+                    </div>
+                    <div class="bp-chips">
+                      <span class="chip green"><span class="dot"></span>Converted</span>
+                      <span class="chip blue"><span class="dot"></span>New</span>
+                    </div>
+                    <div class="bp-cta">
+                      <button class="bp-btn" data-toast="Preview action|info|This button renders with the accent color">Add new lead</button>
+                      <a class="bp-link" href="#" onclick="return false">View all leads</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="banner info mt-4">
+              <span data-bi="timer"></span>
+              <div class="b-text">Tokens propagate to the kiosk punch screen within 60 seconds.</div>
+            </div>
+            <div class="banner info mt-2">
+              <span data-bi="mail"></span>
+              <div class="b-text">Email templates inherit the primary color for buttons and headings.</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer: Applied scope -->
+      <div class="card mt-4">
+        <div class="card-header"><div><div class="title">Applied scope</div><div class="sub">Choose the surfaces included in this publish</div></div><span class="chip gray">4 surfaces</span></div>
+        <div class="card-body">
+          <div class="scope-grid">
+            <div class="scope-row">
+              <span class="chip indigo"><span class="dot"></span>Web</span>
+              <div class="grow tiny faint">Member + admin web</div>
+              <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+            </div>
+            <div class="scope-row">
+              <span class="chip teal"><span class="dot"></span>Kiosk</span>
+              <div class="grow tiny faint">5 punch kiosks</div>
+              <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+            </div>
+            <div class="scope-row">
+              <span class="chip blue"><span class="dot"></span>Email templates</span>
+              <div class="grow tiny faint">14 templates</div>
+              <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+            </div>
+            <div class="scope-row">
+              <span class="chip purple"><span class="dot"></span>Public portal</span>
+              <div class="grow tiny faint">Ticket portal</div>
+              <label class="switch"><input type="checkbox"><span class="track"></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="small faint">Last publish 28 Nov 2026 · 3:05 PM · by Super Admin</span>
+          <div class="actions">
+            <button class="btn btn-ghost" data-toast="Draft discarded|info|Preview tokens reverted to published values">Discard draft</button>
+            <button class="btn btn-primary" data-confirm="Branding published|Applies across selected surfaces within 60 seconds">Publish branding</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs" data-align="right">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Administration</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('shield', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('cpIc').innerHTML = I('copy', 15);
+document.getElementById('logoPrev').innerHTML = I('zap', 15);
+document.getElementById('bpLogo').innerHTML = I('zap', 12);
+var navIcons = { n1:'grid', n2:'users', n3:'key', n4:'plane', n5:'timer', n6:'mail', n7:'kanban', n8:'inbox', n9:'palette', n10:'lock' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-bpi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bpi'), 13); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'], purple: ['var(--purple-bg)', 'var(--purple-text)'] };
+  Data.NOTIFICATIONS.admin.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- live theme preview ---------- */
+(function () {
+  var preview = document.getElementById('brandPreview');
+  var swatch = document.getElementById('primarySwatch');
+  var hexInput = document.getElementById('primaryHex');
+  function setAccent(hex) {
+    preview.style.setProperty('--preview-accent', hex);
+    swatch.style.background = hex;
+  }
+  document.querySelectorAll('.sw-preset').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.sw-preset').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var hex = b.getAttribute('data-color');
+      setAccent(hex);
+      hexInput.value = hex;
+    });
+  });
+  hexInput.addEventListener('input', function () {
+    var v = hexInput.value.trim();
+    if (/^#[0-9A-Fa-f]{6}$/.test(v)) {
+      setAccent(v);
+      document.querySelectorAll('.sw-preset').forEach(function (x) { x.classList.remove('on'); });
+    }
+  });
+  document.querySelectorAll('#radiusSeg [data-radius]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#radiusSeg [data-radius]').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      preview.style.setProperty('--preview-radius', b.getAttribute('data-radius') + 'px');
+    });
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.brand-grid { display:grid; grid-template-columns:280px 1fr; gap:16px; align-items:start; }
+@media (max-width:940px) { .brand-grid { grid-template-columns:1fr; } }
+.sw-row { display:flex; align-items:center; gap:10px; }
+.swatch { width:26px; height:26px; border-radius:8px; border:1px solid var(--border); flex:none; }
+.sw-preset { width:30px; height:30px; border-radius:9px; border:1px solid var(--border); cursor:pointer; padding:0; transition:all var(--t-fast); }
+.sw-preset.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px currentColor; }
+#brandPreview { --preview-accent:#5458E8; --preview-radius:10px; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--bg); }
+.bp-shell { display:flex; min-height:296px; }
+.bp-side { width:150px; background:#16181D; padding:12px 10px; flex:none; }
+.bp-brand { display:flex; align-items:center; gap:8px; color:#fff; font-weight:700; font-size:12.5px; padding:2px 4px 10px; }
+#brandPreview .bp-brand .logo-mark { width:22px; height:22px; border-radius:7px; flex:none; }
+#brandPreview .bp-brand .logo-mark svg { width:12px; height:12px; }
+.bp-nav { display:flex; flex-direction:column; gap:2px; margin-top:6px; }
+.bp-navrow { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:8px; color:rgba(255,255,255,0.62); font-size:11.5px; font-weight:600; border-left:2px solid transparent; }
+.bp-navrow svg { width:13px; height:13px; }
+.bp-navrow.on { background:rgba(255,255,255,0.12); border-left-color:var(--preview-accent); color:#fff; }
+.bp-main { flex:1; display:flex; flex-direction:column; min-width:0; }
+.bp-top { background:var(--surface); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; padding:8px 12px; }
+.bp-search { flex:1; max-width:230px; height:26px; border:1px solid var(--border); border-radius:8px; background:var(--surface-2); font-size:11px; color:var(--text-3); display:flex; align-items:center; gap:6px; padding:0 8px; }
+.bp-search svg { width:11px; height:11px; }
+.bp-avdot { width:22px; height:22px; border-radius:50%; background:var(--preview-accent); color:#fff; font-size:9.5px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-left:auto; transition:background var(--t-fast); }
+.bp-content { padding:14px; display:flex; flex-direction:column; gap:12px; }
+.bp-kpi { background:var(--surface); border:1px solid var(--border); border-radius:var(--preview-radius); padding:12px 14px; max-width:250px; }
+.bp-kpi-label { font-size:11px; color:var(--text-3); font-weight:600; }
+.bp-kpi-value { font-size:24px; font-weight:800; letter-spacing:-0.02em; margin-top:2px; }
+.bp-chips { display:flex; gap:6px; }
+.bp-cta { display:flex; align-items:center; gap:14px; }
+.bp-btn { background:var(--preview-accent); color:#fff; border:0; border-radius:var(--preview-radius); height:32px; padding:0 14px; font-size:12.5px; font-weight:650; cursor:pointer; display:inline-flex; align-items:center; transition:all var(--t-fast); }
+.bp-link { color:var(--preview-accent); font-weight:600; font-size:12.5px; }
+.scope-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.scope-row { display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+</style>
+</body>
+</html>

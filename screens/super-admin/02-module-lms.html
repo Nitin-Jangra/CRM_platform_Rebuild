@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA · LMS module — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Platform control</div><div class="s">Global modules</div></div>
+      </div>
+      <div class="sb-section-title">Platform</div>
+      <a class="nav-item" href="01-module-platform.html"><span id="n1"></span><span class="nav-label">Modules</span></a>
+      <a class="nav-item on" href="02-module-lms.html"><span id="n2"></span><span class="nav-label">LMS module</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search modules and tenants">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill on" href="01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">LMS module</div>
+          <div class="page-sub"><span>Tenant-level configuration for Platform</span><span class="sep">·</span><span class="mono small faint">v2.14</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Opening LMS API reference|info|v2.14 · 46 endpoints · 12 webhooks"><span id="apiIc"></span>API reference</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="salm">
+        <button class="tab on" data-tab="config">Configuration</button>
+        <button class="tab" data-tab="tenants">Tenants <span class="badge-count">5</span></button>
+        <button class="tab" data-tab="usage">Usage</button>
+      </div>
+
+      <!-- ================= PANE: CONFIG ================= -->
+      <div data-pane="salm" data-pane-key="config">
+        <div class="card">
+          <div class="card-header"><div><div class="title">Configuration</div><div class="sub">Applies to tenant Platform · LMS v2.14</div></div><span class="chip indigo"><span class="dot"></span>Live</span></div>
+          <div class="card-body">
+            <dl class="dl">
+              <dt>Max leads per agent</dt>
+              <dd><input class="input tnum" value="500" style="width:96px;height:30px" aria-label="Max leads per agent"></dd>
+              <dt>Round-robin strategy</dt>
+              <dd>
+                <select class="select" style="width:200px;height:30px">
+                  <option>Equal load</option>
+                  <option>Round-robin by branch</option>
+                  <option>Skill weighted</option>
+                  <option>Manual only</option>
+                </select>
+              </dd>
+              <dt>WhatsApp bridge</dt>
+              <dd><div class="row gap-2"><span class="chip green"><span class="dot pulse"></span>Connected</span><button class="btn-icon sm" data-tip="Reconnect bridge" data-toast="Bridge reconnected|success|Last sync 2m ago · 248 msg/d today"><span id="wbIc"></span></button></div></dd>
+              <dt>Lead dedupe window</dt>
+              <dd>
+                <select class="select" style="width:200px;height:30px">
+                  <option>30 days</option>
+                  <option>7 days</option>
+                  <option>60 days</option>
+                  <option>90 days</option>
+                </select>
+              </dd>
+              <dt>Lead assignment notification</dt>
+              <dd><label class="row gap-2" style="cursor:pointer"><label class="switch"><input type="checkbox" checked><span class="track"></span></label><span class="small muted">Notify agent on WhatsApp and email</span></label></dd>
+            </dl>
+            <div class="note mt-4" style="padding:10px 12px">
+              <span data-ni="info"></span>
+              <span class="small muted">Changes apply to tenant Platform only — other tenants keep their own LMS settings.</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="small faint">Last saved 29 Nov 2026 · by Super Admin</span>
+            <div class="actions"><button class="btn btn-primary" data-confirm="Configuration saved|Applied to 1 tenant">Save configuration</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PANE: TENANTS ================= -->
+      <div data-pane="salm" data-pane-key="tenants" class="hidden">
+
+        <!-- Toolbar -->
+        <div class="card card-pad mb-4" style="padding:12px 16px">
+          <div class="row gap-2 wrap">
+            <button class="sel" data-menu="menu-saplan"><span id="pfIc"></span><span class="lbl faint">Plan&nbsp;</span><span class="val">All plans</span><span class="chev" id="pfc"></span></button>
+            <div class="input-wrap" style="min-width:230px">
+              <span class="lead" id="tsIc"></span>
+              <input class="input has-trailing" type="text" placeholder="Search tenant" data-table-search="satennants">
+            </div>
+            <span class="spacer"></span>
+            <span class="small faint">5 tenants provisioned with LMS</span>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="dtable" data-table="satennants" data-page-size="10" data-empty="sap-empty">
+              <thead>
+                <tr>
+                  <th data-sort="tenant">Tenant <span class="sort-ic" data-si="1"></span></th>
+                  <th data-sort="plan" style="width:150px">Plan <span class="sort-ic" data-si="2"></span></th>
+                  <th data-sort="leads" style="width:110px">Leads <span class="sort-ic" data-si="3"></span></th>
+                  <th data-sort="seats" style="width:100px">Seats <span class="sort-ic" data-si="4"></span></th>
+                  <th data-sort="status" style="width:120px">Status <span class="sort-ic" data-si="5"></span></th>
+                  <th style="width:90px"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row data-plan="Enterprise" data-status="Active" data-search="platform enterprise active platform.appsuite.in" data-sort-tenant="platform" data-sort-plan="enterprise" data-sort-leads="2408" data-sort-seats="248" data-sort-status="active">
+                  <td><div class="cell-main nowrap strong">Platform</div><div class="cell-sub mono nowrap">platform.appsuite.in</div></td>
+                  <td><span class="chip indigo"><span class="dot"></span>Enterprise</span></td>
+                  <td class="tnum">2408</td>
+                  <td class="tnum">248</td>
+                  <td><span class="chip green"><span class="dot"></span>Active</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn-icon sm" data-tip="Impersonate" data-toast="Impersonation started|info|Viewing as tenant admin — actions are logged"><span data-imp></span></button>
+                    <button class="btn-icon sm" data-tip="More" data-toast="Tenant menu|info|Config, usage, seats, suspend"><span data-more></span></button>
+                  </div></td>
+                </tr>
+                <tr data-row data-plan="Pro" data-status="Active" data-search="fitzone group pro active fitzone.appsuite.in" data-sort-tenant="fitzone group" data-sort-plan="pro" data-sort-leads="1120" data-sort-seats="120" data-sort-status="active">
+                  <td><div class="cell-main nowrap strong">FitZone Group</div><div class="cell-sub mono nowrap">fitzone.appsuite.in</div></td>
+                  <td><span class="chip blue"><span class="dot"></span>Pro</span></td>
+                  <td class="tnum">1120</td>
+                  <td class="tnum">120</td>
+                  <td><span class="chip green"><span class="dot"></span>Active</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn-icon sm" data-tip="Impersonate" data-toast="Impersonation started|info|Viewing as tenant admin — actions are logged"><span data-imp></span></button>
+                    <button class="btn-icon sm" data-tip="More" data-toast="Tenant menu|info|Config, usage, seats, suspend"><span data-more></span></button>
+                  </div></td>
+                </tr>
+                <tr data-row data-plan="Pro" data-status="Active" data-search="pulse fitness pro active pulse.appsuite.in" data-sort-tenant="pulse fitness" data-sort-plan="pro" data-sort-leads="860" data-sort-seats="86" data-sort-status="active">
+                  <td><div class="cell-main nowrap strong">Pulse Fitness</div><div class="cell-sub mono nowrap">pulse.appsuite.in</div></td>
+                  <td><span class="chip blue"><span class="dot"></span>Pro</span></td>
+                  <td class="tnum">860</td>
+                  <td class="tnum">86</td>
+                  <td><span class="chip green"><span class="dot"></span>Active</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn-icon sm" data-tip="Impersonate" data-toast="Impersonation started|info|Viewing as tenant admin — actions are logged"><span data-imp></span></button>
+                    <button class="btn-icon sm" data-tip="More" data-toast="Tenant menu|info|Config, usage, seats, suspend"><span data-more></span></button>
+                  </div></td>
+                </tr>
+                <tr data-row data-plan="Team" data-status="Active" data-search="coreclub team active coreclub.appsuite.in" data-sort-tenant="coreclub" data-sort-plan="team" data-sort-leads="430" data-sort-seats="45" data-sort-status="active">
+                  <td><div class="cell-main nowrap strong">CoreClub</div><div class="cell-sub mono nowrap">coreclub.appsuite.in</div></td>
+                  <td><span class="chip gray"><span class="dot"></span>Team</span></td>
+                  <td class="tnum">430</td>
+                  <td class="tnum">45</td>
+                  <td><span class="chip green"><span class="dot"></span>Active</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn-icon sm" data-tip="Impersonate" data-toast="Impersonation started|info|Viewing as tenant admin — actions are logged"><span data-imp></span></button>
+                    <button class="btn-icon sm" data-tip="More" data-toast="Tenant menu|info|Config, usage, seats, suspend"><span data-more></span></button>
+                  </div></td>
+                </tr>
+                <tr data-row data-plan="Team" data-status="Trial" data-search="ironworks team trial ironworks.appsuite.in" data-sort-tenant="ironworks" data-sort-plan="team" data-sort-leads="190" data-sort-seats="22" data-sort-status="trial">
+                  <td><div class="cell-main nowrap strong">IronWorks</div><div class="cell-sub mono nowrap">ironworks.appsuite.in</div></td>
+                  <td><span class="chip gray"><span class="dot"></span>Team</span></td>
+                  <td class="tnum">190</td>
+                  <td class="tnum">22</td>
+                  <td><span class="chip amber"><span class="dot"></span>Trial</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn-icon sm" data-tip="Impersonate" data-toast="Impersonation started|info|Viewing as tenant admin — actions are logged"><span data-imp></span></button>
+                    <button class="btn-icon sm" data-tip="More" data-toast="Tenant menu|info|Config, usage, seats, suspend"><span data-more></span></button>
+                  </div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="sap-empty">
+            <div class="art indigo" data-art="building"></div>
+            <div class="t">No tenants match this filter</div>
+            <div class="s">Try a different plan or clear the search box.</div>
+          </div>
+          <div class="pager" data-pager="satennants">
+            <span class="info">—</span>
+            <div class="pages"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PANE: USAGE ================= -->
+      <div data-pane="salm" data-pane-key="usage" class="hidden">
+        <div class="grid mb-4" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">API calls today</span><span class="kpi-ico indigo" id="u1"></span></div>
+            <div class="kpi-value tnum">18,412</div>
+            <div class="kpi-meta">p95 45ms · 0 errors in last hour</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Webhooks delivered</span><span class="kpi-ico green" id="u2"></span></div>
+            <div class="kpi-value tnum">98.7%</div>
+            <div class="kpi-meta">312 of 316 delivered · retries queued</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div><div class="title">API and webhook traffic</div><div class="sub">Daily totals · 21–30 Nov 2026</div></div><span class="chip green"><span class="dot pulse"></span>Healthy</span></div>
+          <div class="card-body">
+            <div id="lmsChart"></div>
+            <div class="legend mt-3">
+              <span class="li"><span class="sw" style="background:#5458E8"></span>API calls</span>
+              <span class="li"><span class="sw" style="background:#0E9384"></span>Webhooks delivered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs" data-align="right">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Platform control</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-saplan" data-filter-table="satennants" data-filter-key="plan" style="width:190px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All plans</button>
+    <button class="menu-item" data-menu-option data-value="Enterprise"><span data-mi="crown"></span>Enterprise</button>
+    <button class="menu-item" data-menu-option data-value="Pro"><span data-mi="star"></span>Pro</button>
+    <button class="menu-item" data-menu-option data-value="Team"><span data-mi="users"></span>Team</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('rocket', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('apiIc').innerHTML = I('book', 15);
+document.getElementById('wbIc').innerHTML = I('refresh', 14);
+document.getElementById('u1').innerHTML = I('activity', 14);
+document.getElementById('u2').innerHTML = I('send', 14);
+var navIcons = { n1:'grid', n2:'target' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.getElementById('pfIc').innerHTML = I('layers', 13);
+document.getElementById('pfc').innerHTML = I('chevron-down', 13);
+document.getElementById('tsIc').innerHTML = I('search', 13);
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-imp]').forEach(function (el) { el.innerHTML = I('user', 14); });
+document.querySelectorAll('[data-more]').forEach(function (el) { el.innerHTML = I('moreV', 14); });
+document.querySelectorAll('[data-tld]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tld'), 8); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-ni]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ni'), 14); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'], purple: ['var(--purple-bg)', 'var(--purple-text)'] };
+  Data.NOTIFICATIONS.sa.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- usage chart (Charts lives in ui.js, loaded after this script) ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  var el = document.getElementById('lmsChart');
+  if (el && window.Charts) {
+    el.innerHTML = Charts.line(
+      [
+        { name: 'API calls', color: '#5458E8', values: [1200, 1400, 1310, 1600, 1550, 1720, 1690, 1800, 1750, 1912] },
+        { name: 'Webhooks delivered', color: '#0E9384', values: [600, 700, 650, 760, 730, 810, 790, 880, 850, 905] }
+      ],
+      640, 220,
+      { xLabels: ['21', '22', '23', '24', '25', '26', '27', '28', '29', '30'] }
+    );
+  }
+});
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

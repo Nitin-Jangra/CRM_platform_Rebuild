@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Platform (branded)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+  .auth-brand { background: linear-gradient(160deg, #0E2A26 0%, #0C211E 55%, #0A1B18 100%); }
+  .auth-brand::before { background: radial-gradient(circle, rgba(14,147,132,0.35) 0%, rgba(14,147,132,0.10) 42%, transparent 68%); }
+  .auth-brand::after { background: radial-gradient(circle, rgba(11,117,104,0.28) 0%, transparent 65%); }
+  .auth-headline .accent { background: linear-gradient(100deg,#7EDFD0,#2BB8A6 55%,#0E9384); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .auth-chip svg { color: #7EDFD0; }
+  .auth-pane .btn-primary { background: #0E9384; box-shadow: 0 1px 2px rgba(10,80,70,0.35), inset 0 1px 0 rgba(255,255,255,0.14); }
+  .auth-pane .btn-primary:hover { background: #0B7568; }
+  .brand-note { position: fixed; bottom: 18px; right: 18px; z-index: 50; max-width: 300px; }
+</style>
+</head>
+<body>
+<div class="auth">
+
+  <div class="auth-brand">
+    <div class="auth-brand-top">
+      <div class="auth-logo">
+        <span class="logo-mark" id="logoMark" style="background:linear-gradient(135deg,#12B5A2 0%,#0B7568 100%);box-shadow:0 2px 6px rgba(6,60,52,0.5), inset 0 1px 0 rgba(255,255,255,0.25)"></span>
+        <div>
+          <div class="brand">Pulse Fitness</div>
+          <div class="tagline">Partner workspace</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-brand-mid">
+      <h1 class="auth-headline">Welcome to the <span class="accent">Pulse Fitness</span> partner suite.</h1>
+      <p class="auth-copy">Your tenant applies its own logo, colors and copy across sign-in, kiosks and emails. Everything below is driven by Admin · Branding.</p>
+      <div class="auth-chips">
+        <span class="auth-chip"><span data-ai="target"></span>Leads</span>
+        <span class="auth-chip"><span data-ai="grid"></span>People</span>
+        <span class="auth-chip"><span data-ai="kanban"></span>Tasks</span>
+        <span class="auth-chip"><span data-ai="inbox"></span>Tickets</span>
+      </div>
+    </div>
+    <div class="auth-brand-bottom">
+      <div class="stats">
+        <div class="stat"><div class="v tnum">5</div><div class="k">Modules</div></div>
+        <div class="stat"><div class="v tnum">6</div><div class="k">Branches</div></div>
+        <div class="stat"><div class="v tnum">99.9%</div><div class="k">Uptime · 90d</div></div>
+      </div>
+      © 2026 Pulse Fitness · Powered by Platform
+    </div>
+  </div>
+
+  <div class="auth-pane">
+    <div class="auth-card">
+      <div class="card">
+        <div class="auth-title">Sign in to Pulse Fitness</div>
+        <p class="auth-sub">Use your work email — the workspace is limited to Pulse Fitness staff.</p>
+        <form class="auth-form" onsubmit="return false;">
+          <div class="field">
+            <label class="label">Email</label>
+            <div class="input-wrap">
+              <span class="lead" data-ei="mail"></span>
+              <input class="input lg" type="email" placeholder="name@pulsefitness.in" style="padding-left:36px">
+            </div>
+          </div>
+          <div class="field">
+            <div class="row-between">
+              <label class="label">Password</label>
+              <a class="btn-link small" href="03-forgot-password.html">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+              <span class="lead" data-ei="lock"></span>
+              <input class="input lg" type="password" placeholder="Enter your password" style="padding-left:36px">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" onclick="location.href='../lms/01-leads.html'">Sign in</button>
+        </form>
+        <div class="auth-alt">Not you? <a href="01-login.html">Sign in to the default workspace</a></div>
+      </div>
+      <div class="auth-meta-list">
+        <div class="auth-meta-item"><span data-ei="palette"></span><span>Branded theme — teal primary, custom logo and tagline, configured in Admin · Branding.</span></div>
+        <div class="auth-meta-item"><span data-ei="info"></span><span>Access is restricted to authorised Pulse Fitness accounts.</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="card card-pad brand-note">
+  <div class="strong small">Reference capture</div>
+  <div class="small faint mt-2">Branded sign-in — tenant theme applied to the whole page.</div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 18);
+document.querySelectorAll('[data-ai]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ai'), 13); });
+document.querySelectorAll('[data-ei]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ei'), 15); });
+</script>
+</body>
+</html>

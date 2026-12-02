@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS · Track your ticket — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+.public-top .logo-text .brand { color: var(--text); }
+.public-top .logo-text .tagline { color: var(--text-3); }
+.form-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.track-row { display: flex; gap: 10px; }
+.track-row .input { font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.02em; }
+.result-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="public-shell">
+
+  <!-- ================= PUBLIC TOP ================= -->
+  <header class="public-top">
+    <div class="pt-brand">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Ticket desk</div></div>
+    </div>
+    <a class="link-btn" href="09-public-complaint-form.html">Raise a complaint<span class="lb" data-lb="arrow-right"></span></a>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <div class="public-body">
+    <div class="public-card narrow">
+
+      <div class="card card-pad">
+        <div class="form-title">Track your ticket</div>
+        <div class="small muted mt-2">Enter your reference number.</div>
+
+        <div class="track-row mt-5">
+          <input class="input mono grow" id="trackInput" type="text" value="TCK-2026-00031" placeholder="TCK-2026-00000" style="min-width:0">
+          <button class="btn btn-primary" id="trackBtn"><span data-tbi="search"></span>Track</button>
+        </div>
+
+        <!-- Result -->
+        <div id="trackResult" class="mt-6">
+          <div class="result-head">
+            <span class="mono strong" style="font-size:16px" id="resId">TCK-2026-00031</span>
+            <span class="chip blue"><span class="dot"></span>In Progress</span>
+          </div>
+          <div class="small muted mt-2" id="resDesc">Card machine not accepting payments at the front desk — technician scheduled with a spare terminal.</div>
+
+          <dl class="dl sm mt-5" style="grid-template-columns:110px 1fr">
+            <dt>Branch</dt><dd>HQ · Ashok Vihar</dd>
+            <dt>Opened</dt><dd class="tnum">26/11/2026 09:14</dd>
+            <dt>SLA due</dt><dd><span class="chip amber">Due in 4h</span></dd>
+            <dt>Category</dt><dd>Equipment</dd>
+          </dl>
+
+          <div class="overline mt-6 mb-4">Progress</div>
+          <div class="timeline">
+            <div class="tl-item accent">
+              <span class="tl-dot" data-tli="plus"></span>
+              <div class="tl-head"><span class="tl-title">Received</span><span class="tl-time">26/11/2026 09:14</span></div>
+              <div class="tl-body">Complaint logged via the public portal · SLA 8h</div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-dot" data-tli="user-plus"></span>
+              <div class="tl-head"><span class="tl-title">Assigned to Bilal Khan</span><span class="tl-time">26/11/2026 09:21</span></div>
+              <div class="tl-body">Routed to the Equipment queue at HQ · Ashok Vihar</div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-dot" data-tli="clipboard-list"></span>
+              <div class="tl-head"><span class="tl-title">Spare part ordered</span><span class="tl-time">26/11/2026 10:05</span></div>
+              <div class="tl-body">Replacement card terminal requested from store — ETA Friday</div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-dot" data-tli="wrench"></span>
+              <div class="tl-head"><span class="tl-title">In progress — technician scheduled</span><span class="tl-time">26/11/2026 15:40</span></div>
+              <div class="tl-body">Visit planned for Friday 10 AM · you will get an SMS when the technician leaves</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-sep mt-6"></div>
+        <div class="row-between mt-4">
+          <a class="link-btn" href="12-public-feedback.html">Something wrong? Give feedback<span class="lb" data-lb="message-square"></span></a>
+          <span class="small faint">Powered by Platform</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+document.querySelectorAll('[data-tli]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tli'), 8); });
+document.querySelectorAll('[data-tbi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tbi'), 14); });
+
+/* track lookup: known demo references resolve, anything else shows a clear error */
+(function () {
+  var KNOWN = {
+    'TCK-2026-00031': { state: 'In Progress', tone: 'blue', desc: 'Card machine not accepting payments at the front desk — technician scheduled with a spare terminal.' },
+    'TCK-2026-00013': { state: 'Resolved', tone: 'green', desc: 'Shower hot water fixed on 2 November — rated 5/5 by the requester.' },
+    'TCK-2026-00030': { state: 'Open', tone: 'gray', desc: 'Card machine not accepting payments — SLA breached, branch manager has been notified.' }
+  };
+  function resolve() {
+    var val = document.getElementById('trackInput').value.trim().toUpperCase();
+    var hit = KNOWN[val];
+    if (!hit) {
+      UI.toast('Ticket not found', 'error', 'Check the reference in your confirmation SMS');
+      return;
+    }
+    document.getElementById('resId').textContent = val;
+    document.getElementById('resDesc').textContent = hit.desc;
+    var chip = document.querySelector('#trackResult .result-head .chip');
+    chip.className = 'chip ' + hit.tone;
+    chip.innerHTML = '<span class="dot"></span>' + hit.state;
+    UI.toast('Ticket found', 'success', val + ' · ' + hit.state);
+  }
+  document.getElementById('trackBtn').addEventListener('click', resolve);
+  document.getElementById('trackInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') resolve(); });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

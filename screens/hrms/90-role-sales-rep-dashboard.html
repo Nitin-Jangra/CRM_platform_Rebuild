@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Dashboard — sales rep — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR (Me only) ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item on" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Rahul Bhatt</span><span class="u-role">Sales rep</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Greeting -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Good afternoon, Rahul</div>
+          <div class="page-sub">Monday, 30 November 2026 · HQ · Ashok Vihar</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Punch recorded via mobile GPS|success|Location: HQ · Ashok Vihar (14m accuracy)"><span id="pinIc"></span>Punch from mobile</button>
+          <button class="btn btn-primary" data-modal-open="modal-apply-quick"><span id="plusIc"></span>Apply leave</button>
+        </div>
+      </div>
+
+      <!-- Hero row -->
+      <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:16px;margin-bottom:16px" class="hero-grid">
+        <!-- Profile card -->
+        <div class="card card-pad">
+          <div class="row gap-3 mb-4">
+            <span id="heroAv"></span>
+            <div class="grow">
+              <div class="strong" style="font-size:16px">Rahul Bhatt</div>
+              <div class="small muted">Sales rep · Reports to Deepali Hooda</div>
+              <div class="mt-2"><span class="chip green"><span class="dot pulse"></span>Active shift</span></div>
+            </div>
+          </div>
+          <div class="dl" style="grid-template-columns:92px 1fr">
+            <dt>Email</dt><dd class="small truncate">rahul.bhatt@company.com</dd>
+            <dt>Phone</dt><dd class="small tnum">+91-9871220934</dd>
+            <dt>Branch</dt><dd class="small">HQ · Ashok Vihar</dd>
+            <dt>Reports to</dt><dd class="small">Deepali Hooda</dd>
+            <dt>Employee ID</dt><dd class="small mono">EMP-2058</dd>
+          </div>
+        </div>
+
+        <!-- Check-in hero -->
+        <div class="card card-pad" data-checkin-card style="background:linear-gradient(135deg,#5458E8 0%,#4548C9 60%,#3A3DB8 100%);border:0;color:#fff;position:relative;overflow:hidden">
+          <div style="position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.08)"></div>
+          <div style="position:absolute;bottom:-80px;left:30%;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05)"></div>
+          <div class="row-between" style="position:relative">
+            <div>
+              <div class="row gap-2 mb-3">
+                <span class="chip" style="background:rgba(255,255,255,0.18);color:#fff">Today</span>
+                <span class="chip" style="background:rgba(255,255,255,0.14);color:#E4E6FF" data-live-badge><span class="dot pulse"></span>Not marked yet</span>
+              </div>
+              <div class="row gap-6 wrap mt-4">
+                <div><div class="overline" style="color:#C3C5F5">Working time</div><div class="mono" style="font-size:26px;font-weight:700;margin-top:4px" data-timer data-timer-seconds="0">00:00:00</div></div>
+                <div><div class="overline" style="color:#C3C5F5">In</div><div class="strong tnum" style="font-size:15px;margin-top:6px">—</div></div>
+                <div><div class="overline" style="color:#C3C5F5">Out</div><div class="strong tnum" style="font-size:15px;margin-top:6px">—</div></div>
+                <div><div class="overline" style="color:#C3C5F5">Shift</div><div class="strong" style="font-size:15px;margin-top:6px">General · 9a–6p</div></div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="mono" style="font-size:15px;color:#D8DAFF" data-clock>01:34:51 PM</div>
+              <button class="btn btn-white btn-lg mt-3" data-checkin style="min-width:150px"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="grid grid-kpi mb-5" style="gap:12px">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Present days</span><span class="kpi-ico green" id="k1"></span></div>
+          <div class="kpi-value tnum">21</div>
+          <div class="kpi-meta">this month · 91% attendance</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Late arrivals</span><span class="kpi-ico amber" id="k2"></span></div>
+          <div class="kpi-value tnum">2</div>
+          <div class="kpi-meta">days this month · grace 10 min</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Leave available</span><span class="kpi-ico blue" id="k3"></span></div>
+          <div class="kpi-value tnum">11.5</div>
+          <div class="kpi-meta">days across all types</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Waiting on you</span><span class="kpi-ico gray" id="k4"></span></div>
+          <div class="kpi-value tnum">0</div>
+          <div class="kpi-meta">nothing pending from your side</div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="overline mb-3">Quick actions</div>
+      <div class="grid grid-auto mb-5" style="gap:12px">
+        <a class="card card-interactive card-pad" href="10-leave.html" style="text-decoration:none;color:inherit"><span class="kpi-ico indigo mb-2" id="q1"></span><div class="strong">Apply leave</div><div class="small faint mt-1">Time off</div></a>
+        <a class="card card-interactive card-pad" href="02-attendance.html" style="text-decoration:none;color:inherit"><span class="kpi-ico teal mb-2" id="q2"></span><div class="strong">Attendance</div><div class="small faint mt-1">Punch and timesheet</div></a>
+        <a class="card card-interactive card-pad" href="13-payroll.html" style="text-decoration:none;color:inherit"><span class="kpi-ico green mb-2" id="q3"></span><div class="strong">Payslips</div><div class="small faint mt-1">Pay and deductions</div></a>
+        <a class="card card-interactive card-pad" href="14-documents.html" style="text-decoration:none;color:inherit"><span class="kpi-ico purple mb-2" id="q4"></span><div class="strong">My documents</div><div class="small faint mt-1">HR and tax</div></a>
+        <a class="card card-interactive card-pad" href="../tasks/90-role-sales-rep-my-tasks.html" style="text-decoration:none;color:inherit"><span class="kpi-ico amber mb-2" id="q5"></span><div class="strong">My tasks</div><div class="small faint mt-1">Follow-ups and visits</div></a>
+        <a class="card card-interactive card-pad" href="17-profile.html" style="text-decoration:none;color:inherit"><span class="kpi-ico blue mb-2" id="q6"></span><div class="strong">My profile</div><div class="small faint mt-1">Details and contacts</div></a>
+      </div>
+
+      <!-- Balances + holidays -->
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px" class="bal-grid">
+        <div class="card">
+          <div class="card-header"><div><div class="title">Your leave balances</div><div class="sub">As of 30 Nov 2026</div></div><a class="link-btn" href="10-leave.html">View leave<span class="lb" data-lb="arrow-right"></span></a></div>
+          <div class="card-body">
+            <div class="stack-4">
+              <div class="row-between"><div class="row gap-2"><span class="chip indigo">Casual</span><span class="small muted">10 days / year</span></div><div class="strong tnum">6.0 left</div></div>
+              <div class="progress"><i style="width:60%"></i></div>
+              <div class="row-between mt-3"><div class="row gap-2"><span class="chip teal">Sick</span><span class="small muted">8 days / year</span></div><div class="strong tnum">3.5 left</div></div>
+              <div class="progress green"><i style="width:44%"></i></div>
+              <div class="row-between mt-3"><div class="row gap-2"><span class="chip purple">Comp-off</span><span class="small muted">earned this quarter</span></div><div class="strong tnum">2.0 left</div></div>
+              <div class="progress" style="--x:0"><i style="width:67%;background:var(--purple)"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="title">Upcoming holidays</div><div class="sub">Your branch calendar</div></div></div>
+          <div class="card-body stack-3">
+            <div class="row gap-3">
+              <span class="kpi-ico red" style="width:36px;height:36px" data-ki="sunrise"></span>
+              <div class="grow"><div class="strong">Christmas Day</div><div class="small faint">Thu 25 Dec 2026 · All branches</div></div>
+              <span class="chip green">Paid</span>
+            </div>
+            <div class="row gap-3">
+              <span class="kpi-ico amber" style="width:36px;height:36px" data-ki="calendar-days"></span>
+              <div class="grow"><div class="strong">New Year's Eve</div><div class="small faint">Thu 31 Dec 2026 · Restricted</div></div>
+              <span class="chip gray">Optional</span>
+            </div>
+            <div class="row gap-3">
+              <span class="kpi-ico indigo" style="width:36px;height:36px" data-ki="flag"></span>
+              <div class="grow"><div class="strong">Republic Day</div><div class="small faint">Tue 26 Jan 2027 · All branches</div></div>
+              <span class="chip green">Paid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="section-t mt-6">
+        <div class="row gap-2"><span class="t">Announcements</span><span class="badge-count" data-count-of="[data-ann]">0</span></div>
+      </div>
+      <div class="stack-3" id="annList"></div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Rahul Bhatt</div><div class="s">rahul.bhatt@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='90-role-sales-rep-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: QUICK APPLY LEAVE ================= -->
+  <div class="modal" id="modal-apply-quick">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Apply for leave</div>
+        <div class="modal-sub">Deepali Hooda approves your requests — usually within 24 hours on working days.</div>
+      </div>
+      <button class="btn-icon" data-modal-close id="mclose1"></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Leave type <span class="req">*</span></label>
+          <select class="select"><option>Casual leave</option><option>Sick leave</option><option>Comp-off</option><option>Paid leave</option><option>Loss of pay</option></select>
+        </div>
+        <div class="field"><label class="label">Total days</label><input class="input tnum" value="1 day" readonly></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">From <span class="req">*</span></label><input class="input" type="date" value="2026-12-07"></div>
+        <div class="field"><label class="label">To <span class="req">*</span></label><input class="input" type="date" value="2026-12-07"></div>
+      </div>
+      <label class="row gap-2 mt-4" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small muted">Half day on the last day (second half)</span></label>
+      <div class="field mt-4"><label class="label">Reason <span class="req">*</span></label><textarea class="textarea" placeholder="Short context helps your approver decide faster."></textarea></div>
+      <div class="small mt-3" style="color:var(--text-2)">Casual balance after this request: 5.0 days</div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Approver: Deepali Hooda · Sales manager</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Leave applied|Waiting for Deepali Hooda to approve">Submit request</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Rahul Bhatt', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Rahul Bhatt', 1);
+document.getElementById('heroAv').innerHTML = Data.avatarHtml('Rahul Bhatt', 3);
+document.getElementById('pinIc').innerHTML = I('mapPin', 15);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+document.getElementById('mclose1').innerHTML = I('x', 16);
+var navIcons = { n1:'grid', n2:'timer', n3:'plane', n4:'wallet', n5:'folder', n6:'user' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.getElementById('k1').innerHTML = I('check-circle', 14);
+document.getElementById('k2').innerHTML = I('clock', 14);
+document.getElementById('k3').innerHTML = I('plane', 14);
+document.getElementById('k4').innerHTML = I('inbox', 14);
+var qIcons = { q1:'plane', q2:'timer', q3:'wallet', q4:'folder', q5:'listChecks', q6:'user' };
+Object.keys(qIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(qIcons[k], 14); });
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+document.querySelectorAll('[data-ki]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ki'), 15); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+var cb = document.querySelector('[data-checkin]');
+if (cb) cb.innerHTML = I('play', 15) + ' Check in';
+
+/* notifications */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* announcements (read-only for sales rep) */
+(function () {
+  var list = document.getElementById('annList');
+  Data.ANNOUNCEMENTS.forEach(function (a) {
+    list.insertAdjacentHTML('beforeend',
+      '<div class="card card-pad" data-ann style="border-left:3px solid var(--primary)">' +
+      '<div class="row-between wrap"><div class="strong" style="font-size:14px">' + a.title + '</div><span class="small faint">' + a.when + '</span></div>' +
+      '<div class="small muted mt-2" style="line-height:1.6;max-width:720px">' + a.body + '</div>' +
+      '<div class="row gap-3 mt-3"><span class="chip indigo"><span class="dot"></span>' + a.audience + '</span><span class="small faint">By ' + a.author + '</span></div>' +
+      '</div>');
+  });
+  document.addEventListener('DOMContentLoaded', function () { if (window.UI) UI.refreshCounts(); });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+@media (max-width: 1024px) {
+  .hero-grid, .bal-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+</body>
+</html>

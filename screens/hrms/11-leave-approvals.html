@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Leave approvals — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item on" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Leave approvals</div>
+          <div class="page-sub">4 requests waiting for you · oldest first</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Queue refreshed|success|4 requests in your approval queue"><span id="refIc"></span>Refresh</button>
+          <button class="btn btn-primary" data-toast="Bulk decision sheet opened|info|Approve or decline several requests at once">Bulk review</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="la-tabs" data-filter-table="aprtable" data-filter-key="status">
+        <button class="tab on" data-tab="waiting">Waiting for you <span class="badge-count">4</span></button>
+        <button class="tab" data-tab="calendar">Team calendar</button>
+        <button class="tab" data-tab="compoff">Comp-off &amp; encashment <span class="badge-count">3</span></button>
+      </div>
+
+      <!-- Pane 1: request cards -->
+      <div data-pane="la-tabs" data-pane-key="waiting">
+        <div class="stack-3" id="aprStack"><!-- rendered by JS --></div>
+        <div class="banner info mt-4">
+          <span data-bi="info"></span>
+          <div><span class="b-title">SLA reminder</span><div class="b-text">Requests pending more than 48 hours escalate to Super Admin automatically.</div></div>
+        </div>
+      </div>
+
+      <!-- Pane 2: team calendar -->
+      <div data-pane="la-tabs" data-pane-key="calendar" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="title">Team calendar · December 2026</div><div class="sub">6 team members · approved and pending leave</div></div>
+            <div class="row gap-2 wrap">
+              <span class="lg-item"><i style="background:var(--amber-bg);border:1px dashed var(--amber)"></i>Pending</span>
+              <span class="lg-item"><i style="background:var(--primary-soft)"></i>Casual</span>
+              <span class="lg-item"><i style="background:var(--red-bg)"></i>Sick</span>
+              <span class="lg-item"><i style="background:var(--purple-bg)"></i>Comp-off</span>
+              <span class="lg-item"><i style="background:var(--teal-bg)"></i>Paid</span>
+              <span class="lg-item"><i style="background:var(--green-bg)"></i>Holiday</span>
+              <span class="lg-item"><i style="background:var(--surface-2);border:1px solid var(--border)"></i>WO</span>
+            </div>
+          </div>
+          <div class="card-body" style="overflow-x:auto">
+            <div class="tcal" id="tcal"><!-- rendered by JS --></div>
+          </div>
+          <div class="card-footer small faint">Click any pending request in the Waiting for you tab to decide it — the calendar updates immediately.</div>
+        </div>
+      </div>
+
+      <!-- Pane 3: comp-off & encashment -->
+      <div data-pane="la-tabs" data-pane-key="compoff" class="hidden">
+        <div class="stack-4">
+          <div class="card">
+            <div class="card-header"><div><div class="title">Comp-off requests</div><div class="sub">2 requests · earned on weekend or holiday work</div></div><span class="badge-count">2</span></div>
+            <div class="card-body stack-3" id="coList">
+              <div class="file-row">
+                <span class="avatar ac-6">RD</span>
+                <div class="grow">
+                  <div class="row gap-2"><span class="strong">Rupali Desai</span><span class="mono small faint">LV-330</span><span class="chip purple"><span class="dot"></span>Comp-off</span></div>
+                  <div class="small muted mt-1">6 Dec · <span class="tnum">1 day</span> · Worked Diwali weekend shift (14–15 Nov)</div>
+                </div>
+                <div class="row gap-2">
+                  <button class="btn btn-primary btn-sm" data-confirm="Comp-off approved|Rupali Desai notified · 1 day credited">Approve</button>
+                  <button class="btn btn-danger-soft btn-sm" data-toast="Comp-off declined|info|LV-330 · Rupali Desai notified">Decline</button>
+                </div>
+              </div>
+              <div class="file-row">
+                <span class="avatar ac-3">SS</span>
+                <div class="grow">
+                  <div class="row gap-2"><span class="strong">Sana Sheikh</span><span class="mono small faint">LV-318</span><span class="chip purple"><span class="dot"></span>Comp-off</span></div>
+                  <div class="small muted mt-1">13 Dec · <span class="tnum">1 day</span> · Winter carnival setup on Sunday 29 Nov</div>
+                </div>
+                <div class="row gap-2">
+                  <button class="btn btn-primary btn-sm" data-confirm="Comp-off approved|Sana Sheikh notified · 1 day credited">Approve</button>
+                  <button class="btn btn-danger-soft btn-sm" data-toast="Comp-off declined|info|LV-318 · Sana Sheikh notified">Decline</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div><div class="title">Encashment requests</div><div class="sub">1 request · leave days converted to payout</div></div><span class="badge-count">1</span></div>
+            <div class="card-body">
+              <div class="file-row">
+                <span class="avatar ac-1">NT</span>
+                <div class="grow">
+                  <div class="row gap-2"><span class="strong">Nitin</span><span class="mono small faint">EN-204</span><span class="chip gray"><span class="dot"></span>Encashment</span></div>
+                  <div class="small muted mt-1"><span class="tnum">2.0 days</span> from casual balance · <span class="tnum">₹3,180</span> per day · payout with December payroll</div>
+                </div>
+                <div class="row gap-2">
+                  <span class="strong tnum" style="font-size:15px">₹6,360</span>
+                  <button class="btn btn-primary btn-sm" data-confirm="Encashment approved|Nitin · ₹6,360 paid with December payroll">Approve</button>
+                  <button class="btn btn-danger-soft btn-sm" data-toast="Encashment declined|info|EN-204 · Nitin notified">Decline</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- shell icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('refIc').innerHTML = I('refresh', 15);
+var navIcons = { n1:'grid', n2:'timer', n3:'plane', n4:'wallet', n5:'folder', n6:'user', n7:'users', n8:'calendar-days', n9:'clipboard-check', n10:'users', n11:'bar-chart', n12:'building-2' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- approval cards (Data.LEAVES first 4) ---------- */
+(function () {
+  var typeChip = { 'Casual leave': 'blue', 'Sick leave': 'red', 'Comp-off': 'purple', 'Paid leave': 'green', 'Loss of pay': 'gray' };
+  var stack = document.getElementById('aprStack');
+  stack.innerHTML = Data.LEAVES.slice(0, 4).map(function (l) {
+    var sameDay = l.from === l.to;
+    var dates = sameDay ? l.from : (l.from + ' – ' + l.to);
+    return '<div class="card card-pad">' +
+      '<div class="row gap-3 wrap">' +
+      Data.avatarHtml(l.emp, 1) +
+      '<div class="grow" style="min-width:220px">' +
+      '<div class="row gap-2 wrap"><span class="strong" style="font-size:14px">' + l.emp + '</span><span class="mono small faint">' + l.id + '</span><span class="chip ' + typeChip[l.type] + '"><span class="dot"></span>' + l.type + '</span></div>' +
+      '<div class="small muted mt-1"><span class="tnum strong" style="color:var(--text)">' + dates + '</span> · <span class="tnum">' + l.days + ' day' + (l.days > 1 ? 's' : '') + '</span> · ' + l.reason + '</div>' +
+      '</div>' +
+      '<div class="row gap-2">' +
+      '<button class="btn btn-primary btn-sm" data-confirm="Leave approved|' + l.emp + ' notified">' + I('check', 13) + 'Approve</button>' +
+      '<button class="btn btn-danger-soft btn-sm" data-toast="Request declined|info|' + l.id + ' · ' + l.emp + ' notified">Decline</button>' +
+      '<button class="btn btn-ghost btn-sm" data-toast="Opening availability|info|December 2026 calendar · ' + l.emp + '">View availability</button>' +
+      '</div>' +
+      '</div></div>';
+  }).join('');
+})();
+
+/* ---------- team calendar grid ---------- */
+(function () {
+  var spans = {
+    'Mitali Jain':   [{ a: 4, b: 5, c: 'pend' }],
+    'Fardeen Khan':  [{ a: 1, b: 1, c: 'pend' }],
+    'Rupali Desai':  [{ a: 6, b: 6, c: 'pend' }],
+    'Sameer Kulkarni': [{ a: 10, b: 12, c: 'pend' }],
+    'Deepali Hooda': [{ a: 28, b: 29, c: 'cas' }],
+    'Rahul Bhatt':   [{ a: 22, b: 22, c: 'sick' }]
+  };
+  var people = ['Mitali Jain', 'Fardeen Khan', 'Rupali Desai', 'Sameer Kulkarni', 'Deepali Hooda', 'Rahul Bhatt'];
+  var grid = document.getElementById('tcal');
+  var html = '<div class="th" style="text-align:left">Employee</div>';
+  for (var d = 1; d <= 31; d++) {
+    var dow = new Date(2026, 11, d).getDay();
+    html += '<div class="th' + ((dow === 0 || dow === 6) ? ' wk' : '') + '">' + d + '</div>';
+  }
+  people.forEach(function (p) {
+    html += '<div class="emp">' + Data.avatarHtml(p, 2) + '<span class="nowrap">' + p.split(' ')[0] + ' ' + p.split(' ').slice(1).join(' ').charAt(0) + '.</span></div>';
+    for (var d = 1; d <= 31; d++) {
+      var dow = new Date(2026, 11, d).getDay();
+      var cls = 'cell';
+      if (dow === 0 || dow === 6) cls += ' wo';
+      else if (d === 25) cls += ' h';
+      else {
+        (spans[p] || []).forEach(function (s) { if (d >= s.a && d <= s.b) cls += ' ' + s.c; });
+      }
+      html += '<div class="' + cls + '"></div>';
+    }
+  });
+  grid.innerHTML = html;
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.tcal { display: grid; grid-template-columns: 130px repeat(31, minmax(20px, 1fr)); gap: 3px; min-width: 900px; }
+.tcal .th { font-size: 10.5px; color: var(--text-3); text-align: center; padding: 4px 0; font-weight: 600; }
+.tcal .th.wk { color: var(--text-3); background: var(--surface-2); border-radius: 5px; }
+.tcal .emp { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 7px; padding: 3px 6px 3px 0; }
+.tcal .cell { height: 22px; border-radius: 5px; background: var(--surface-3); }
+.tcal .cell.wo { background: var(--surface-2); border: 1px solid var(--border); }
+.tcal .cell.h { background: var(--green-bg); }
+.tcal .cell.pend { background: var(--amber-bg); border: 1px dashed var(--amber); }
+.tcal .cell.cas { background: var(--primary-soft); }
+.tcal .cell.sick { background: var(--red-bg); }
+.tcal .cell.comp { background: var(--purple-bg); }
+.tcal .cell.paid { background: var(--teal-bg); }
+.lg-item { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); font-weight: 600; }
+.lg-item i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+</style>
+</body>
+</html>

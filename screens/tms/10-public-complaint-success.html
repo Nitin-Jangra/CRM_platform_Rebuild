@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS · Complaint received — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+.state-ico.green { background: var(--green-bg); color: var(--green-text); }
+.state-brand { position: absolute; top: 22px; left: 24px; display: flex; align-items: center; gap: 10px; z-index: 5; }
+.state-brand .chip-brand { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px 8px 10px; box-shadow: var(--sh-xs); display: flex; align-items: center; gap: 9px; }
+.state-brand .logo-mark { width: 26px; height: 26px; border-radius: 8px; }
+.state-brand .logo-mark svg { width: 14px; height: 14px; }
+.state-brand .b-text { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.state-brand .b-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); margin-top: 1px; }
+.ref-card { display: inline-block; padding: 18px 34px; }
+.ref-card .ref-num { font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: 0.01em; color: var(--primary-text); }
+</style>
+</head>
+<body>
+<div class="state-page">
+
+  <!-- absolute logo chip top-left -->
+  <div class="state-brand">
+    <div class="chip-brand">
+      <span class="logo-mark" id="logoMark"></span>
+      <div><div class="b-text">Platform</div><div class="b-sub">Ticket desk</div></div>
+    </div>
+  </div>
+
+  <div class="state-card">
+    <div class="state-ico green" id="stateIco"></div>
+    <div class="state-title">Complaint received</div>
+    <div class="state-desc">Your reference number is below. We have alerted the HQ · Ashok Vihar facilities team — SLA 24 hours.</div>
+
+    <div class="mt-6">
+      <div class="card card-pad ref-card">
+        <div class="ref-num" id="refNum">TCK-2026-00031</div>
+        <div class="small faint mt-2">Save this number to track progress</div>
+      </div>
+    </div>
+
+    <div class="state-actions">
+      <a class="btn btn-primary" href="11-public-track-ticket.html" style="text-decoration:none">Track this ticket</a>
+      <a class="btn btn-ghost" href="09-public-complaint-form.html" style="text-decoration:none">Raise another</a>
+    </div>
+
+    <div class="state-code">A confirmation SMS was sent to +91 •••••210</div>
+  </div>
+
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 15);
+document.getElementById('stateIco').innerHTML = I('check-circle', 34);
+document.getElementById('refNum').textContent = 'TCK-2026-00031';
+
+/* copy reference on click */
+document.getElementById('refNum').addEventListener('click', function () {
+  if (navigator.clipboard) navigator.clipboard.writeText('TCK-2026-00031');
+  UI.toast('Reference copied', 'success', 'TCK-2026-00031 is on your clipboard');
+});
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Roster planner — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item on" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Roster planner</div>
+          <div class="page-sub">Week 49 · 30 Nov – 6 Dec · All branches</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Roster copied|success|Week 49 shifts copied into Week 50 as drafts"><span id="copyIc"></span>Copy to next week</button>
+          <button class="btn btn-primary" data-modal-open="modal-publish"><span id="sendIc"></span>Publish roster</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="card card-pad mb-4" style="padding:12px 16px">
+        <div class="row gap-3 wrap">
+          <div class="seg" id="viewSeg">
+            <button data-view="Day">Day</button>
+            <button class="on" data-view="Week">Week</button>
+            <button data-view="Month">Month</button>
+          </div>
+          <div class="row gap-1">
+            <button class="btn-icon sm" id="wkPrev" data-tip="Previous week"></button>
+            <span class="small strong tnum" id="weekLabel" style="min-width:112px;text-align:center">30 Nov – 6 Dec</span>
+            <button class="btn-icon sm" id="wkNext" data-tip="Next week"></button>
+          </div>
+          <span class="spacer"></span>
+          <button class="sel" data-menu="menu-branch-planner"><span id="bIc"></span><span class="lbl faint">Branch&nbsp;</span><span class="val">All branches</span><span class="chev" id="bChev"></span></button>
+          <button class="btn btn-primary btn-sm" data-modal-open="modal-publish"><span id="pubIc"></span>Publish</button>
+        </div>
+      </div>
+
+      <!-- Roster grid -->
+      <div class="roster mb-4" id="rosterGrid"><!-- rendered by JS --></div>
+      <div class="small faint mb-5">Click any cell to edit the shift · M = Morning 6a–2p · G = General 9a–6p · E = Evening 2p–10p</div>
+
+      <!-- Coverage alerts -->
+      <div class="card">
+        <div class="card-header"><div><div class="title">Coverage alerts</div><div class="sub">Auto-checked against minimum staffing rules</div></div><span class="chip amber"><span class="dot"></span>2 open</span></div>
+        <div class="card-body stack-3">
+          <div class="banner warn">
+            <span data-bi="alert-triangle"></span>
+            <div>
+              <div class="b-title">Thu 3 Dec — Front desk short-staffed</div>
+              <div class="b-text">Only 2 of 4 front-desk shifts assigned for Saket and Noida. Move one General shift across, or post a swap request to the bench.</div>
+            </div>
+            <button class="btn btn-soft btn-sm" style="margin-left:auto;flex:none" data-toast="Assign dialog opened|info|Pick a cover person for Thu 3 Dec">Assign cover</button>
+          </div>
+          <div class="banner warn">
+            <span data-bi="alert-triangle"></span>
+            <div>
+              <div class="b-title">Sat 5 Dec — Only 1 trainer scheduled</div>
+              <div class="b-text">The morning floor needs at least 2 trainers. Shift Zara's evening to morning, or open the slot for overtime.</div>
+            </div>
+            <button class="btn btn-soft btn-sm" style="margin-left:auto;flex:none" data-toast="Shift editor opened|info|Sat 5 Dec · morning floor">Fix shift</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos selectable" id="menu-branch-planner" style="width:250px">
+    <div class="menu-head"><div class="t">Roster scope</div><div class="s">Plan shifts for one branch</div></div>
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+    <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+    <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+    <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+    <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+    <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: PUBLISH ROSTER ================= -->
+  <div class="modal" id="modal-publish">
+    <div class="modal-head">
+      <div><div class="modal-title">Publish roster</div><div class="modal-sub">Unpublished weeks stay visible to managers only.</div></div>
+      <button class="btn-icon" data-modal-close data-x></button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label class="label">Scope <span class="req">*</span></label>
+        <select class="select"><option>Week 49 · All branches</option><option>Week 49 · HQ · Ashok Vihar</option><option>Week 49 · HQ · Gurgaon Sector 102</option><option>Week 49 · HQ · Saket</option></select>
+      </div>
+      <label class="row gap-3 mt-4" style="cursor:pointer">
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+        <span class="small strong">Notify people on WhatsApp and email</span>
+      </label>
+      <div class="field mt-4"><label class="label">Note to the team</label><textarea class="textarea" placeholder="Optional note — e.g. Evening shifts move 30 min later during December…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">38 shifts · 12 people in scope</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Roster published|38 shifts · 12 people notified">Publish</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('copyIc').innerHTML = I('copy', 15);
+document.getElementById('sendIc').innerHTML = I('send', 15);
+document.getElementById('wkPrev').innerHTML = I('chevron-left', 14);
+document.getElementById('wkNext').innerHTML = I('chevron-right', 14);
+document.getElementById('bIc').innerHTML = I('building', 13);
+document.getElementById('bChev').innerHTML = I('chevron-down', 13);
+document.getElementById('pubIc').innerHTML = I('send', 13);
+document.querySelectorAll('[data-x]').forEach(function (el) { el.innerHTML = I('x', 16); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+
+/* notifications */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- roster grid ---------- */
+var empByName = {};
+Data.EMPLOYEES.forEach(function (e) { empByName[e.name] = e; });
+var DAYS = ['Mon 30', 'Tue 1', 'Wed 2', 'Thu 3', 'Fri 4', 'Sat 5', 'Sun 6'];
+var MONTHS = ['Nov', 'Nov', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec'];
+var SHIFT = {
+  M: { cls: 'blue', label: 'M · 6a–2p' },
+  G: { cls: 'indigo', label: 'G · 9a–6p' },
+  E: { cls: 'purple', label: 'E · 2p–10p' },
+  O: { cls: 'gray', label: 'Off' }
+};
+var PLAN = {
+  'Deepali Hooda': ['M', 'G', 'M', 'E', 'M', 'G', 'O'],
+  'Omkar Qureshi': ['G', 'G', 'G', 'G', 'G', 'O', 'O'],
+  'Zara Eapen': ['E', 'E', 'M', 'M', 'M', 'O', 'G'],
+  'Jyoti Lamba': ['G', 'G', 'O', 'G', 'G', 'G', 'O'],
+  'Arjun Mehta': ['M', 'M', 'O', 'M', 'E', 'G', 'E']
+};
+(function () {
+  var html = '<div class="roster-head roster-corner">Employee</div>';
+  DAYS.forEach(function (d, i) {
+    html += '<div class="roster-head' + (i === 0 ? ' tdy' : '') + '">' + d + (i === 0 ? ' <span class="chip indigo" style="margin-left:6px">Today</span>' : '') + '</div>';
+  });
+  Object.keys(PLAN).forEach(function (name) {
+    html += '<div class="roster-emp">' + Data.avatarHtml(name, 2) + '<div><div class="small strong nowrap">' + name.split(' ')[0] + '</div><div class="small faint nowrap">' + (empByName[name] || {}).dept + '</div></div></div>';
+    PLAN[name].forEach(function (code, i) {
+      var s = SHIFT[code];
+      var we = i >= 5;
+      var tdy = i === 0;
+      html += '<div class="roster-cell' + (we ? ' we' : '') + (tdy ? ' tdy' : '') + '" data-toast="Opening shift editor|info|' + name + ' · ' + DAYS[i] + ' ' + MONTHS[i] + '">' +
+        '<span class="chip ' + s.cls + '">' + s.label + '</span></div>';
+    });
+  });
+  document.getElementById('rosterGrid').innerHTML = html;
+})();
+
+/* ---------- toolbar interactions ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  /* view segment */
+  document.querySelectorAll('#viewSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#viewSeg button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      UI.toast('Switched to ' + b.getAttribute('data-view') + ' view', 'info', b.getAttribute('data-view') === 'Week' ? 'Week 49 · 30 Nov – 6 Dec' : 'Showing ' + b.getAttribute('data-view').toLowerCase() + ' layout');
+    });
+  });
+  /* week navigation */
+  var weeks = [
+    { label: '23 Nov – 29 Nov', name: 'Week 48' },
+    { label: '30 Nov – 6 Dec', name: 'Week 49' },
+    { label: '7 Dec – 13 Dec', name: 'Week 50' }
+  ];
+  var wIdx = 1;
+  function go(delta) {
+    var next = Math.min(weeks.length - 1, Math.max(0, wIdx + delta));
+    if (next === wIdx) { UI.toast('End of planning horizon', 'info', weeks[wIdx].name + ' is the last published week'); return; }
+    wIdx = next;
+    document.getElementById('weekLabel').textContent = weeks[wIdx].label;
+    UI.toast('Switched to ' + weeks[wIdx].name, 'info', weeks[wIdx].label + (wIdx < 1 ? ' · read-only past week' : ''));
+  }
+  document.getElementById('wkPrev').addEventListener('click', function () { go(-1); });
+  document.getElementById('wkNext').addEventListener('click', function () { go(1); });
+  /* branch scope toast when changed */
+  document.getElementById('menu-branch-planner').addEventListener('click', function (e) {
+    var opt = e.target.closest('[data-menu-option]');
+    if (opt && !opt.classList.contains('on')) setTimeout(function () {
+      UI.toast('Roster scope changed', 'info', 'Planning for ' + opt.textContent.trim());
+    }, 0);
+  });
+});
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.roster { display: grid; grid-template-columns: 120px repeat(7, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.roster-head { background: var(--surface-2); padding: 10px 12px; font-size: 11.5px; font-weight: 700; color: var(--text-3); display: flex; align-items: center; }
+.roster-head.tdy { color: var(--primary-text); background: var(--primary-soft); }
+.roster-corner { color: var(--text); }
+.roster-emp { background: var(--surface); padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+.roster-cell { background: var(--surface); padding: 6px 5px; display: flex; align-items: center; justify-content: center; min-height: 56px; cursor: pointer; transition: background var(--t-fast); }
+.roster-cell:hover { background: var(--surface-3); }
+.roster-cell.we { background: var(--surface-2); }
+.roster-cell.we:hover { background: var(--surface-3); }
+.roster-cell.tdy { background: var(--primary-soft); }
+.roster-cell.tdy:hover { background: var(--primary-soft-2); }
+.roster-cell .chip { font-size: 11px; height: 21px; }
+@media (max-width: 1024px) { .roster { grid-template-columns: 96px repeat(7, 1fr); } .roster-cell .chip { font-size: 10px; } }
+</style>
+</body>
+</html>

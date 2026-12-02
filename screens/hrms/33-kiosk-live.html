@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Kiosk live view — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+
+<div class="kiosk">
+  <!-- Top: identity + clock -->
+  <div class="kiosk-top">
+    <div class="row gap-3">
+      <span class="logo-mark" id="logoMark"></span>
+      <div>
+        <div class="strong" style="font-size:19px;letter-spacing:-0.01em;color:#F4F5F8">HQ · Ashok Vihar — Main gate</div>
+        <div class="row gap-2 mt-1">
+          <span class="chip" style="background:rgba(14,159,93,0.16);color:#4ADE97;border:1px solid rgba(14,159,93,0.3)"><span class="dot pulse"></span>Live</span>
+          <span class="chip" style="background:rgba(255,255,255,0.07);color:#9BA1AD;border:1px solid rgba(255,255,255,0.12)">Demo prototype</span>
+        </div>
+      </div>
+    </div>
+    <div class="kiosk-clock">
+      <div class="time tnum" data-clock>--:--:--</div>
+      <div class="date">Monday, 30 November 2026</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="kiosk-main">
+    <div class="kiosk-card">
+      <div class="kiosk-title">Face check-in</div>
+      <div class="kiosk-sub">Stand within the frame — the punch is recorded automatically</div>
+      <div class="kiosk-camera scanning live-cam">
+        <span id="camIc"></span>
+        <div class="strong pulse-text" style="font-size:17px;color:#C9CDD8">Look at the camera</div>
+        <div class="progress live-prog"><i style="width:70%"></i></div>
+        <div class="small" style="color:#8A90A0">Match confidence 70% — hold still</div>
+      </div>
+    </div>
+
+    <div class="kiosk-card">
+      <div class="row-between">
+        <div><div class="kiosk-title">Live punches</div><div class="kiosk-sub">Face match kiosk · newest first</div></div>
+        <div class="row gap-5">
+          <div style="text-align:right"><div class="kiosk-sub" style="margin-top:0">Punched in today</div><div class="mono tnum" style="font-size:26px;font-weight:700;color:#F4F5F8;line-height:1.15">58</div></div>
+          <div style="text-align:right"><div class="kiosk-sub" style="margin-top:0">Late</div><div class="mono tnum" style="font-size:26px;font-weight:700;color:#FFB454;line-height:1.15">6</div></div>
+        </div>
+      </div>
+      <div class="kiosk-feed" id="liveFeed"><!-- rendered by JS --></div>
+    </div>
+  </div>
+
+  <!-- Footer strip -->
+  <div class="kiosk-foot">Kiosk v2.14 · HRMS</div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('camIc').innerHTML = I('scan-face', 56);
+
+var AV_COLORS = ['#5458E8', '#0E9384', '#D6437C', '#C77E14', '#1D7FDB', '#8A4FDB', '#0E9F5D', '#5C6270'];
+function punchAvatar(name) {
+  var c = AV_COLORS[Data.avatarColor(name)];
+  return '<span class="p-av" style="background:' + c + '">' + Data.initials(name) + '</span>';
+}
+function punchRow(name, meta, time) {
+  return '<div class="kiosk-punch">' + punchAvatar(name) +
+    '<div class="grow"><div class="p-name">' + name + '</div><div class="p-meta">' + meta + '</div></div>' +
+    '<span class="kiosk-chip-in in">IN</span>' +
+    '<span class="p-time">' + time + '</span>' +
+    '</div>';
+}
+document.getElementById('liveFeed').innerHTML =
+  punchRow('Rahul Bhatt', 'Half-day window · face match 95%', '10:22 AM') +
+  punchRow('Nisha Verma', 'On time · face match 98%', '09:06 AM') +
+  punchRow('Arjun Mehta', 'On time · face match 97%', '08:59 AM') +
+  punchRow('Zara Eapen', 'On time · face match 96%', '06:00 AM');
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.live-cam { gap: 18px; padding: 34px 24px; }
+.live-cam svg { width: 56px; height: 56px; opacity: 0.85; }
+@keyframes lookPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
+.pulse-text { animation: lookPulse 2.4s var(--ease) infinite; }
+.live-prog { width: 240px; height: 7px; }
+.kiosk .progress { background: rgba(255,255,255,0.12); }
+.kiosk .progress > i { background: var(--primary); }
+.kiosk .p-av { color: #fff; }
+.kiosk-foot { text-align: center; color: #6B7080; font-size: 12px; padding-top: 16px; letter-spacing: 0.02em; }
+.kiosk-feed { max-height: 420px; }
+</style>
+</body>
+</html>

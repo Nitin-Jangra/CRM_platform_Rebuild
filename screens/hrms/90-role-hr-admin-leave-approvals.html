@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Leave approvals — HR admin — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item on" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Jyoti Lamba</span><span class="u-role">HR admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Leave approvals</div>
+          <div class="page-sub">4 requests waiting for you · HR admin queue</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Queue refreshed|success|4 requests in your approval queue"><span id="refIc"></span>Refresh</button>
+          <button class="btn btn-primary" data-toast="Bulk decision sheet opened|info|Approve or decline all 4 pending requests in one pass">Bulk review</button>
+        </div>
+      </div>
+
+      <!-- Escalation banner -->
+      <div class="banner warn mb-4">
+        <span data-bi="clock"></span>
+        <div><span class="b-title">Approvals auto-escalate after 48 hours</span><div class="b-text">Requests still pending past the SLA move to Super Admin automatically — decide early to keep control.</div></div>
+      </div>
+
+      <!-- Request cards -->
+      <div class="stack-3" id="aprStack"><!-- rendered by JS --></div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Jyoti Lamba</div><div class="s">jyoti.lamba@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- shell icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Jyoti Lamba', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Jyoti Lamba', 1);
+document.getElementById('refIc').innerHTML = I('refresh', 15);
+var navIcons = { n1:'grid', n2:'timer', n3:'plane', n4:'wallet', n5:'folder', n6:'user', n7:'users', n8:'calendar-days', n9:'clipboard-check', n10:'users', n11:'bar-chart', n12:'building-2' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- approval cards (Data.LEAVES first 4) ---------- */
+(function () {
+  var typeChip = { 'Casual leave': 'blue', 'Sick leave': 'red', 'Comp-off': 'purple', 'Paid leave': 'green', 'Loss of pay': 'gray' };
+  var stack = document.getElementById('aprStack');
+  stack.innerHTML = Data.LEAVES.slice(0, 4).map(function (l) {
+    var sameDay = l.from === l.to;
+    var dates = sameDay ? l.from : (l.from + ' – ' + l.to);
+    return '<div class="card card-pad">' +
+      '<div class="row gap-3 wrap">' +
+      Data.avatarHtml(l.emp, 1) +
+      '<div class="grow" style="min-width:220px">' +
+      '<div class="row gap-2 wrap"><span class="strong" style="font-size:14px">' + l.emp + '</span><span class="mono small faint">' + l.id + '</span><span class="chip ' + typeChip[l.type] + '"><span class="dot"></span>' + l.type + '</span></div>' +
+      '<div class="small muted mt-1"><span class="tnum strong" style="color:var(--text)">' + dates + '</span> · <span class="tnum">' + l.days + ' day' + (l.days > 1 ? 's' : '') + '</span> · ' + l.reason + '</div>' +
+      '</div>' +
+      '<div class="row gap-2">' +
+      '<button class="btn btn-primary btn-sm" data-confirm="Leave approved|' + l.emp + ' notified">' + I('check', 13) + 'Approve</button>' +
+      '<button class="btn btn-danger-soft btn-sm" data-toast="Request declined|info|' + l.id + ' · ' + l.emp + ' notified">Decline</button>' +
+      '<button class="btn btn-ghost btn-sm" data-toast="Opening availability|info|December 2026 calendar · ' + l.emp + '">View availability</button>' +
+      '</div>' +
+      '</div></div>';
+  }).join('');
+})();
+
+
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+</style>
+</body>
+</html>

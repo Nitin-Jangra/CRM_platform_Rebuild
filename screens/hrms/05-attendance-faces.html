@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Face registration — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item on" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Face registration</div>
+          <div class="page-sub">Kiosk face match enrolment</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Match threshold settings|info|Edit thresholds in Admin → Attendance admin"><span id="gearIc"></span>Match settings</button>
+        </div>
+      </div>
+
+      <!-- Banner -->
+      <div class="banner info mb-4">
+        <span data-bi="shield-check"></span>
+        <div>
+          <div class="b-title">Privacy and review flow</div>
+          <div class="b-text">Photos are processed on-device. HR review required before a face is active for kiosk punches.</div>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="grid grid-kpi mb-5" style="gap:12px">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Registered</span><span class="kpi-ico green" id="k1"></span></div>
+          <div class="kpi-value tnum">14</div>
+          <div class="kpi-meta">active for kiosk punches</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Pending</span><span class="kpi-ico amber" id="k2"></span></div>
+          <div class="kpi-value tnum">4</div>
+          <div class="kpi-meta">awaiting HR review</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Failed matches today</span><span class="kpi-ico red" id="k3"></span></div>
+          <div class="kpi-value tnum">2</div>
+          <div class="kpi-meta">across 3 kiosks</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="faces">
+        <button class="tab on" data-tab="pending">Pending review <span class="badge-count">4</span></button>
+        <button class="tab" data-tab="reg">Registered <span class="badge-count">14</span></button>
+        <button class="tab" data-tab="issues">Issues <span class="badge-count">2</span></button>
+      </div>
+
+      <!-- ============ PANE: PENDING REVIEW ============ -->
+      <div data-pane="faces" data-pane-key="pending">
+        <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px" id="pendingGrid"><!-- rendered by JS --></div>
+      </div>
+
+      <!-- ============ PANE: REGISTERED ============ -->
+      <div data-pane="faces" data-pane-key="reg" class="hidden">
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="dtable" data-table="facesreg" data-page-size="8">
+              <thead>
+                <tr>
+                  <th data-sort="name">Employee <span class="sort-ic" data-si="1"></span></th>
+                  <th data-sort="enrolled" style="width:130px">Enrolled <span class="sort-ic" data-si="2"></span></th>
+                  <th style="width:190px">Device</th>
+                  <th style="width:220px">Quality score</th>
+                  <th style="width:64px"></th>
+                </tr>
+              </thead>
+              <tbody id="regRows"><!-- rendered by JS --></tbody>
+            </table>
+          </div>
+          <div class="pager" data-pager="facesreg">
+            <span class="info">—</span>
+            <div class="pages"></div>
+          </div>
+        </div>
+        <div class="small faint mt-3">Quality score is computed from on-device frame sharpness, pose and lighting at enrolment time</div>
+      </div>
+
+      <!-- ============ PANE: ISSUES ============ -->
+      <div data-pane="faces" data-pane-key="issues" class="hidden">
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="dtable">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Issue</th>
+                  <th style="width:220px">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="row gap-3" style="min-width:190px"><span id="isAv1"></span><div class="grow"><div class="cell-main nowrap">Vivek Chauhan</div><div class="cell-sub mono nowrap">EMP-2060</div></div></div></td>
+                  <td class="small" style="color:var(--red-text)">3 failed matches at Kiosk · Gurgaon gate today — low light at the evening shift entry</td>
+                  <td><div class="row gap-2"><button class="btn btn-soft btn-sm" data-toast="Re-enrolment started|info|Kiosk will capture 3 frames on the next punch">Re-enrol</button><button class="btn btn-ghost btn-sm" data-toast="Kiosk view opens on the device|info|Kiosk · Gurgaon gate live view">View kiosk</button></div></td>
+                </tr>
+                <tr>
+                  <td><div class="row gap-3" style="min-width:190px"><span id="isAv2"></span><div class="grow"><div class="cell-main nowrap">Nandini Rao</div><div class="cell-sub mono nowrap">EMP-2061</div></div></div></td>
+                  <td class="small" style="color:var(--red-text)">Face not detected since 27 Nov — new glasses and hairstyle; kiosk suggests re-enrolment</td>
+                  <td><div class="row gap-2"><button class="btn btn-soft btn-sm" data-toast="Re-enrolment started|info|Kiosk will capture 3 frames on the next punch">Re-enrol</button><button class="btn btn-ghost btn-sm" data-toast="Opening profile|info|Nandini Rao · EMP-2061">View profile</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('gearIc').innerHTML = I('settings', 15);
+document.querySelectorAll('[data-x]').forEach(function (el) { el.innerHTML = I('x', 16); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.getElementById('k1').innerHTML = I('scan-face', 14);
+document.getElementById('k2').innerHTML = I('clock', 14);
+document.getElementById('k3').innerHTML = I('alert-triangle', 14);
+document.getElementById('isAv1').innerHTML = Data.avatarHtml('Vivek Chauhan', 0);
+document.getElementById('isAv2').innerHTML = Data.avatarHtml('Nandini Rao', 0);
+
+/* notifications */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+var empByName = {};
+Data.EMPLOYEES.forEach(function (e) { empByName[e.name] = e; });
+
+/* ---------- pending review cards ---------- */
+(function () {
+  var pending = [
+    { name: 'Mitali Jain', captured: '30/11/2026', device: 'Kiosk · Gurgaon gate' },
+    { name: 'Fardeen Khan', captured: '30/11/2026', device: 'Kiosk · Gurgaon gate' },
+    { name: 'Rupali Desai', captured: '29/11/2026', device: 'Kiosk · Reception' },
+    { name: 'Sameer Kulkarni', captured: '29/11/2026', device: 'Kiosk · Reception' }
+  ];
+  document.getElementById('pendingGrid').innerHTML = pending.map(function (p) {
+    var e = empByName[p.name] || {};
+    return '<div class="card card-interactive card-pad">' +
+      '<div class="face-photo"><span class="fp-ic">' + I('camera', 28) + '</span></div>' +
+      '<div class="row-between"><div class="strong" style="font-size:14px">' + p.name + '</div><span class="small mono faint">' + (e.id || '') + '</span></div>' +
+      '<div class="small faint mt-1">Captured ' + p.captured + ' · ' + p.device + '</div>' +
+      '<div class="row gap-2 mt-2"><span class="chip gray">Gurgaon Sector 102</span><span class="chip blue">New hire</span></div>' +
+      '<div class="row gap-2 mt-3">' +
+      '<button class="btn btn-soft btn-sm grow" data-confirm="Face approved|Kiosk punches enabled for ' + p.name.split(' ')[0] + '">Approve</button>' +
+      '<button class="btn btn-danger-soft btn-sm grow" data-confirm="Face rejected|' + p.name.split(' ')[0] + ' asked to re-enrol at the kiosk">Reject</button>' +
+      '</div>' +
+      '</div>';
+  }).join('');
+})();
+
+/* ---------- registered table ---------- */
+(function () {
+  var devices = ['Kiosk · Main gate', 'Kiosk · Reception', 'Kiosk · Gurgaon gate'];
+  var dates = ['12/11/2026', '08/11/2026', '02/11/2026', '28/10/2026', '21/10/2026', '15/10/2026', '09/10/2026', '30/09/2026', '22/09/2026', '14/09/2026', '06/09/2026', '29/08/2026', '18/08/2026', '05/08/2026'];
+  var quality = [97, 94, 96, 91, 89, 95, 92, 88, 93, 90, 96, 92, 89, 94];
+  var rows = Data.EMPLOYEES.slice(0, 14).map(function (e, i) {
+    return { name: e.name, id: e.id, date: dates[i] || '01/08/2026', key: (dates[i] || '01/08/2026').split('/').reverse().join(''), device: devices[i % 3], q: quality[i] };
+  });
+  document.getElementById('regRows').innerHTML = rows.map(function (r) {
+    var color = r.q >= 95 ? 'var(--green)' : (r.q >= 90 ? 'var(--primary)' : 'var(--amber)');
+    var search = (r.name + ' ' + r.id + ' ' + r.device).toLowerCase();
+    return '<tr data-row data-search="' + search + '" data-sort-name="' + r.name.toLowerCase() + '" data-sort-enrolled="' + r.key + '">' +
+      '<td><div class="row gap-3" style="min-width:190px">' + Data.avatarHtml(r.name, 0) + '<div class="grow"><div class="cell-main nowrap">' + r.name + '</div><div class="cell-sub mono nowrap">' + r.id + '</div></div></div></td>' +
+      '<td class="small tnum strong">' + r.date + '</td>' +
+      '<td class="small muted nowrap">' + r.device + '</td>' +
+      '<td><div class="row gap-3"><span class="tnum strong" style="min-width:26px">' + r.q + '</span><div class="hbar grow" style="max-width:110px"><i style="width:' + r.q + '%;background:' + color + '"></i></div></div></td>' +
+      '<td><div class="row-actions"><button class="btn-icon sm" data-tip="Re-enrol" data-toast="Re-enrolment started|info|' + r.name + ' — kiosk will capture 3 frames on the next punch">' + I('refresh', 14) + '</button></div></td>' +
+      '</tr>';
+  }).join('');
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.face-photo { aspect-ratio: 1 / 1; background: var(--surface-3); border: 1px dashed var(--border-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text-3); margin-bottom: 12px; }
+.face-photo .fp-ic { display: flex; }
+</style>
+</body>
+</html>

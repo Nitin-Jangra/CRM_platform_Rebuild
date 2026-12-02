@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Employees — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item on" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Employees</div>
+          <div class="page-sub">24 people across 6 departments · 5 branches</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Export queued|success|24 employees will be emailed as CSV in 2 minutes"><span id="expIc"></span>Export</button>
+          <button class="btn btn-primary" data-modal-open="modal-add-emp"><span id="plusIc"></span>Add employee</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="card card-pad mb-4" style="padding:14px 16px">
+        <div class="row gap-2 wrap">
+          <div class="input-wrap" style="width:250px">
+            <span class="lead" id="searchIc2"></span>
+            <input class="input" type="text" placeholder="Search name, ID or branch" data-table-search="emp">
+          </div>
+          <button class="sel" data-menu="menu-empdept"><span id="f1"></span><span class="lbl faint">Department&nbsp;</span><span class="val">All departments</span><span class="chev" id="fc1"></span></button>
+          <button class="sel" data-menu="menu-empstatus"><span id="f2"></span><span class="lbl faint">Status&nbsp;</span><span class="val">All statuses</span><span class="chev" id="fc2"></span></button>
+          <button class="sel" data-menu="menu-empbranch"><span id="f3"></span><span class="lbl faint">Branch&nbsp;</span><span class="val">All branches</span><span class="chev" id="fc3"></span></button>
+          <span class="spacer"></span>
+          <div class="seg" id="viewSeg">
+            <button class="on" data-view="table"><span data-vi="list"></span>Table</button>
+            <button data-view="cards"><span data-vi="grid"></span>Cards</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table view -->
+      <div id="empTablePane">
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="dtable" data-table="emp" data-page-size="9" data-empty="emp-empty">
+              <thead>
+                <tr>
+                  <th data-sort="name">Employee <span class="sort-ic" data-si="1"></span></th>
+                  <th style="width:150px">Department</th>
+                  <th style="width:150px">Branch</th>
+                  <th style="width:150px">Shift</th>
+                  <th data-sort="att" style="width:180px">Attendance (30d) <span class="sort-ic" data-si="2"></span></th>
+                  <th style="width:120px">Status</th>
+                  <th style="width:80px"></th>
+                </tr>
+              </thead>
+              <tbody id="empRows"><!-- rendered by JS --></tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="emp-empty">
+            <div class="art" data-art="users"></div>
+            <div class="t">No employees match these filters</div>
+            <div class="s">Try a different department, status or branch — or clear the search box.</div>
+            <div class="cta"><button class="btn btn-soft" id="empReset">Reset filters</button></div>
+          </div>
+          <div class="pager" data-pager="emp">
+            <span class="info">—</span>
+            <div class="pages"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards view -->
+      <div id="empCardsPane" class="hidden">
+        <div class="grid grid-auto" id="empCards" style="gap:12px"><!-- rendered by JS --></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-empdept" data-filter-table="emp" data-filter-key="dept" style="width:220px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all">All departments<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Trainers">Trainers<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Front Desk">Front Desk<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Sales">Sales<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Housekeeping">Housekeeping<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Management">Management<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Maintenance">Maintenance<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable" id="menu-empstatus" data-filter-table="emp" data-filter-key="status" style="width:200px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all">All statuses<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Active">Active<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="On leave">On leave<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Probation">Probation<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Exited">Exited<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-empbranch" data-filter-table="emp" data-filter-key="branch" style="width:220px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all">All branches<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Ashok Vihar">HQ · Ashok Vihar<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Gurgaon Sector 102">HQ · Gurgaon Sector 102<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Saket">HQ · Saket<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Noida Sector 62">HQ · Noida Sector 62<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Dwarka">HQ · Dwarka<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <!-- ================= MODAL: ADD EMPLOYEE ================= -->
+  <div class="modal" id="modal-add-emp">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Add employee</div>
+        <div class="modal-sub">The new hire gets a portal invite and must register their face at the branch kiosk on day one.</div>
+      </div>
+      <button class="btn-icon" data-modal-close id="mclose1"></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Full name <span class="req">*</span></label><input class="input" placeholder="e.g. Ananya Iyer"></div>
+        <div class="field"><label class="label">Employee ID</label>
+          <div class="row gap-2" style="gap:6px">
+            <span class="chip gray mono" style="height:36px;border-radius:9px">EMP-20</span>
+            <input class="input mono" style="width:84px" value="65" maxlength="3">
+          </div>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Department <span class="req">*</span></label>
+          <select class="select"><option>Sales</option><option>Trainers</option><option>Front Desk</option><option>Housekeeping</option><option>Management</option><option>Maintenance</option></select>
+        </div>
+        <div class="field"><label class="label">Branch <span class="req">*</span></label>
+          <select class="select"><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Shift</label>
+          <select class="select"><option>General · 9a–6p</option><option>Morning · 6a–2p</option><option>Evening · 2p–10p</option></select>
+        </div>
+        <div class="field"><label class="label">Reports to</label>
+          <select class="select"><option>Deepali Hooda</option><option>Omkar Qureshi</option><option>Jyoti Lamba</option><option>Chetan Ghosh</option><option>Super Admin</option></select>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Email <span class="req">*</span></label><input class="input" placeholder="name@company.com"></div>
+        <div class="field"><label class="label">Phone <span class="req">*</span></label><input class="input mono" placeholder="+91 ·········"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Added by Super Admin · just now</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Employee added|EMP-2065 created and invited by email">Add employee</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- shell icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('expIc').innerHTML = I('download', 15);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+document.getElementById('mclose1').innerHTML = I('x', 16);
+document.getElementById('searchIc2').innerHTML = I('search', 15);
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-vi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-vi') === 'list' ? 'list' : 'grid', 13); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+var fIcons = { f1: 'briefcase', f2: 'shield', f3: 'building' };
+Object.keys(fIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(fIcons[k], 13); });
+['fc1', 'fc2', 'fc3'].forEach(function (k) { document.getElementById(k).innerHTML = I('chevron-down', 13); });
+var navIcons = { n1:'grid', n2:'timer', n3:'plane', n4:'wallet', n5:'folder', n6:'user', n7:'users', n8:'calendar-days', n9:'clipboard-check', n10:'users', n11:'bar-chart', n12:'building-2' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- render employees (table + cards) ---------- */
+(function () {
+  var statusChip = { 'Active': 'green', 'On leave': 'amber', 'Probation': 'blue', 'Exited': 'gray' };
+  function attBar(n) {
+    var w = Math.min(100, Math.max(4, (n - 80) * 5));
+    var col = n >= 95 ? 'var(--green)' : (n >= 90 ? 'var(--primary)' : 'var(--amber)');
+    return '<div class="row gap-2" style="min-width:130px"><span class="small strong tnum">' + n + '%</span><span class="hbar grow"><i style="width:' + w + '%;background:' + col + '"></i></span></div>';
+  }
+  var tbody = document.getElementById('empRows');
+  tbody.innerHTML = Data.EMPLOYEES.map(function (e) {
+    return '<tr data-row' +
+      ' data-dept="' + e.dept + '"' +
+      ' data-status="' + e.status + '"' +
+      ' data-branch="' + e.branch + '"' +
+      ' data-sort-att="' + e.attendance + '" data-sort-name="' + e.name.toLowerCase() + '"' +
+      ' data-search="' + (e.name + ' ' + e.id + ' ' + e.dept + ' ' + e.branch + ' ' + e.shift + ' ' + e.status).toLowerCase() + '">' +
+      '<td><div class="row gap-3" style="min-width:180px">' + Data.avatarHtml(e.name, 0) + '<div class="grow"><div class="cell-main nowrap">' + e.name + '</div><div class="cell-sub mono nowrap">' + e.id + '</div></div></div></td>' +
+      '<td><span class="chip gray">' + e.dept + '</span></td>' +
+      '<td class="small muted nowrap">' + e.branch + '</td>' +
+      '<td class="small tnum muted nowrap">' + e.shift + '</td>' +
+      '<td>' + attBar(e.attendance) + '</td>' +
+      '<td><span class="chip ' + statusChip[e.status] + '"><span class="dot"></span>' + e.status + '</span></td>' +
+      '<td><div class="row-actions">' +
+      '<button class="btn-icon sm" data-tip="View profile" data-toast="Opening profile|info|' + e.name + ' · ' + e.id + '">' + I('eye', 14) + '</button>' +
+      '<button class="btn-icon sm" data-tip="More" data-toast="Employee actions|info|Edit details, assign shift, or start offboarding">' + I('moreV', 14) + '</button>' +
+      '</div></td></tr>';
+  }).join('');
+
+  document.getElementById('empCards').innerHTML = Data.EMPLOYEES.map(function (e) {
+    return '<div class="card card-interactive card-pad" data-toast="Opening profile|info|' + e.name + ' · ' + e.id + '">' +
+      '<div class="row gap-3 mb-3">' + Data.avatarHtml(e.name, 2) +
+      '<div class="grow" style="min-width:0"><div class="strong truncate">' + e.name + '</div><div class="small faint mono">' + e.id + '</div></div></div>' +
+      '<div class="row gap-2 wrap mb-3"><span class="chip gray">' + e.dept + '</span><span class="chip ' + statusChip[e.status] + '"><span class="dot"></span>' + e.status + '</span></div>' +
+      '<div class="small faint mb-1">' + e.branch + '</div>' +
+      '<div class="row-between mt-3"><span class="small muted">Attendance</span><span class="strong tnum small">' + e.attendance + '%</span></div>' +
+      '<div class="row-between mt-1"><span class="small muted">Shift</span><span class="small strong tnum">' + e.shift + '</span></div>' +
+      '</div>';
+  }).join('');
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  /* view toggle */
+  var seg = document.getElementById('viewSeg');
+  var tp = document.getElementById('empTablePane');
+  var cp = document.getElementById('empCardsPane');
+  seg.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-view');
+      seg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      tp.classList.toggle('hidden', v !== 'table');
+      cp.classList.toggle('hidden', v !== 'cards');
+    });
+  });
+  /* reset filters */
+  function resetAll() {
+    ['dept', 'status', 'branch'].forEach(function (k) { UI._tables.emp.setFilter(k, null); });
+    UI._tables.emp.search = '';
+    var inp = document.querySelector('[data-table-search="emp"]');
+    if (inp) inp.value = '';
+    UI._tables.emp.apply();
+  }
+  document.getElementById('empReset').addEventListener('click', resetAll);
+});
+</script>
+</body>
+</html>

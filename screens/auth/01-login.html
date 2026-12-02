@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="auth">
+
+  <!-- Brand panel -->
+  <div class="auth-brand">
+    <div class="auth-brand-top">
+      <div class="auth-logo">
+        <span class="logo-mark" id="logoMark"></span>
+        <div>
+          <div class="brand">Platform</div>
+          <div class="tagline">Business suite</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-brand-mid">
+      <h1 class="auth-headline">One sign-in for <span class="accent">every tool</span> your team runs on.</h1>
+      <p class="auth-copy">Leads, people, tasks and tickets — one account, one session. Sign in once and move between tools without logging in again.</p>
+      <div class="auth-chips">
+        <span class="auth-chip"><span data-ai="target"></span>Leads</span>
+        <span class="auth-chip"><span data-ai="grid"></span>People</span>
+        <span class="auth-chip"><span data-ai="kanban"></span>Tasks</span>
+        <span class="auth-chip"><span data-ai="inbox"></span>Tickets</span>
+        <span class="auth-chip"><span data-ai="shield"></span>Admin</span>
+      </div>
+    </div>
+    <div class="auth-brand-bottom">
+      <div class="stats">
+        <div class="stat"><div class="v tnum">5</div><div class="k">Modules</div></div>
+        <div class="stat"><div class="v tnum">6</div><div class="k">Branches</div></div>
+        <div class="stat"><div class="v tnum">248</div><div class="k">People</div></div>
+        <div class="stat"><div class="v tnum">99.9%</div><div class="k">Uptime · 90d</div></div>
+      </div>
+      © 2026 Platform · Internal tools
+    </div>
+  </div>
+
+  <!-- Form pane -->
+  <div class="auth-pane">
+    <div class="auth-card">
+      <div class="card">
+        <div class="auth-title">Welcome back</div>
+        <p class="auth-sub">Sign in to access your workspace tools.</p>
+
+        <form class="auth-form" onsubmit="return false;">
+          <div class="field">
+            <label class="label">Email</label>
+            <div class="input-wrap">
+              <span class="lead" data-ei="mail"></span>
+              <input class="input lg" type="email" placeholder="name@company.com" style="padding-left:36px">
+            </div>
+          </div>
+          <div class="field">
+            <div class="row-between">
+              <label class="label">Password</label>
+              <a class="btn-link small" href="03-forgot-password.html">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+              <span class="lead" data-ei="lock"></span>
+              <input class="input lg has-trailing" id="pw" type="password" placeholder="Enter your password" style="padding-left:36px">
+              <span class="trailing"><button type="button" class="btn-link small" id="togglePw">Show</button></span>
+            </div>
+          </div>
+          <label class="row gap-2" style="cursor:pointer">
+            <label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label>
+            <span class="small muted">Keep me signed in on this device</span>
+          </label>
+          <button class="btn btn-primary btn-lg btn-block" onclick="location.href='../lms/01-leads.html'">Sign in</button>
+        </form>
+
+        <div class="auth-alt">
+          Invited to a workspace? <a href="06-register-invitation.html">Set up your account</a>
+        </div>
+      </div>
+      <div class="auth-meta-list">
+        <div class="auth-meta-item"><span data-ei="info"></span><span>Access is restricted to authorised accounts. By signing in you agree to the internal usage policies.</span></div>
+        <div class="auth-meta-item"><span data-ei="building"></span><span>Multi-branch? Pick your branch right after sign-in — the platform remembers your last context.</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 18);
+document.querySelectorAll('[data-ai]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ai'), 13); });
+document.querySelectorAll('[data-ei]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ei'), 15); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+var pw = document.getElementById('pw');
+document.getElementById('togglePw').addEventListener('click', function () {
+  if (pw.type === 'password') { pw.type = 'text'; this.textContent = 'Hide'; }
+  else { pw.type = 'password'; this.textContent = 'Show'; }
+});
+</script>
+</body>
+</html>

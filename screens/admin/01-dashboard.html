@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Console — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Administration</div><div class="s">Console &amp; modules</div></div>
+      </div>
+      <div class="sb-section-title">Console</div>
+      <a class="nav-item on" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Dashboard</span></a>
+      <a class="nav-item" href="02-team.html"><span id="n2"></span><span class="nav-label">Team</span></a>
+      <a class="nav-item" href="03-api-tokens.html"><span id="n3"></span><span class="nav-label">API tokens</span></a>
+      <a class="nav-item" href="04-leave-admin.html"><span id="n4"></span><span class="nav-label">Leave admin</span></a>
+      <a class="nav-item" href="05-attendance-admin.html"><span id="n5"></span><span class="nav-label">Attendance admin</span></a>
+      <div class="sb-section-title">Modules</div>
+      <a class="nav-item" href="06-email-and-whatsapp.html"><span id="n6"></span><span class="nav-label">Email &amp; WhatsApp</span></a>
+      <a class="nav-item" href="07-tasks-admin.html"><span id="n7"></span><span class="nav-label">Tasks admin</span></a>
+      <a class="nav-item" href="08-tms-admin.html"><span id="n8"></span><span class="nav-label">TMS admin</span></a>
+      <a class="nav-item" href="09-branding.html"><span id="n9"></span><span class="nav-label">Branding</span></a>
+      <a class="nav-item" href="10-login.html"><span id="n10"></span><span class="nav-label">Login config</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search admin pages and settings">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Admin console</div>
+          <div class="page-sub"><span>Platform health · all branches</span><span class="sep">·</span><span class="small faint">Tenant: Platform</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Health check complete|success|5 services OK · 1 degraded (WhatsApp bridge)"><span id="hcIc"></span>Health check</button>
+          <button class="btn btn-primary" data-modal-open="modal-invite-admin"><span id="iaIc"></span>Invite admin</button>
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="grid mb-5" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Active users</span><span class="kpi-ico indigo" id="k1"></span></div>
+          <div class="kpi-value tnum">248</div>
+          <div class="kpi-meta">signed in across 5 modules</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Modules live</span><span class="kpi-ico green" id="k2"></span></div>
+          <div class="kpi-value tnum">5</div>
+          <div class="kpi-meta">LMS · HRMS · Tasks · TMS · Admin</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Open tickets</span><span class="kpi-ico amber" id="k3"></span></div>
+          <div class="kpi-value tnum">22</div>
+          <div class="kpi-meta">8 breached SLA this week</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Pending approvals</span><span class="kpi-ico blue" id="k4"></span></div>
+          <div class="kpi-value tnum">6</div>
+          <div class="kpi-meta">leave + attendance regularizations</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">API calls today</span><span class="kpi-ico purple" id="k5"></span></div>
+          <div class="kpi-value tnum">18.4k</div>
+          <div class="kpi-meta">webhooks included</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Failed logins</span><span class="kpi-ico red" id="k6"></span></div>
+          <div class="kpi-value tnum">3</div>
+          <div class="kpi-meta">last 24 hours · all rate-limited</div>
+        </div>
+      </div>
+
+      <!-- Grid row: adoption / health / activity -->
+      <div class="dash-grid">
+
+        <!-- Module adoption -->
+        <div class="card">
+          <div class="card-header"><div><div class="title">Module adoption</div><div class="sub">Share of active users per module · Nov 2026</div></div></div>
+          <div class="card-body">
+            <div class="bar-row"><span class="bl">LMS</span><span class="hbar"><i style="width:92%"></i></span><span class="bv">92%</span></div>
+            <div class="bar-row"><span class="bl">HRMS</span><span class="hbar"><i style="width:88%"></i></span><span class="bv">88%</span></div>
+            <div class="bar-row"><span class="bl">Tasks</span><span class="hbar"><i style="width:41%"></i></span><span class="bv">41%</span></div>
+            <div class="bar-row"><span class="bl">TMS</span><span class="hbar"><i style="width:66%"></i></span><span class="bv">66%</span></div>
+            <div class="bar-row"><span class="bl">Admin</span><span class="hbar"><i style="width:12%"></i></span><span class="bv">12%</span></div>
+            <div class="note mt-3" style="padding:10px 12px">
+              <span data-ni="info"></span>
+              <span class="small muted">Tasks adoption is low outside Sales — consider enabling auto-assign on follow-up lists.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- System health -->
+        <div class="card">
+          <div class="card-header"><div><div class="title">System health</div><div class="sub">Checked 30 Nov 2026 · 11:40 AM</div></div><span class="chip green"><span class="dot pulse"></span>Mostly OK</span></div>
+          <div class="card-body stack-3">
+            <div class="health-row">
+              <span class="kpi-ico indigo" data-ki="zap"></span>
+              <div class="grow"><div class="strong small">LMS API</div><div class="tiny faint">p95 latency</div></div>
+              <span class="chip green"><span class="dot"></span>OK</span><span class="tnum strong small" style="width:52px;text-align:right">45ms</span>
+            </div>
+            <div class="health-row">
+              <span class="kpi-ico teal" data-ki="timer"></span>
+              <div class="grow"><div class="strong small">HRMS jobs</div><div class="tiny faint">payroll + roster cron</div></div>
+              <span class="chip green"><span class="dot"></span>OK</span><span class="tnum strong small" style="width:52px;text-align:right">120ms</span>
+            </div>
+            <div class="health-row">
+              <span class="kpi-ico amber" data-ki="whatsapp"></span>
+              <div class="grow"><div class="strong small">WhatsApp bridge</div><div class="tiny faint">rate limited by provider</div></div>
+              <span class="chip amber"><span class="dot"></span>Degraded</span><span class="small strong" style="width:52px;text-align:right">250/d</span>
+            </div>
+            <div class="health-row">
+              <span class="kpi-ico blue" data-ki="scan-face"></span>
+              <div class="grow"><div class="strong small">Face match queue</div><div class="tiny faint">kiosk enrollments</div></div>
+              <span class="chip amber"><span class="dot"></span>2 waiting</span><span class="tnum strong small" style="width:52px;text-align:right">1.2s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent admin activity -->
+        <div class="card">
+          <div class="card-header"><div><div class="title">Recent admin activity</div><div class="sub">Last 3 days · all admins</div></div><a class="link-btn" href="02-team.html">Open audit log<span class="lb" data-lb="arrow-right"></span></a></div>
+          <div class="card-body">
+            <div class="timeline">
+              <div class="tl-item accent"><span class="tl-dot" data-tld="key"></span>
+                <div class="tl-head"><span class="tl-title">API token created</span><span class="tl-time">Today · 9:12 AM</span></div>
+                <div class="tl-body">zapier-outbound · write scope · created by Sana Sheikh</div>
+              </div>
+              <div class="tl-item"><span class="tl-dot" data-tld="building"></span>
+                <div class="tl-head"><span class="tl-title">New branch provisioned</span><span class="tl-time">Yesterday · 4:30 PM</span></div>
+                <div class="tl-body">HQ · Dwarka — go-live checklist pending, 18 seats assigned</div>
+              </div>
+              <div class="tl-item"><span class="tl-dot" data-tld="palette"></span>
+                <div class="tl-head"><span class="tl-title">Branding updated</span><span class="tl-time">28 Nov · 3:05 PM</span></div>
+                <div class="tl-body">Primary color changed to teal, reverted within 4 hours</div>
+              </div>
+              <div class="tl-item"><span class="tl-dot" data-tld="user-plus"></span>
+                <div class="tl-head"><span class="tl-title">User invited</span><span class="tl-time">28 Nov · 10:18 AM</span></div>
+                <div class="tl-body">sameer.kulkarni@company.com · role HR admin · Gurgaon Sector 102</div>
+              </div>
+              <div class="tl-item green"><span class="tl-dot" data-tld="lock"></span>
+                <div class="tl-head"><span class="tl-title">Payroll locked</span><span class="tl-time">27 Nov · 6:00 PM</span></div>
+                <div class="tl-body">Nov 2026 cycle · 248 employees · gross 18.6L</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs" data-align="right">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Administration</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <!-- ================= MODAL: INVITE ADMIN ================= -->
+  <div class="modal" id="modal-invite-admin">
+    <div class="modal-head">
+      <div><div class="modal-title">Invite an admin</div><div class="modal-sub">Admins get console access for the modules you select.</div></div>
+      <button class="btn-icon" data-modal-close data-x></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Full name <span class="req">*</span></label><input class="input" placeholder="e.g. Meera Krishnan"></div>
+        <div class="field"><label class="label">Work email <span class="req">*</span></label><input class="input mono" placeholder="name@company.com"></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Admin role</label>
+          <select class="select"><option>HR admin</option><option>Branch manager</option><option>Super admin</option></select>
+        </div>
+        <div class="field"><label class="label">Branch scope</label>
+          <select class="select"><option>All branches</option><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+      </div>
+      <div class="field mt-4"><label class="label">Module access</label>
+        <div class="row gap-4 wrap">
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small">LMS</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small">HRMS</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small">Tasks</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small">TMS</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></label><span class="small">Admin console</span></label>
+        </div>
+      </div>
+      <div class="banner info mt-4">
+        <span data-bi="info"></span>
+        <div><span class="b-title">Scoped access</span><div class="b-text">HR admins see people data for their branch only. Super admins get everything, including billing.</div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Invite expires in 7 days</span>
+      <div class="actions"><button class="btn btn-ghost" data-modal-close>Cancel</button><button class="btn btn-primary" data-confirm="Invite sent|Admin invite email queued">Send invite</button></div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('shield', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('hcIc').innerHTML = I('pulse', 15);
+document.getElementById('iaIc').innerHTML = I('user-plus', 15);
+var navIcons = { n1:'grid', n2:'users', n3:'key', n4:'plane', n5:'timer', n6:'mail', n7:'kanban', n8:'inbox', n9:'palette', n10:'lock' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.getElementById('k1').innerHTML = I('users', 14);
+document.getElementById('k2').innerHTML = I('grid', 14);
+document.getElementById('k3').innerHTML = I('inbox', 14);
+document.getElementById('k4').innerHTML = I('clipboard-check', 14);
+document.getElementById('k5').innerHTML = I('activity', 14);
+document.getElementById('k6').innerHTML = I('lock', 14);
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-ki]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ki'), 15); });
+document.querySelectorAll('[data-tld]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tld'), 8); });
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+document.querySelectorAll('[data-x]').forEach(function (el) { el.innerHTML = I('x', 16); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-ni]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ni'), 14); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'], purple: ['var(--purple-bg)', 'var(--purple-text)'] };
+  Data.NOTIFICATIONS.admin.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.dash-grid { display:grid; grid-template-columns:1.15fr .95fr 1.1fr; gap:16px; }
+.health-row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dashed var(--border); }
+.health-row:last-child { border-bottom:0; padding-bottom:0; }
+.health-row .tiny { font-size:11px; }
+@media (max-width:1180px) { .dash-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:860px) { .dash-grid { grid-template-columns:1fr; } }
+</style>
+</body>
+</html>

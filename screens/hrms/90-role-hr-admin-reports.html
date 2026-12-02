@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Attendance codes report — HR admin — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item on" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Jyoti Lamba</span><span class="u-role">HR admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Attendance codes report</div>
+          <div class="page-sub" id="regSub">Monthly attendance register · November 2026</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" id="exportBtn" data-toast="Register exported|success|November 2026 · 8 employees · XLSX"><span id="expIc"></span>Export register</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="card card-pad mb-4" style="padding:14px 16px">
+        <div class="row gap-2 wrap">
+          <button class="sel" data-menu="menu-repmonth" id="selMonth"><span id="f1"></span><span class="lbl faint">Month&nbsp;</span><span class="val">November 2026</span><span class="chev" id="fc1"></span></button>
+          <button class="sel" data-menu="menu-repbranch" id="selBranch"><span id="f2"></span><span class="lbl faint">Branch&nbsp;</span><span class="val">All branches</span><span class="chev" id="fc2"></span></button>
+          <span class="spacer"></span>
+          <span class="small faint">Codes are finalised by HR on the 2nd of the following month</span>
+        </div>
+      </div>
+
+      <!-- Payroll export failure -->
+      <div class="banner error mb-4">
+        <span data-bi="alert-triangle"></span>
+        <div><span class="b-title">Payroll export failed for 2 employees</span><div class="b-text">Missing PF numbers — fix in Employees → Bank &amp; statutory, then retry the export from Payroll.</div></div>
+      </div>
+
+      <!-- Codes banner -->
+      <div class="banner info mb-4">
+        <span data-bi="info"></span>
+        <div>
+          <span class="b-title">Attendance codes</span>
+          <div class="b-text">P present · PS present-short hours · SL short leave · HD half day · HD-L half paid leave · A absent · MP missed punch · L paid leave · LOP loss of pay · WO weekly off · H holiday</div>
+        </div>
+      </div>
+
+      <!-- Register + right rail -->
+      <div class="rep-grid">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="title" id="regTitle">Register · November 2026</div><div class="sub" id="regMeta">10 employees · weekends marked WO · holidays marked H</div></div>
+            <span class="badge-count" id="regCount">8</span>
+          </div>
+          <div class="card-body" style="padding-top:0">
+            <div class="table-scroll" id="regScroll">
+              <table class="reg" id="regTable"><!-- rendered by JS --></table>
+            </div>
+            <div class="empty hidden" id="regEmpty">
+              <div class="art" data-art="users"></div>
+              <div class="t">No employees in this branch</div>
+              <div class="s">Switch the branch filter back to All branches to see the full register.</div>
+            </div>
+            <div class="row gap-2 wrap mt-4" id="regLegend"></div>
+          </div>
+        </div>
+
+        <div class="stack-4">
+          <div class="card">
+            <div class="card-header"><div><div class="title">Code summary</div><div class="sub" id="sumSub">November 2026 · all cells</div></div></div>
+            <div class="card-body" id="codeSummary" style="padding-top:6px"><!-- rendered by JS --></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="title">Report catalogue</div><div class="sub">Standard attendance exports</div></div></div>
+            <div class="card-body stack-2" id="catalogue"><!-- rendered by JS --></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Jyoti Lamba</div><div class="s">jyoti.lamba@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-repmonth" style="width:200px">
+    <button class="menu-item" data-menu-option data-value="October 2026"><span data-mi="calendar"></span>October 2026</button>
+    <button class="menu-item on" data-menu-option data-value="November 2026"><span data-mi="calendar"></span>November 2026<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="December 2026"><span data-mi="calendar"></span>December 2026</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-repbranch" style="width:220px">
+    <button class="menu-item on" data-menu-option data-value="__all"><span data-mi="building"></span>All branches<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Ashok Vihar"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+    <button class="menu-item" data-menu-option data-value="Gurgaon Sector 102"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+    <button class="menu-item" data-menu-option data-value="Saket"><span data-mi="building"></span>HQ · Saket</button>
+    <button class="menu-item" data-menu-option data-value="Noida Sector 62"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+    <button class="menu-item" data-menu-option data-value="Dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- shell icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Jyoti Lamba', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Jyoti Lamba', 1);
+document.getElementById('expIc').innerHTML = I('download', 15);
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+var fIcons = { f1: 'calendar', f2: 'building' };
+Object.keys(fIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(fIcons[k], 13); });
+['fc1', 'fc2'].forEach(function (k) { document.getElementById(k).innerHTML = I('chevron-down', 13); });
+var navIcons = { n1:'grid', n2:'timer', n3:'plane', n4:'wallet', n5:'folder', n6:'user', n7:'users', n8:'calendar-days', n9:'clipboard-check', n10:'users', n11:'bar-chart', n12:'building-2' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- register engine ---------- */
+var MONTHS = { 'October 2026': { m: 9, days: 31 }, 'November 2026': { m: 10, days: 30 }, 'December 2026': { m: 11, days: 31 } };
+var CODES = [
+  ['P', 'Present', ['var(--green-bg)', 'var(--green-text)']],
+  ['PS', 'Short hours', ['var(--amber-bg)', 'var(--amber-text)']],
+  ['SL', 'Short leave', ['var(--teal-bg)', 'var(--teal-text)']],
+  ['HD', 'Half day', ['var(--blue-bg)', 'var(--blue-text)']],
+  ['HD-L', 'Half paid leave', ['var(--blue-bg)', 'var(--blue-text)']],
+  ['A', 'Absent', ['var(--red-bg)', 'var(--red-text)']],
+  ['MP', 'Missed punch', ['var(--amber-bg)', 'var(--amber-text)']],
+  ['L', 'Paid leave', ['var(--purple-bg)', 'var(--purple-text)']],
+  ['LOP', 'Loss of pay', ['var(--gray-bg)', 'var(--gray-text)']],
+  ['WO', 'Weekly off', ['var(--surface-3)', 'var(--text-3)']],
+  ['H', 'Holiday', ['var(--gray-bg)', 'var(--gray-text)']]
+];
+var HOLIDAYS = { 'October 2026': { 20: 'Diwali' }, 'November 2026': { 24: 'Guru Nanak Jayanti' }, 'December 2026': { 25: 'Christmas' } };
+var CUR = { month: 'November 2026', branch: '__all' };
+function lcg(seed) { var s = seed; return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
+
+function renderLegend() {
+  document.getElementById('regLegend').innerHTML = CODES.map(function (c) {
+    return '<span class="lg"><span class="code" style="background:' + c[2][0] + ';color:' + c[2][1] + '">' + c[0] + '</span><span class="small muted">' + c[1] + '</span></span>';
+  }).join('');
+}
+
+function renderRegister() {
+  var cfg = MONTHS[CUR.month];
+  var emps = Data.EMPLOYEES.slice(0, 8);
+  if (CUR.branch !== '__all') emps = emps.filter(function (e) { return e.branch === CUR.branch; });
+  var hol = HOLIDAYS[CUR.month] || {};
+  var counts = {};
+  var html = '<thead><tr><th class="emp-h">Employee</th>';
+  for (var d = 1; d <= cfg.days; d++) {
+    var dow = new Date(2026, cfg.m, d).getDay();
+    html += '<th class="' + ((dow === 0 || dow === 6) ? 'wk' : '') + '">' + d + '</th>';
+  }
+  html += '</tr></thead><tbody>';
+  emps.forEach(function (e, i) {
+    var r = lcg(1000 + i * 77 + cfg.m * 13);
+    html += '<tr><td class="emp-c"><div class="row gap-2">' + Data.avatarHtml(e.name, 2) + '<span class="nowrap" style="font-weight:600">' + e.name + '</span></div></td>';
+    for (var d = 1; d <= cfg.days; d++) {
+      var dow = new Date(2026, cfg.m, d).getDay();
+      var code;
+      if (hol[d]) code = 'H';
+      else if (dow === 0 || dow === 6) code = 'WO';
+      else {
+        var v = r();
+        if (v < 0.80) code = 'P';
+        else if (v < 0.86) code = 'PS';
+        else if (v < 0.90) code = 'SL';
+        else if (v < 0.93) code = 'HD';
+        else if (v < 0.945) code = 'HD-L';
+        else if (v < 0.96) code = 'A';
+        else if (v < 0.975) code = 'MP';
+        else if (v < 0.99) code = 'L';
+        else code = 'LOP';
+      }
+      counts[code] = (counts[code] || 0) + 1;
+      var st = (CODES.filter(function (c) { return c[0] === code; })[0] || CODES[0])[2];
+      html += '<td><span class="code" style="background:' + st[0] + ';color:' + st[1] + '">' + code + '</span></td>';
+    }
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  document.getElementById('regTable').innerHTML = html;
+  document.getElementById('regTable').classList.toggle('hidden', emps.length === 0);
+  document.getElementById('regEmpty').classList.toggle('hidden', emps.length !== 0);
+  document.getElementById('regCount').textContent = emps.length;
+  document.getElementById('regTitle').textContent = 'Register · ' + CUR.month;
+  document.getElementById('regMeta').textContent = emps.length + ' employees · weekends marked WO · holidays marked H';
+  document.getElementById('regSub').textContent = 'Monthly attendance register · ' + CUR.month;
+  document.getElementById('sumSub').textContent = CUR.month + ' · all cells';
+
+  /* code summary */
+  var max = 1;
+  CODES.forEach(function (c) { if ((counts[c[0]] || 0) > max) max = counts[c[0]]; });
+  document.getElementById('codeSummary').innerHTML = CODES.map(function (c) {
+    var n = counts[c[0]] || 0;
+    return '<div class="bar-row"><span class="bl">' + c[0] + ' · ' + c[1] + '</span><span class="hbar"><i style="width:' + Math.max(3, (n / max) * 100) + '%;background:' + c[2][0] + '"></i></span><span class="bv tnum">' + n + '</span></div>';
+  }).join('');
+
+  /* export toast follows current scope */
+  var scope = CUR.branch === '__all' ? 'All branches' : 'HQ · ' + CUR.branch;
+  document.getElementById('exportBtn').setAttribute('data-toast', 'Register exported|success|' + CUR.month + ' · ' + emps.length + ' employees · ' + scope + ' · XLSX');
+  renderCatalogue(emps.length);
+}
+
+function renderCatalogue(n) {
+  var rows = [
+    ['calendar-days', 'Monthly register', 'Attendance codes per employee for the month'],
+    ['timer', 'Daily punch log', 'Raw in and out punches with device source'],
+    ['clock', 'Late arrivals', 'Employees who punched after the grace window'],
+    ['trending-up', 'Overtime', 'Hours beyond the daily shift target'],
+    ['moveRight', 'Shift regularization', 'Punch corrections raised by managers'],
+    ['users', 'Absenteeism', 'Absent and LOP patterns by department']
+  ];
+  document.getElementById('catalogue').innerHTML = rows.map(function (r, i) {
+    var on = i === 0;
+    return '<button class="cat-row' + (on ? ' on' : '') + '" data-toast="Report opens with current filters|info|' + r[1] + ' · ' + CUR.month + ' · ' + n + ' employees">' +
+      '<span class="kpi-ico ' + (on ? 'indigo' : 'gray') + '" style="width:32px;height:32px">' + I(r[0], 15) + '</span>' +
+      '<span class="grow" style="text-align:left"><span class="strong" style="font-size:13px;display:block">' + r[1] + (on ? ' <span class="chip indigo" style="margin-left:6px">Open</span>' : '') + '</span>' +
+      '<span class="small faint" style="display:block;margin-top:2px">' + r[2] + '</span></span>' +
+      '<span class="chev-r">' + I('chevron-right', 14) + '</span></button>';
+  }).join('');
+}
+
+renderLegend();
+renderRegister();
+
+/* month + branch switching */
+(function () {
+  function readMenus() {
+    var m = document.getElementById('menu-repmonth').dataset.value;
+    var b = document.getElementById('menu-repbranch').dataset.value;
+    if (m) CUR.month = m;
+    if (b) CUR.branch = b;
+    renderRegister();
+  }
+  document.getElementById('menu-repmonth').addEventListener('click', function () { setTimeout(readMenus, 0); });
+  document.getElementById('menu-repbranch').addEventListener('click', function () { setTimeout(readMenus, 0); });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.rep-grid { display: grid; grid-template-columns: 1fr 280px; gap: 16px; align-items: start; }
+@media (max-width: 1200px) { .rep-grid { grid-template-columns: 1fr; } }
+.reg { border-collapse: separate; border-spacing: 0; font-size: 12px; min-width: 860px; width: 100%; }
+.reg th, .reg td { padding: 6px 4px; text-align: center; font-size: 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.reg thead th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-3); font-weight: 700; z-index: 1; }
+.reg thead th.wk { background: var(--surface-3); }
+.reg thead th.emp-h { position: sticky; left: 0; z-index: 3; text-align: left; padding-left: 14px; min-width: 168px; background: var(--surface-2); }
+.reg td.emp-c { position: sticky; left: 0; z-index: 2; text-align: left; padding-left: 14px; padding-right: 12px; min-width: 168px; background: var(--surface); }
+.reg tbody tr:hover td.emp-c { background: var(--surface-2); }
+.code { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 20px; padding: 0 3px; border-radius: 6px; font-weight: 700; font-size: 10px; font-family: var(--mono); }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.cat-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; transition: all var(--t-fast); }
+.cat-row:hover { border-color: var(--border-strong); box-shadow: var(--sh-xs); }
+.cat-row.on { border-color: var(--primary); background: var(--primary-soft); }
+.cat-row .chev-r { color: var(--text-3); display: flex; }
+</style>
+</body>
+</html>

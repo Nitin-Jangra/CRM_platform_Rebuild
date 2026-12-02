@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Org chart — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">People &amp; attendance</div></div>
+      </div>
+      <div class="sb-section-title">Me</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Home</span></a>
+      <a class="nav-item" href="02-attendance.html"><span id="n2"></span><span class="nav-label">Attendance</span></a>
+      <a class="nav-item" href="10-leave.html"><span id="n3"></span><span class="nav-label">Leave</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="13-payroll.html"><span id="n4"></span><span class="nav-label">Payroll</span></a>
+      <a class="nav-item" href="14-documents.html"><span id="n5"></span><span class="nav-label">Documents</span></a>
+      <a class="nav-item" href="17-profile.html"><span id="n6"></span><span class="nav-label">My profile</span></a>
+      <div class="sb-section-title">Manage</div>
+      <a class="nav-item" href="08-team.html"><span id="n7"></span><span class="nav-label">My team</span></a>
+      <a class="nav-item" href="09-planner.html"><span id="n8"></span><span class="nav-label">Roster planner</span></a>
+      <a class="nav-item" href="11-leave-approvals.html"><span id="n9"></span><span class="nav-label">Leave approvals</span><span class="nav-badge">4</span></a>
+      <a class="nav-item" href="15-employees.html"><span id="n10"></span><span class="nav-label">Employees</span></a>
+      <a class="nav-item" href="16-reports.html"><span id="n11"></span><span class="nav-label">Reports</span></a>
+      <a class="nav-item on" href="27-org-chart.html"><span id="n12"></span><span class="nav-label">Org chart</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search people or pages">
+        <span class="trailing"><span class="kbd">Ctrl /</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Org chart</div>
+          <div class="page-sub">6 branches · 24 people · reporting lines as of 30 Nov 2026</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" data-toast="Org chart exported|success|PNG rendered at 2x · saved to downloads"><span id="camIc"></span>Export PNG</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="card card-pad mb-4" style="padding:14px 16px">
+        <div class="row gap-2 wrap">
+          <button class="sel" data-menu="menu-orgbranch"><span id="f1"></span><span class="lbl faint">Branch&nbsp;</span><span class="val">All branches</span><span class="chev" id="fc1"></span></button>
+          <div class="seg" id="depthSeg">
+            <button data-depth="direct"><span data-di="users"></span>Direct reports</button>
+            <button data-depth="levels2"><span data-di="layers"></span>2 levels</button>
+            <button class="on" data-depth="full"><span data-di="building-2"></span>Full</button>
+          </div>
+          <span class="spacer"></span>
+          <span class="small faint">Click a person to open their profile</span>
+        </div>
+      </div>
+
+      <!-- Canvas -->
+      <div class="card">
+        <div class="card-header">
+          <div><div class="title">Platform · People &amp; attendance</div><div class="sub" id="treeSub">1 root · 4 branch managers · 23 employees</div></div>
+          <span class="chip indigo">Super Admin</span>
+        </div>
+        <div class="card-body" style="overflow-x:auto;padding-bottom:24px">
+          <div class="otree" id="otree"><!-- rendered by JS --></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">People &amp; attendance</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-orgbranch" style="width:230px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Ashok Vihar"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+    <button class="menu-item" data-menu-option data-value="Gurgaon Sector 102"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+    <button class="menu-item" data-menu-option data-value="Saket"><span data-mi="building"></span>HQ · Saket</button>
+    <button class="menu-item" data-menu-option data-value="Dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- shell icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('grid', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('camIc').innerHTML = I('camera', 15);
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-di]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-di'), 13); });
+var fIcons = { f1: 'building' };
+Object.keys(fIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(fIcons[k], 13); });
+document.getElementById('fc1').innerHTML = I('chevron-down', 13);
+var navIcons = { n1:'grid', n2:'timer', n3:'plane', n4:'wallet', n5:'folder', n6:'user', n7:'users', n8:'calendar-days', n9:'clipboard-check', n10:'users', n11:'bar-chart', n12:'building-2' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.hrms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- org tree ---------- */
+var MANAGERS = [
+  { name: 'Deepali Hooda', role: 'Sales · Branch manager', branch: 'Gurgaon Sector 102', reports: 6,
+    leaves: [['Zara Eapen', 'Field sales'], ['Arjun Mehta', 'Inside sales'], ['Nisha Verma', 'Sales support']] },
+  { name: 'Omkar Qureshi', role: 'Ops · Branch manager', branch: 'Ashok Vihar', reports: 5,
+    ghosts: [['Front desk', '2 people'], ['Housekeeping', '3 people']] },
+  { name: 'Jyoti Lamba', role: 'HR · Branch manager', branch: 'Saket', reports: 4,
+    ghosts: [['Recruiting', '2 people'], ['Payroll', '2 people']] },
+  { name: 'Chetan Ghosh', role: 'Trainers · Head trainer', branch: 'Dwarka', reports: 8,
+    ghosts: [['Group class', '4 people'], ['Personal training', '4 people']] }
+];
+var MODE = 'full';
+var BRANCH = '__all';
+
+function nodeHtml(name, sub, opts) {
+  opts = opts || {};
+  return '<div class="onode' + (opts.cls ? ' ' + opts.cls : '') + '" data-tst="' + name + '|' + (opts.info || 'info') + '|' + (opts.detail || sub) + '">' +
+    Data.avatarHtml(name, opts.avSize != null ? opts.avSize : 2) +
+    '<div class="grow" style="min-width:0"><div class="strong" style="font-size:13px">' + name + '</div>' +
+    (sub ? '<div class="small faint" style="margin-top:1px">' + sub + '</div>' : '') + '</div>' +
+    (opts.chip || '') + '</div>';
+}
+
+function renderTree() {
+  var mgrs = BRANCH === '__all' ? MANAGERS : MANAGERS.filter(function (m) { return m.branch === BRANCH; });
+  var html = '';
+  html += nodeHtml('Super Admin', 'People &amp; attendance', { avSize: 2, chip: '<span class="chip indigo lg">Super Admin</span>', detail: 'Root node · all branches' });
+  html += '<div class="vline"></div>';
+  if (mgrs.length === 0) {
+    document.getElementById('otree').innerHTML = html + '<div class="empty" style="padding:32px"><div class="t">No managers in this branch</div><div class="s">Switch the branch filter back to All branches.</div></div>';
+    document.getElementById('treeSub').textContent = 'No reporting lines in this branch';
+    return;
+  }
+  var width = mgrs.length === 4 ? 75 : (mgrs.length === 3 ? 66 : 50);
+  html += '<div class="hbar2" style="width:' + width + '%"></div>';
+  html += '<div class="l2row" style="max-width:' + (mgrs.length * 240 + 72) + 'px">';
+  mgrs.forEach(function (m) {
+    html += '<div class="l2col">';
+    html += nodeHtml(m.name, m.role + ' · ' + m.branch, { avSize: 2, chip: '<span class="chip gray">' + m.reports + '</span>', detail: m.role + ' · ' + m.reports + ' reports' });
+    html += '<div class="small faint tnum mt-2">' + m.reports + ' reports</div>';
+    var showSub = MODE === 'levels2' ? !!m.leaves : (MODE === 'full');
+    if (showSub) {
+      html += '<div class="vline sm"></div>';
+      html += '<div class="subtree">';
+      if (m.leaves) {
+        m.leaves.forEach(function (l, i) {
+          if (i > 0) html += '<div class="vline sm"></div>';
+          html += nodeHtml(l[0], l[1], { cls: 'leaf' });
+        });
+      }
+      if (m.ghosts && MODE === 'full') {
+        m.ghosts.forEach(function (g, i) {
+          if (i > 0 || m.leaves) html += '<div class="vline sm"></div>';
+          html += '<div class="onode ghost leaf"><span class="avatar sm ac-x">' + I('users', 13) + '</span><div class="grow"><div class="strong small muted">' + g[0] + '</div><div class="small faint">' + g[1] + ' · grouped</div></div></div>';
+        });
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  document.getElementById('otree').innerHTML = html;
+  /* map data-tst hooks to data-toast for the UI engine */
+  document.querySelectorAll('#otree [data-tst]').forEach(function (el) {
+    el.setAttribute('data-toast', 'Opening ' + el.getAttribute('data-tst'));
+    el.removeAttribute('data-tst');
+  });
+  var total = 1 + mgrs.reduce(function (a, m) { return a + m.reports; }, 0);
+  document.getElementById('treeSub').textContent =
+    MODE === 'direct' ? ('1 root · ' + mgrs.length + ' direct reports shown')
+      : ('1 root · ' + mgrs.length + ' branch managers · ' + total + ' people in view');
+}
+
+renderTree();
+
+/* depth seg + branch menu */
+(function () {
+  document.querySelectorAll('#depthSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      MODE = b.getAttribute('data-depth');
+      document.querySelectorAll('#depthSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderTree();
+    });
+  });
+  document.getElementById('menu-orgbranch').addEventListener('click', function () {
+    setTimeout(function () {
+      BRANCH = document.getElementById('menu-orgbranch').dataset.value || '__all';
+      renderTree();
+    }, 0);
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.otree { display: flex; flex-direction: column; align-items: center; min-width: 940px; padding: 10px 0 8px; }
+.vline { width: 2px; height: 28px; background: var(--border-strong); }
+.vline.sm { height: 18px; }
+.hbar2 { height: 2px; background: var(--border-strong); }
+.l2row { display: flex; align-items: flex-start; justify-content: center; gap: 28px; width: 100%; }
+.l2col { display: flex; flex-direction: column; align-items: center; position: relative; padding-top: 28px; flex: 1; max-width: 240px; }
+.l2col::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 2px; height: 28px; background: var(--border-strong); }
+.subtree { display: flex; flex-direction: column; align-items: center; }
+.onode {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; display: flex; gap: 10px; align-items: center;
+  box-shadow: var(--sh-xs); cursor: pointer; transition: all var(--t-fast); min-width: 200px;
+}
+.onode:hover { box-shadow: var(--sh-md); border-color: var(--border-strong); transform: translateY(-1px); }
+.onode.leaf { padding: 9px 13px; min-width: 176px; }
+.onode.ghost { border-style: dashed; background: var(--surface-2); cursor: default; }
+.onode.ghost:hover { transform: none; box-shadow: var(--sh-xs); border-color: var(--border-strong); }
+.avatar.ac-x { background: var(--gray-bg); color: var(--gray-text); }
+</style>
+</body>
+</html>

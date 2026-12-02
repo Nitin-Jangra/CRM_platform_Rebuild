@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS · Feedback — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+.public-top .logo-text .brand { color: var(--text); }
+.public-top .logo-text .tagline { color: var(--text-3); }
+.form-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.star-row { display: flex; gap: 6px; }
+.star-row .btn-icon { width: 40px; height: 40px; border-radius: 10px; color: var(--text-3); }
+.star-row .btn-icon svg { width: 22px; height: 22px; }
+.star-row .btn-icon:hover { color: var(--amber); background: var(--amber-bg); }
+.star-on { color: var(--amber); background: var(--amber-bg); }
+.pub-quote { font-size: var(--fs-13); color: var(--text-2); line-height: 1.55; }
+.check-row { display: flex; align-items: center; gap: 10px; cursor: pointer; width: fit-content; }
+.check-row .checkbox { flex: none; }
+</style>
+</head>
+<body>
+<div class="public-shell">
+
+  <!-- ================= PUBLIC TOP ================= -->
+  <header class="public-top">
+    <div class="pt-brand">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Ticket desk</div></div>
+    </div>
+    <a class="link-btn" href="11-public-track-ticket.html">Track a ticket<span class="lb" data-lb="arrow-right"></span></a>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <div class="public-body">
+    <div class="public-card narrow">
+
+      <div class="card card-pad">
+        <div class="form-title">How did we do?</div>
+        <div class="small muted mt-2"><span class="mono strong">TCK-2026-00013</span> · Shower hot water fixed</div>
+
+        <div class="overline mt-6 mb-3">Your rating</div>
+        <div class="star-row" id="starRow">
+          <button class="btn-icon" data-star="1" aria-label="1 star"></button>
+          <button class="btn-icon" data-star="2" aria-label="2 stars"></button>
+          <button class="btn-icon" data-star="3" aria-label="3 stars"></button>
+          <button class="btn-icon" data-star="4" aria-label="4 stars"></button>
+          <button class="btn-icon" data-star="5" aria-label="5 stars"></button>
+        </div>
+        <div class="small faint mt-2" id="starHint">Tap a star — 5 means the issue was fixed well.</div>
+
+        <div class="field mt-6">
+          <label class="label">Anything to add? <span class="hint">optional</span></label>
+          <textarea class="textarea" placeholder="Anything to add? (optional)"></textarea>
+        </div>
+
+        <label class="check-row mt-4">
+          <span class="checkbox"><input type="checkbox"><span class="box" data-box="check"></span></span>
+          <span class="small strong">Share my feedback publicly</span>
+        </label>
+
+        <div class="mt-6">
+          <button class="btn btn-primary btn-lg btn-block" data-confirm="Feedback sent|Thank you — it goes to the branch manager"><span data-si="send"></span>Send feedback</button>
+        </div>
+      </div>
+
+      <!-- Past guest feedback -->
+      <div class="stack-3 mt-6">
+        <div class="note">
+          <span class="file-ico" style="background:var(--amber-bg);color:var(--amber-text)" data-qi="star"></span>
+          <div class="n-body">
+            <div class="n-head"><span class="n-author">Imran Sheikh</span><span class="n-time">Guest · 2 Nov 2026</span></div>
+            <div class="pub-quote">"Called about the locked changing room at 8 PM and someone was at the locker in ten minutes. The SMS updates were genuinely useful."</div>
+          </div>
+        </div>
+        <div class="note">
+          <span class="file-ico" style="background:var(--green-bg);color:var(--green-text)" data-qi="check-circle"></span>
+          <div class="n-body">
+            <div class="n-head"><span class="n-author">Aarti Nair</span><span class="n-time">Resident · 18 Nov 2026</span></div>
+            <div class="pub-quote">"Plumbing leak near the lobby was fixed the next morning and the technician cleaned up after himself. Tracking page showed the exact visit slot."</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-si'), 16); });
+document.querySelectorAll('[data-qi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-qi'), 16); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('#starRow [data-star]').forEach(function (el) { el.innerHTML = I('star', 22); });
+
+/* ---------- star rating ---------- */
+(function () {
+  var row = document.getElementById('starRow');
+  var hint = document.getElementById('starHint');
+  var HINTS = { 1: 'Poor — the branch manager will follow up.', 2: 'Below expectations — we will call you back.', 3: 'Acceptable — fixed, but slower than promised.', 4: 'Good — thanks for the detail.', 5: 'Excellent — we will pass this to the team.' };
+  var current = 0;
+  function paint(n) {
+    row.querySelectorAll('[data-star]').forEach(function (b) {
+      b.classList.toggle('star-on', parseInt(b.getAttribute('data-star'), 10) <= n);
+    });
+  }
+  row.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-star]');
+    if (!b) return;
+    current = parseInt(b.getAttribute('data-star'), 10);
+    paint(current);
+    hint.textContent = HINTS[current];
+    UI.toast('Thanks for rating us', 'success', current + ' of 5 stars on TCK-2026-00013');
+  });
+  row.addEventListener('mouseover', function (e) {
+    var b = e.target.closest('[data-star]');
+    if (b) paint(parseInt(b.getAttribute('data-star'), 10));
+  });
+  row.addEventListener('mouseleave', function () { paint(current); });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

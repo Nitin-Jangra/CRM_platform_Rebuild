@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS · Leads — Sales rep view — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">Lead management</div></div>
+      </div>
+      <div class="sb-section-title">Pipeline</div>
+      <a class="nav-item on" href="01-leads.html"><span id="n1"></span><span class="nav-label">Leads</span></a>
+      <a class="nav-item" href="02-follow-ups.html"><span id="n2"></span><span class="nav-label">Follow-ups</span><span class="nav-badge">6</span></a>
+      <a class="nav-item" href="03-assignments.html"><span id="n3"></span><span class="nav-label">Assignments</span></a>
+      <div class="sb-section-title">Insights</div>
+      <a class="nav-item" href="05-analytics.html"><span id="n5"></span><span class="nav-label">Analytics</span></a>
+      <a class="nav-item" href="06-leads-history.html"><span id="n6"></span><span class="nav-label">Leads history</span></a>
+      <div class="sb-section-title">Inbox</div>
+      <a class="nav-item" href="07-whatsapp.html"><span id="n7"></span><span class="nav-label">WhatsApp</span><span class="nav-badge">7</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search your leads by name or phone" data-table-search="leads">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill on" href="90-role-sales-rep-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Deepali Hooda</span><span class="u-role">Sales rep</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">My leads</div>
+          <div class="page-sub"><span>Personal pipeline</span><span class="sep">·</span><span><strong>Deepali Hooda</strong></span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-toast="Export queued|success|CSV with current filters will be emailed to you"><span id="dlIc"></span>Download</button>
+          <button class="btn btn-primary" data-modal-open="modal-add-lead"><span id="plusIc"></span>Add new lead</button>
+        </div>
+      </div>
+
+      <!-- Date range chips -->
+      <div class="row gap-2 mb-4 wrap" data-chipgroup>
+        <button class="pill-tab on" data-chip="all">All time</button>
+        <button class="pill-tab" data-chip="today">Today</button>
+        <button class="pill-tab" data-chip="7d">7 days</button>
+        <button class="pill-tab" data-chip="mtd">Month to date</button>
+        <button class="pill-tab" data-chip="custom">Custom</button>
+      </div>
+      <!-- KPI row -->
+      <div class="grid mb-5" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))">
+        <div class="kpi on" data-kpi-stage="__all">
+          <div class="kpi-top"><span class="kpi-label">Total leads</span><span class="kpi-ico indigo" id="k1"></span></div>
+          <div class="kpi-value tnum">148</div>
+          <div class="kpi-meta"><span class="delta up" id="d1"></span>8% vs last month</div>
+        </div>
+        <div class="kpi" data-kpi-stage="New">
+          <div class="kpi-top"><span class="kpi-label">New</span><span class="kpi-ico blue" id="k2"></span></div>
+          <div class="kpi-value tnum">22</div>
+          <div class="kpi-meta">Fresh this week</div>
+        </div>
+        <div class="kpi" data-kpi-stage="Contacting">
+          <div class="kpi-top"><span class="kpi-label">Contacting</span><span class="kpi-ico amber" id="k3"></span></div>
+          <div class="kpi-value tnum">41</div>
+          <div class="kpi-meta">In conversation</div>
+        </div>
+        <div class="kpi" data-kpi-stage="Visit scheduled">
+          <div class="kpi-top"><span class="kpi-label">Visit scheduled</span><span class="kpi-ico purple" id="k4"></span></div>
+          <div class="kpi-value tnum">18</div>
+          <div class="kpi-meta">Tours booked</div>
+        </div>
+        <div class="kpi" data-kpi-stage="Converted">
+          <div class="kpi-top"><span class="kpi-label">Converted</span><span class="kpi-ico green" id="k5"></span></div>
+          <div class="kpi-value tnum">9</div>
+          <div class="kpi-meta"><span class="delta up" id="d2"></span>6.1% conv. rate</div>
+        </div>
+      </div>
+      <!-- Filters -->
+      <div class="card card-pad mb-4" style="padding:14px 16px">
+        <div class="row gap-2 wrap">
+          <button class="sel" data-menu="menu-stage"><span id="f1"></span><span class="lbl faint">Stage&nbsp;</span><span class="val">All stages</span><span class="chev" id="fc1"></span></button>
+          <button class="sel" data-menu="menu-outcome"><span id="f2"></span><span class="lbl faint">Outcome&nbsp;</span><span class="val">All outcomes</span><span class="chev" id="fc2"></span></button>
+          <button class="sel" data-menu="menu-source"><span id="f3"></span><span class="lbl faint">Source&nbsp;</span><span class="val">All sources</span><span class="chev" id="fc3"></span></button>
+          <button class="sel" data-menu="menu-campaign"><span id="f4"></span><span class="lbl faint">Campaign&nbsp;</span><span class="val">All campaigns</span><span class="chev" id="fc4"></span></button>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="clearFilters">Reset filters</button>
+        </div>
+        <div class="row gap-2 mt-3 wrap">
+          <span class="overline" style="letter-spacing:.06em">By source</span>
+          <span class="chip gray" data-source-chip="Unknown"><span class="dot"></span>Unknown <strong class="tnum">18</strong><span class="faint">· 12%</span></span>
+          <span class="chip blue" data-source-chip="Website Form"><span class="dot"></span>Website Form <strong class="tnum">41</strong><span class="faint">· 28%</span></span>
+          <span class="chip pink" data-source-chip="Referral"><span class="dot"></span>Referral <strong class="tnum">34</strong><span class="faint">· 23%</span></span>
+          <span class="chip green" data-source-chip="WhatsApp"><span class="dot"></span>WhatsApp <strong class="tnum">29</strong><span class="faint">· 20%</span></span>
+          <span class="chip purple" data-source-chip="Instagram"><span class="dot"></span>Instagram <strong class="tnum">16</strong><span class="faint">· 11%</span></span>
+          <span class="chip teal" data-source-chip="Walk-in"><span class="dot"></span>Walk-in <strong class="tnum">10</strong><span class="faint">· 7%</span></span>
+        </div>
+      </div>
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="leads-tabs" data-filter-table="leads" data-filter-key="stage" id="leadTabs">
+        <button class="tab on" data-tab="__all">All leads <span class="badge-count" data-tab-count="__all">—</span></button>
+        <button class="tab" data-tab="New">New <span class="badge-count" data-tab-count="New">—</span></button>
+        <button class="tab" data-tab="Contacting">Contacting <span class="badge-count" data-tab-count="Contacting">—</span></button>
+        <button class="tab" data-tab="Visit scheduled">Visit scheduled <span class="badge-count" data-tab-count="Visit scheduled">—</span></button>
+        <button class="tab" data-tab="Qualified">Qualified <span class="badge-count" data-tab-count="Qualified">—</span></button>
+        <button class="tab" data-tab="Converted">Converted <span class="badge-count" data-tab-count="Converted">—</span></button>
+        <button class="tab" data-tab="Unqualified">Unqualified <span class="badge-count" data-tab-count="Unqualified">—</span></button>
+      </div>
+      <!-- Bulk bar -->
+      <div class="bulk-bar hidden mb-4" id="leads-bulk">
+        <span class="count"><strong data-bulk-count>0</strong> selected</span>
+        <button class="btn btn-outline-light btn-sm" data-toast="Assign dialog opened|info|Assign selected leads to an agent"><span class="bi" data-bi="user-plus"></span>Assign</button>
+        <button class="btn btn-outline-light btn-sm" data-toast="WhatsApp queue updated|success|Selected leads added to broadcast queue"><span class="bi" data-bi="whatsapp"></span>WhatsApp</button>
+        <button class="btn btn-outline-light btn-sm" data-toast="Export queued|success|Selected leads will be emailed as CSV"><span class="bi" data-bi="download"></span>Export</button>
+        <span class="spacer"></span>
+        <button class="btn btn-outline-light btn-sm" data-toast="Leads marked unqualified|info|Moved to Unqualified stage">Mark unqualified</button>
+        <button class="btn btn-danger-soft btn-sm" data-toast="Leads deleted|error|Removed from pipeline">Delete</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="dtable" data-table="leads" data-page-size="9" data-bulk-bar="leads-bulk" data-empty="leads-empty">
+            <thead>
+              <tr>
+                <th style="width:38px"><label class="checkbox"><input type="checkbox" data-select-all><span class="box" data-box="check"></span></label></th>
+                <th data-sort="date" style="width:106px">Date <span class="sort-ic" data-si="1"></span></th>
+                <th data-sort="name">Name <span class="sort-ic" data-si="2"></span></th>
+                <th style="width:150px">Phone</th>
+                <th data-sort="source" style="width:140px">Source <span class="sort-ic" data-si="3"></span></th>
+                <th style="width:180px">Campaign</th>
+                <th data-sort="agent" style="width:170px">Assigned to <span class="sort-ic" data-si="4"></span></th>
+                <th data-sort="stage" style="width:150px">Status <span class="sort-ic" data-si="5"></span></th>
+                <th style="width:96px"></th>
+              </tr>
+            </thead>
+            <tbody id="leadRows"><!-- rendered by JS --></tbody>
+          </table>
+        </div>
+        <div class="empty hidden" id="leads-empty">
+          <div class="art indigo" data-art="target"></div>
+          <div class="t">No leads match these filters</div>
+          <div class="s">Try widening the date range or resetting one of the stage, source or agent filters.</div>
+          <div class="cta"><button class="btn btn-soft" id="clearFilters2">Reset filters</button></div>
+        </div>
+        <div class="pager" data-pager="leads">
+          <span class="info">—</span>
+          <div class="pages"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu align-right" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Lead management</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-stage" data-filter-table="leads" data-filter-key="stage" style="width:220px">
+    <div class="menu-search input-wrap" style="padding:4px 6px 6px"><span class="lead" data-ls="search"></span><input class="input sm" placeholder="Search stages"></div>
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All stages<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="New" data-all-value="__all"><span data-mi="sparkles"></span>New<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Contacting" data-all-value="__all"><span data-mi="phone-call"></span>Contacting<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Visit scheduled" data-all-value="__all"><span data-mi="calendar"></span>Visit scheduled<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Qualified" data-all-value="__all"><span data-mi="badge-check"></span>Qualified<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Converted" data-all-value="__all"><span data-mi="check-circle"></span>Converted<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Unqualified" data-all-value="__all"><span data-mi="circleSlash"></span>Unqualified<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-outcome" data-filter-table="leads" data-filter-key="outcome" style="width:220px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All outcomes<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Interested" data-all-value="__all"><span data-mi="star"></span>Interested<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Callback later" data-all-value="__all"><span data-mi="clock"></span>Callback later<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Not reachable" data-all-value="__all"><span data-mi="phone-missed"></span>Not reachable<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Price concern" data-all-value="__all"><span data-mi="wallet"></span>Price concern<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Joined other" data-all-value="__all"><span data-mi="building"></span>Joined other<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="No outcome" data-all-value="__all"><span data-mi="circleDot"></span>No outcome<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-source" data-filter-table="leads" data-filter-key="source" style="width:210px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All sources<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="WhatsApp" data-all-value="__all"><span data-mi="whatsapp"></span>WhatsApp<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Website Form" data-all-value="__all"><span data-mi="globe"></span>Website Form<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Referral" data-all-value="__all"><span data-mi="users"></span>Referral<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Walk-in" data-all-value="__all"><span data-mi="mapPin"></span>Walk-in<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Instagram" data-all-value="__all"><span data-mi="camera"></span>Instagram<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Unknown" data-all-value="__all"><span data-mi="help"></span>Unknown<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-campaign" data-filter-table="leads" data-filter-key="campaign" style="width:240px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All campaigns<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Winter Offer 2026" data-all-value="__all"><span data-mi="tag"></span>Winter Offer 2026<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="New Year Bundle" data-all-value="__all"><span data-mi="tag"></span>New Year Bundle<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Walk-in Drive" data-all-value="__all"><span data-mi="tag"></span>Walk-in Drive<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Referral Bonus" data-all-value="__all"><span data-mi="tag"></span>Referral Bonus<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Google Ads — Fitness Delhi" data-all-value="__all"><span data-mi="tag"></span>Google Ads — Fitness Delhi<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Instagram Organic" data-all-value="__all"><span data-mi="tag"></span>Instagram Organic<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+
+  <!-- ================= MODAL: ADD LEAD ================= -->
+  <div class="modal wide" id="modal-add-lead">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Add new lead</div>
+        <div class="modal-sub">Capture the enquiry — an agent can be assigned right away or later.</div>
+      </div>
+      <button class="btn-icon" data-modal-close></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Full name <span class="req">*</span></label><input class="input" placeholder="e.g. Ananya Iyer"></div>
+        <div class="field"><label class="label">Phone <span class="req">*</span></label><input class="input mono" placeholder="+91 ·········"></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Email <span class="hint">optional</span></label><input class="input" placeholder="name@email.com"></div>
+        <div class="field"><label class="label">Lead source <span class="req">*</span></label>
+          <select class="select"><option>WhatsApp</option><option>Website Form</option><option>Referral</option><option>Walk-in</option><option>Instagram</option><option>Unknown</option></select>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Campaign</label>
+          <select class="select"><option>Winter Offer 2026</option><option>New Year Bundle</option><option>Walk-in Drive</option><option>Referral Bonus</option><option>Instagram Organic</option></select>
+        </div>
+        <div class="field"><label class="label">Branch</label>
+          <select class="select"><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Assign to</label>
+          <select class="select"><option>Keep on my pipeline</option><option>Omkar Qureshi</option><option>Zara Eapen</option><option>Chetan Ghosh</option><option>Jyoti Lamba</option></select>
+        </div>
+        <div class="field"><label class="label">Expected value <span class="hint">INR</span></label><input class="input tnum" placeholder="21,999"></div>
+      </div>
+      <div class="field mt-4"><label class="label">Notes</label><textarea class="textarea" placeholder="What did the lead ask for? Timing, budget, preferred branch…"></textarea></div>
+      <label class="row gap-2 mt-4" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small muted">Schedule a first follow-up for tomorrow morning</span></label>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Created just now</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Lead created|Added to New stage and assigned">Create lead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EDIT LEAD ================= -->
+  <div class="modal xwide" id="modal-edit-lead">
+    <div class="modal-head">
+      <div class="row gap-3">
+        <span id="editAv"></span>
+        <div>
+          <div class="modal-title" id="editName">Zoya Hussain</div>
+          <div class="modal-sub"><span class="mono" id="editId">LD-2026-10000</span> · <span id="editPhone">+91-9587556937</span> · <span class="chip amber" id="editStageChip"><span class="dot"></span>Contacting</span></div>
+        </div>
+      </div>
+      <button class="btn-icon" data-modal-close></button>
+    </div>
+    <div class="modal-body" style="display:grid;grid-template-columns:220px 1fr;gap:20px;padding-top:14px">
+      <div style="border-right:1px solid var(--border);padding-right:16px">
+        <div class="dl sm" style="grid-template-columns:84px 1fr">
+          <dt>Source</dt><dd>Referral</dd>
+          <dt>Campaign</dt><dd class="small">Winter Offer 2026</dd>
+          <dt>Branch</dt><dd>Ashok Vihar</dd>
+          <dt>Agent</dt><dd>Deepali Hooda</dd>
+          <dt>Calls</dt><dd class="tnum">4 logged</dd>
+          <dt>Visits</dt><dd class="tnum">1</dd>
+          <dt>Value</dt><dd class="tnum">₹21,999</dd>
+        </div>
+        <hr>
+        <div class="stack-2">
+          <div class="overline">Open since</div>
+          <div class="strong tnum">26/11/2026 · 9:12 AM</div>
+        </div>
+        <div class="stack-2 mt-4">
+          <div class="overline">Next follow-up</div>
+          <div class="strong">Tomorrow · 10:00 AM</div>
+        </div>
+      </div>
+      <div>
+        <div class="tabs mb-4" data-mtabs>
+          <button class="tab on" data-mtab="info">Lead info</button>
+          <button class="tab" data-mtab="status">Status</button>
+          <button class="tab" data-mtab="followups">Follow-ups <span class="badge-count">2</span></button>
+          <button class="tab" data-mtab="calls">Calls &amp; notes <span class="badge-count">4</span></button>
+        </div>
+
+        <div data-mpane="info">
+          <div class="field-row">
+            <div class="field"><label class="label">Full name</label><input class="input" value="Zoya Hussain"></div>
+            <div class="field"><label class="label">Phone</label><input class="input mono" value="+91-9587556937"></div>
+          </div>
+          <div class="field-row mt-4">
+            <div class="field"><label class="label">Email</label><input class="input" value="zoya.h@email.com"></div>
+            <div class="field"><label class="label">Expected value</label><input class="input tnum" value="21,999"></div>
+          </div>
+          <div class="field mt-4"><label class="label">Notes</label><textarea class="textarea">Wants morning slots. Compared with competitor near Model Town — price sensitive but keen on group classes.</textarea></div>
+        </div>
+
+        <div data-mpane="status" class="hidden">
+          <div class="overline mb-3">Pipeline stage</div>
+          <div class="stack-3">
+            <label class="row gap-3 card card-pad" style="padding:11px 13px;cursor:pointer"><label class="radio"><input type="radio" name="stage"><span class="dot-ring"></span></label><span class="chip blue"><span class="dot"></span>New</span><span class="grow"></span><span class="small faint">Fresh enquiry</span></label>
+            <label class="row gap-3 card card-pad" style="padding:11px 13px;cursor:pointer;background:var(--primary-soft);border-color:var(--primary)"><label class="radio"><input type="radio" name="stage" checked><span class="dot-ring"></span></label><span class="chip amber"><span class="dot"></span>Contacting</span><span class="grow"></span><span class="small">In conversation with agent</span></label>
+            <label class="row gap-3 card card-pad" style="padding:11px 13px;cursor:pointer"><label class="radio"><input type="radio" name="stage"><span class="dot-ring"></span></label><span class="chip purple"><span class="dot"></span>Visit scheduled</span><span class="grow"></span><span class="small faint">Tour booked</span></label>
+            <label class="row gap-3 card card-pad" style="padding:11px 13px;cursor:pointer"><label class="radio"><input type="radio" name="stage"><span class="dot-ring"></span></label><span class="chip teal"><span class="dot"></span>Qualified</span><span class="grow"></span><span class="small faint">Budget + intent confirmed</span></label>
+            <label class="row gap-3 card card-pad" style="padding:11px 13px;cursor:pointer"><label class="radio"><input type="radio" name="stage"><span class="dot-ring"></span></label><span class="chip green"><span class="dot"></span>Converted</span><span class="grow"></span><span class="small faint">Membership closed</span></label>
+            <label class="row gap-3 card card-pad" style="padding:11px 13px;cursor:pointer"><label class="radio"><input type="radio" name="stage"><span class="dot-ring"></span></label><span class="chip red"><span class="dot"></span>Unqualified</span><span class="grow"></span><span class="small faint">Not a fit</span></label>
+          </div>
+          <div class="field mt-4"><label class="label">Outcome</label>
+            <select class="select"><option>Interested</option><option>Callback later</option><option>Not reachable</option><option>Price concern</option><option>Joined other</option></select>
+          </div>
+        </div>
+
+        <div data-mpane="followups" class="hidden">
+          <div class="stack-3 mb-4">
+            <div class="file-row" style="align-items:flex-start">
+              <span class="kpi-ico amber" style="width:34px;height:34px" data-kico="phone-call"></span>
+              <div class="grow">
+                <div class="row-between"><span class="strong">Call — final pricing conversation</span><span class="chip amber">Tomorrow · 10:00 AM</span></div>
+                <div class="small muted mt-1">Scheduled by Deepali Hooda · Today 11:37 AM</div>
+              </div>
+              <button class="btn-icon sm" data-toast="Follow-up completed|success" data-tip="Mark done" data-mdo="check"></button>
+            </div>
+            <div class="file-row" style="align-items:flex-start">
+              <span class="kpi-ico purple" style="width:34px;height:34px" data-kico="calendar"></span>
+              <div class="grow">
+                <div class="row-between"><span class="strong">Studio visit — Ashok Vihar</span><span class="chip purple">Sat 5 Dec · 11:00 AM</span></div>
+                <div class="small muted mt-1">Scheduled by Deepali Hooda · Yesterday</div>
+              </div>
+              <button class="btn-icon sm" data-toast="Follow-up completed|success" data-tip="Mark done" data-mdo="check"></button>
+            </div>
+          </div>
+          <div class="card card-pad" style="background:var(--surface-2)">
+            <div class="overline mb-3">Schedule follow-up</div>
+            <div class="field-row">
+              <div class="field"><label class="label">Type</label><select class="select"><option>Call</option><option>WhatsApp</option><option>Studio visit</option><option>Email</option></select></div>
+              <div class="field"><label class="label">When</label><input class="input" type="datetime-local" value="2026-12-02T10:00"></div>
+            </div>
+            <div class="field mt-3"><label class="label">Agenda</label><input class="input" placeholder="What should be covered?"></div>
+            <button class="btn btn-primary btn-sm mt-3" data-confirm="Follow-up scheduled|Reminders will notify you 15 minutes before">Schedule follow-up</button>
+          </div>
+        </div>
+
+        <div data-mpane="calls" class="hidden">
+          <div class="card card-pad mb-4" style="background:var(--surface-2)">
+            <div class="row gap-2 wrap">
+              <div class="field grow"><label class="label">Duration</label><input class="input tnum" placeholder="05:30"></div>
+              <div class="field grow"><label class="label">Outcome</label><select class="select"><option>Interested</option><option>Callback later</option><option>Not reachable</option></select></div>
+              <div class="field" style="flex:2 1 220px"><label class="label">Note</label><input class="input" placeholder="Summary of the conversation"></div>
+              <div class="field" style="justify-content:flex-end"><label class="label">&nbsp;</label><button class="btn btn-primary" data-confirm="Call logged|Added to lead activity">Log call</button></div>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="tl-item accent"><span class="tl-dot" data-tld="phone-call"></span>
+              <div class="tl-head"><span class="tl-title">Call logged · 6m 20s</span><span class="tl-time">Today · 11:38 AM</span></div>
+              <div class="tl-body">Discussed annual plan. Asked for breakup on WhatsApp — sent pricing PDF. Follow-up booked for tomorrow.</div>
+            </div>
+            <div class="tl-item"><span class="tl-dot" data-tld="whatsapp"></span>
+              <div class="tl-head"><span class="tl-title">WhatsApp exchange · 4 messages</span><span class="tl-time">Today · 10:30 AM</span></div>
+              <div class="tl-body">Shared Winter Offer pricing and group class timetable.</div>
+            </div>
+            <div class="tl-item"><span class="tl-dot" data-tld="pencil-line"></span>
+              <div class="tl-head"><span class="tl-title">Note added</span><span class="tl-time">26 Nov · 5:12 PM</span></div>
+              <div class="tl-body">Referred by Ritu Agarwal (member #4821). Price sensitive but keen on group classes.</div>
+            </div>
+            <div class="tl-item"><span class="tl-dot" data-tld="target"></span>
+              <div class="tl-head"><span class="tl-title">Lead created</span><span class="tl-time">26 Nov · 9:12 AM</span></div>
+              <div class="tl-body">Source: Referral · Campaign: Winter Offer 2026 · Branch: Ashok Vihar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger-soft btn-sm" data-toast="Lead deleted|error|LD-2026-10000 removed">Delete lead</button>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Changes saved|Lead updated successfully">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+var USER_NAME = 'Deepali Hooda';
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('target', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml(USER_NAME, 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml(USER_NAME, 1);
+var navIcons = { n1: 'target', n2: 'phone-call', n3: 'users', n5: 'bar-chart', n6: 'history', n7: 'whatsapp' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1: 'target', m2: 'grid', m3: 'kanban', m4: 'inbox', m5: 'shield', m6: 'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 13); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-chev2]').forEach(function (el) { el.innerHTML = I('chevron-down', 13); });
+document.querySelectorAll('[data-ls]').forEach(function (el) { el.innerHTML = I('search', 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('.modal [data-modal-close], .drawer [data-drawer-close]').forEach(function (el) { if (!el.innerHTML.trim()) el.innerHTML = I('x', 16); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.lms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- page icons ---------- */
+document.getElementById('dlIc').innerHTML = I('download', 15);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+document.getElementById('k1').innerHTML = I('target', 14);
+document.getElementById('k2').innerHTML = I('sparkles', 14);
+document.getElementById('k3').innerHTML = I('phone-call', 14);
+document.getElementById('k4').innerHTML = I('calendar', 14);
+document.getElementById('k5').innerHTML = I('check-circle', 14);
+document.getElementById('d1').innerHTML = I('arrow-up-right', 10) + ' +8%';
+document.getElementById('d2').innerHTML = I('arrow-up-right', 10) + ' +6%';
+var fIcons = { f1: 'filter', f2: 'flag', f3: 'globe', f4: 'tag' };
+Object.keys(fIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(fIcons[k], 13); });
+['fc1', 'fc2', 'fc3', 'fc4'].forEach(function (k) { document.getElementById(k).innerHTML = I('chevron-down', 13); });
+
+document.querySelectorAll('[data-kico]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-kico'), 15); });
+document.querySelectorAll('[data-tld]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tld'), 8); });
+document.querySelectorAll('[data-mdo]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mdo'), 14); });
+document.getElementById('editAv').innerHTML = Data.avatarHtml('Zoya Hussain', 3);
+
+
+/* ---------- render lead rows ---------- */
+(function () {
+  /* 12 personal rows: 5 leads already owned by Deepali Hooda in Data.LEADS + 7
+     page-local reassignments picked across stages so the personal pipeline demo
+     has a full, balanced page. */
+  var mine = Data.LEADS.filter(function (l) { return l.agent === 'Deepali Hooda'; });
+  var pool = Data.LEADS.filter(function (l) { return l.agent && l.agent !== 'Deepali Hooda'; });
+  var used = {};
+  mine.forEach(function (l) { used[l.id] = true; });
+  var need = ['New', 'New', 'Contacting', 'Contacting', 'Visit scheduled', 'Visit scheduled', 'Converted'];
+  var moved = [];
+  need.forEach(function (st) {
+    for (var i = 0; i < pool.length; i++) {
+      var c = pool[i];
+      if (!used[c.id] && c.stage === st) { used[c.id] = true; var copy = Object.assign({}, c); copy.agent = 'Deepali Hooda'; moved.push(copy); break; }
+    }
+  });
+  var src = mine.concat(moved);
+  var stageChip = { 'New': 'blue', 'Contacting': 'amber', 'Visit scheduled': 'purple', 'Qualified': 'teal', 'Converted': 'green', 'Unqualified': 'red' };
+  var sourceChip = { 'WhatsApp': 'green', 'Website Form': 'blue', 'Referral': 'pink', 'Walk-in': 'teal', 'Instagram': 'purple', 'Unknown': 'gray' };
+  var tbody = document.getElementById('leadRows');
+  var html = src.map(function (l) {
+    var unassigned = !l.agent;
+    var search = (l.name + ' ' + l.phone + ' ' + l.source + ' ' + l.campaign + ' ' + (l.agent || 'unassigned')).toLowerCase();
+    var dnum = l.date.getFullYear() + ('0' + (l.date.getMonth() + 1)).slice(-2) + ('0' + l.date.getDate()).slice(-2);
+    return '<tr data-row' +
+      ' data-stage="' + (unassigned ? '__unassigned' : l.stage) + '"' +
+      ' data-stage-name="' + l.stage + '"' +
+      ' data-source="' + l.source + '"' +
+      ' data-campaign="' + l.campaign + '"' +
+      ' data-outcome="' + l.outcome + '"' +
+      ' data-agent="' + (unassigned ? '__unassigned' : l.agent) + '"' +
+      ' data-search="' + search + '"' +
+      ' data-sort-date="' + dnum + '" data-sort-name="' + l.name.toLowerCase() + '" data-sort-stage="' + l.stage + '" data-sort-source="' + l.source + '"' +
+      (unassigned ? '' : ' data-sort-agent="' + l.agent + '"') + '>' +
+      '<td><label class="checkbox"><input type="checkbox"><span class="box">' + I('check', 11) + '</span></label></td>' +
+      '<td class="small tnum muted">' + l.dateStr + '</td>' +
+      '<td><div class="row gap-3" style="min-width:172px">' + Data.avatarHtml(l.name, 0) + '<div class="grow"><div class="cell-main nowrap">' + l.name + '</div><div class="cell-sub mono nowrap">' + l.id + '</div></div></div></td>' +
+      '<td class="num small nowrap">' + l.phone + '</td>' +
+      '<td><span class="chip ' + sourceChip[l.source] + '"><span class="dot"></span>' + l.source + '</span></td>' +
+      '<td class="small muted truncate" style="max-width:150px">' + l.campaign + '</td>' +
+      '<td>' + (unassigned ? '<span class="chip outline nowrap">Unassigned</span>' : '<div class="row gap-2 nowrap">' + Data.avatarHtml(l.agent, 2) + '<span class="small strong">' + l.agent + '</span></div>') + '</td>' +
+      '<td><span class="chip ' + stageChip[l.stage] + '"><span class="dot"></span>' + l.stage + '</span></td>' +
+      '<td><div class="row-actions">' +
+      '<button class="btn-icon sm" data-tip="Edit lead" data-edit-lead>' + I('pencil-line', 14) + '</button>' +
+      '<button class="btn-icon sm" data-tip="More" data-toast="Row menu|info|Call log, WhatsApp, convert to member">' + I('moreV', 14) + '</button>' +
+      '</div></td></tr>';
+  }).join('');
+  tbody.innerHTML = html;
+
+  // tab counts
+  var counts = { __all: 0 };
+  tbody.querySelectorAll('tr[data-row]').forEach(function (r) {
+    var s = r.getAttribute('data-stage');
+    counts[s] = (counts[s] || 0) + 1;
+    counts.__all++;
+  });
+  document.querySelectorAll('[data-tab-count]').forEach(function (el) {
+    var k = el.getAttribute('data-tab-count');
+    el.textContent = counts[k] || 0;
+  });
+
+  // KPI click -> filter
+  document.querySelectorAll('[data-kpi-stage]').forEach(function (k) {
+    k.addEventListener('click', function () {
+      var s = k.getAttribute('data-kpi-stage');
+      var eng = UI._tables.leads;
+      if (!eng) return;
+      eng.setFilter('stage', s === '__all' ? null : s);
+      document.querySelectorAll('#leadTabs .tab').forEach(function (t) {
+        t.classList.toggle('on', t.getAttribute('data-tab') === s);
+      });
+    });
+  });
+
+  // source chips -> filter
+  document.querySelectorAll('[data-source-chip]').forEach(function (c) {
+    c.style.cursor = 'pointer';
+    c.addEventListener('click', function () {
+      UI._tables.leads && UI._tables.leads.setFilter('source', c.getAttribute('data-source-chip'));
+    });
+  });
+
+  // edit modal binding
+  var stageChipCls = stageChip;
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-edit-lead]');
+    if (!btn) return;
+    var tr = btn.closest('tr');
+    var name = tr.getAttribute('data-sort-name');
+    var stage = tr.getAttribute('data-stage-name');
+    var id = tr.querySelector('.cell-sub').textContent;
+    var phoneTxt = tr.children[3].textContent.trim();
+    document.getElementById('editName').textContent = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    document.getElementById('editId').textContent = id;
+    document.getElementById('editPhone').textContent = phoneTxt;
+    var chip = document.getElementById('editStageChip');
+    chip.className = 'chip ' + stageChipCls[stage];
+    chip.innerHTML = '<span class="dot"></span>' + stage;
+    var av = document.getElementById('editAv');
+    av.outerHTML = '<span id="editAv">' + Data.avatarHtml(name.replace(/\b\w/g, function (c) { return c.toUpperCase(); }), 3) + '</span>';
+    UI.modal('modal-edit-lead', true);
+  });
+
+  // clear filters
+  function clearAll() {
+    ['stage', 'outcome', 'source', 'campaign'].forEach(function (k) { UI._tables.leads.setFilter(k, null); });
+    UI._tables.leads.search = ''; var inp = document.querySelector('[data-table-search="leads"]'); if (inp) inp.value = '';
+    UI._tables.leads.apply();
+  }
+  document.getElementById('clearFilters').addEventListener('click', clearAll);
+  document.getElementById('clearFilters2').addEventListener('click', clearAll);
+})();
+
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

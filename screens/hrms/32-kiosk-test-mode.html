@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS · Kiosk test mode — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+
+<div class="kiosk">
+  <!-- Top: identity + clock -->
+  <div class="kiosk-top">
+    <div class="row gap-3">
+      <span class="logo-mark" id="logoMark"></span>
+      <div>
+        <div class="row gap-2">
+          <span class="chip amber"><span class="dot pulse"></span>Test mode · Kiosk pairing</span>
+        </div>
+        <div class="strong" style="margin-top:7px;font-size:16px;color:#F4F5F8">Kiosk · Main gate — HQ · Ashok Vihar</div>
+      </div>
+    </div>
+    <div class="kiosk-clock">
+      <div class="time tnum" data-clock>--:--:--</div>
+      <div class="date">Monday, 30 November 2026</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="kiosk-main">
+    <div class="kiosk-card">
+      <div class="kiosk-title">Simulated camera</div>
+      <div class="kiosk-sub">Pairing verification run — punches land in a scratch log, never in payroll</div>
+      <div class="kiosk-camera scanning">
+        <span id="camIc"></span>
+        <div style="text-align:center">
+          <div class="strong" style="color:#C9CDD8;font-size:15px">Face detection active</div>
+          <div class="small" style="color:#8A90A0;margin-top:5px;max-width:320px;line-height:1.5">Test punches are logged but NOT counted</div>
+        </div>
+        <button class="btn btn-outline-light" onclick="simPunch()">Simulate successful punch</button>
+      </div>
+    </div>
+
+    <div class="kiosk-card">
+      <div class="row-between">
+        <div><div class="kiosk-title">Today's test punches</div><div class="kiosk-sub">Newest first · clears when test mode exits</div></div>
+        <span class="chip" style="background:rgba(255,255,255,0.10);color:#C9CDD8;border:1px solid rgba(255,255,255,0.14)">0 counted</span>
+      </div>
+      <div class="kiosk-feed" id="testFeed"><!-- rendered by JS --></div>
+    </div>
+  </div>
+
+  <!-- Exit -->
+  <div style="display:flex;justify-content:center;padding-top:10px">
+    <a class="btn btn-ghost" href="06-attendance-kiosk.html">Exit test mode</a>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('camIc').innerHTML = I('scan-face', 44);
+
+var AV_COLORS = ['#5458E8', '#0E9384', '#D6437C', '#C77E14', '#1D7FDB', '#8A4FDB', '#0E9F5D', '#5C6270'];
+function punchAvatar(name) {
+  var c = AV_COLORS[Data.avatarColor(name)];
+  return '<span class="p-av" style="background:' + c + '">' + Data.initials(name) + '</span>';
+}
+function punchRow(name, meta, time) {
+  return '<div class="kiosk-punch">' + punchAvatar(name) +
+    '<div class="grow"><div class="p-name">' + name + '</div><div class="p-meta">' + meta + '</div></div>' +
+    '<span class="kiosk-chip-in in">IN</span>' +
+    '<span class="p-time">' + time + '</span>' +
+    '</div>';
+}
+/* three sample test punches */
+document.getElementById('testFeed').innerHTML =
+  punchRow('Zara Eapen', 'Face match 96% · simulated', '08:41 AM') +
+  punchRow('Nitin', 'Face match 98% · simulated', '08:37 AM') +
+  punchRow('Deepali Hooda', 'Face match 97% · simulated', '08:12 AM');
+
+/* simulate a successful punch (inline onclick handler) */
+function simPunch() {
+  var emp = Data.EMPLOYEES[Math.floor(Math.random() * Data.EMPLOYEES.length)];
+  var t = new Date();
+  var time = t.toLocaleTimeString('en-IN', { hour12: true, hour: '2-digit', minute: '2-digit' });
+  var conf = 92 + Math.floor(Math.random() * 8);
+  document.getElementById('testFeed').insertAdjacentHTML('afterbegin',
+    punchRow(emp.name, 'Face match ' + conf + '% · simulated', time));
+  UI.toast('Test punch logged', 'info', emp.name + ' — not counted in attendance');
+}
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.kiosk-clock .time { font-size: 30px; }
+.kiosk-camera { gap: 16px; padding: 24px; }
+.kiosk .btn-ghost { color: #C9CDD8; }
+.kiosk .btn-ghost:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.kiosk .p-av { color: #fff; }
+.kiosk-feed { max-height: 380px; }
+</style>
+</body>
+</html>

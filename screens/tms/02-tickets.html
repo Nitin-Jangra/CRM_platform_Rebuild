@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS · Tickets — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+.clickable-id { background: none; border: 0; padding: 0; cursor: pointer; color: var(--primary-text); font-weight: 650; font-size: 12.5px; white-space: nowrap; }
+.clickable-id:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Module</div><div class="s">Ticket desk</div></div>
+      </div>
+      <div class="sb-section-title">Desk</div>
+      <a class="nav-item" href="01-workspace.html"><span id="n1"></span><span class="nav-label">Workspace</span></a>
+      <a class="nav-item on" href="02-tickets.html"><span id="n2"></span><span class="nav-label">Tickets</span><span class="nav-badge">21</span></a>
+      <a class="nav-item" href="04-reports.html"><span id="n3"></span><span class="nav-label">Reports</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search tickets by number, person or issue">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill on" href="02-tickets.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill" href="../admin/01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Tickets</div>
+          <div class="page-sub"><span><strong id="subOpen">21</strong> open</span><span class="sep">·</span><span id="subBreach">4</span> breached<span class="sep">·</span><span class="small faint">Two branches · six categories</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" id="slaMonitorBtn"><span id="gaugeIc"></span>SLA monitor</button>
+          <button class="btn btn-primary" data-modal-open="modal-ticket"><span id="plusIc"></span>New ticket</button>
+        </div>
+      </div>
+
+      <!-- SLA banner -->
+      <div class="banner warn mb-4" id="sla-banner">
+        <span data-bic="alert-triangle"></span>
+        <div>
+          <span class="b-title" id="slaBannerTitle">4 tickets past SLA — oldest breach 9h (TCK-2026-00030)</span>
+          <div class="b-text">Escalate or reassign breached tickets before the next daily digest at 6:00 PM.</div>
+        </div>
+      </div>
+
+      <!-- Filters toolbar -->
+      <div class="card card-pad mb-4" style="padding:14px 16px">
+        <div class="row gap-2 wrap">
+          <div class="input-wrap" style="width:250px">
+            <span class="lead" data-ls="search"></span>
+            <input class="input sm" type="text" placeholder="Search tickets" data-table-search="tickettable">
+          </div>
+          <button class="sel" data-menu="menu-state"><span id="f1"></span><span class="lbl faint">State&nbsp;</span><span class="val">All states</span><span class="chev" id="fc1"></span></button>
+          <button class="sel" data-menu="menu-priority"><span id="f2"></span><span class="lbl faint">Priority&nbsp;</span><span class="val">All priorities</span><span class="chev" id="fc2"></span></button>
+          <button class="sel" data-menu="menu-assignee"><span id="f3"></span><span class="lbl faint">Assignee&nbsp;</span><span class="val">All assignees</span><span class="chev" id="fc3"></span></button>
+          <button class="sel" data-menu="menu-branch-t"><span id="f4"></span><span class="lbl faint">Branch&nbsp;</span><span class="val">All branches</span><span class="chev" id="fc4"></span></button>
+          <button class="sel" data-menu="menu-category"><span id="f5"></span><span class="lbl faint">Category&nbsp;</span><span class="val">All categories</span><span class="chev" id="fc5"></span></button>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="clearFilters">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-4" data-tabs="tms-tabs" data-filter-table="tickettable" data-filter-key="state" id="ticketTabs">
+        <button class="tab on" data-tab="__all">All <span class="badge-count" data-tab-count="__all">—</span></button>
+        <button class="tab" data-tab="Open">Open <span class="badge-count" data-tab-count="Open">—</span></button>
+        <button class="tab" data-tab="In Progress">In Progress <span class="badge-count" data-tab-count="In Progress">—</span></button>
+        <button class="tab" data-tab="On hold">On hold <span class="badge-count" data-tab-count="On hold">—</span></button>
+        <button class="tab" data-tab="Resolved">Resolved <span class="badge-count" data-tab-count="Resolved">—</span></button>
+      </div>
+
+      <!-- Bulk bar -->
+      <div class="bulk-bar hidden mb-4" id="tickets-bulk">
+        <span class="count"><strong data-bulk-count>0</strong> selected</span>
+        <button class="btn btn-outline-light btn-sm" data-toast="Assign dialog opened|info|Reassign the selected tickets to another agent"><span class="bi" data-bi="user-plus"></span>Assign</button>
+        <button class="btn btn-outline-light btn-sm" data-toast="Escalated|success|Selected tickets flagged for the branch manager"><span class="bi" data-bi="trending-up"></span>Escalate</button>
+        <button class="btn btn-outline-light btn-sm" data-toast="Export queued|success|Selected tickets will be emailed as CSV"><span class="bi" data-bi="download"></span>Export</button>
+        <span class="spacer"></span>
+        <button class="btn btn-outline-light btn-sm" data-toast="Tickets resolved|success|Selected tickets moved to Resolved">Close</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="dtable" data-table="tickettable" data-page-size="10" data-bulk-bar="tickets-bulk" data-empty="tickets-empty">
+            <thead>
+              <tr>
+                <th style="width:38px"><label class="checkbox"><input type="checkbox" data-select-all><span class="box" data-box="check"></span></label></th>
+                <th data-sort="num" style="width:150px">Number <span class="sort-ic" data-si="1"></span></th>
+                <th data-sort="priority" style="width:128px">Priority <span class="sort-ic" data-si="2"></span></th>
+                <th data-sort="state" style="width:128px">State <span class="sort-ic" data-si="3"></span></th>
+                <th data-sort="assignee" style="width:160px">Assigned to <span class="sort-ic" data-si="4"></span></th>
+                <th>Description</th>
+                <th style="width:130px">Requester</th>
+                <th style="width:136px">Category</th>
+                <th style="width:150px">Branch</th>
+                <th style="width:120px">SLA</th>
+                <th style="width:88px"></th>
+              </tr>
+            </thead>
+            <tbody id="ticketRows"><!-- rendered by JS --></tbody>
+          </table>
+        </div>
+        <div class="empty hidden" id="tickets-empty">
+          <div class="art indigo" data-art="inbox"></div>
+          <div class="t">No tickets match these filters</div>
+          <div class="s">Try clearing a filter or widening the search — resolved tickets are included too.</div>
+          <div class="cta"><button class="btn btn-soft" id="clearFilters2">Reset filters</button></div>
+        </div>
+        <div class="pager" data-pager="tickettable">
+          <span class="info">—</span>
+          <div class="pages"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu align-right" id="menu-notifs">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Ticket desk</div></div><button class="btn-link small">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-state" data-filter-table="tickettable" data-filter-key="state" style="width:190px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All states<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Open"><span data-mi="circleDot"></span>Open<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="In Progress"><span data-mi="activity"></span>In Progress<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="On hold"><span data-mi="pause"></span>On hold<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Resolved"><span data-mi="check-circle"></span>Resolved<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-priority" data-filter-table="tickettable" data-filter-key="priority" style="width:190px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All priorities<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="1 · Critical"><span data-mi="alert-triangle"></span>1 · Critical<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="2 · High"><span data-mi="trending-up"></span>2 · High<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="3 · Moderate"><span data-mi="minus"></span>3 · Moderate<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="4 · Low"><span data-mi="chevron-down"></span>4 · Low<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-assignee" data-filter-table="tickettable" data-filter-key="assignee" style="width:210px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All assignees<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Nitin"><span class="avatar sm ac-0">NI</span>Nitin<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Bilal Khan"><span class="avatar sm ac-1">BK</span>Bilal Khan<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Sana Sheikh"><span class="avatar sm ac-2">SS</span>Sana Sheikh<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Ravi Dutta"><span class="avatar sm ac-3">RD</span>Ravi Dutta<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-branch-t" data-filter-table="tickettable" data-filter-key="branch" style="width:220px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All branches<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="HQ · Ashok Vihar"><span data-mi="building"></span>HQ · Ashok Vihar<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="HQ · Gurgaon Sector 102"><span data-mi="building"></span>HQ · Gurgaon Sector 102<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-category" data-filter-table="tickettable" data-filter-key="category" style="width:190px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All categories<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Housekeeping"><span data-mi="sparkles"></span>Housekeeping<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Electrical"><span data-mi="zap"></span>Electrical<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Plumbing"><span data-mi="wrench"></span>Plumbing<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Equipment"><span data-mi="dumbbell"></span>Equipment<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="IT &amp; Network"><span data-mi="wifi"></span>IT &amp; Network<span class="menu-check" data-mc="check"></span></button>
+    <button class="menu-item" data-menu-option data-value="Security"><span data-mi="shield"></span>Security<span class="menu-check" data-mc="check"></span></button>
+  </div>
+
+  <!-- ================= DRAWER: TICKET ================= -->
+  <div class="drawer wide" id="drawer-ticket">
+    <div class="drawer-head">
+      <div>
+        <div class="modal-title mono" style="font-size:16px" id="dtId">TCK-2026-00028</div>
+        <div class="row gap-2 mt-2">
+          <span class="chip blue" id="dtState"><span class="dot"></span>In Progress</span>
+          <span class="chip amber" id="dtPrio">2 · High</span>
+        </div>
+      </div>
+      <button class="btn-icon" data-drawer-close id="dtClose"></button>
+    </div>
+    <div class="drawer-body">
+      <dl class="dl sm" style="grid-template-columns:100px 1fr">
+        <dt>Requester</dt><dd id="dtReq">Suresh Patel</dd>
+        <dt>Channel</dt><dd id="dtChannel">Portal</dd>
+        <dt>Branch</dt><dd id="dtBranch">HQ · Ashok Vihar</dd>
+        <dt>Opened</dt><dd class="tnum" id="dtOpened">26 Nov 2026 · 9:12 AM</dd>
+        <dt>SLA due</dt><dd id="dtSla"><span class="chip amber">Due 3h</span></dd>
+        <dt>Category</dt><dd id="dtCat">Equipment</dd>
+      </dl>
+      <div class="overline mt-5 mb-2">Description</div>
+      <div class="note"><span data-dt-ic></span><div class="n-body"><div class="n-text" id="dtDesc">Card machine not accepting payments at the front desk.</div></div></div>
+      <div class="overline mt-5 mb-2">Activity</div>
+      <div class="timeline" id="dtTimeline"><!-- rendered by JS --></div>
+    </div>
+    <div class="drawer-foot">
+      <button class="btn btn-ghost" data-drawer-close>Close</button>
+      <div class="actions">
+        <button class="btn btn-secondary" id="dtNote">Add note</button>
+        <button class="btn btn-primary" data-confirm="Assigned to you|TCK moved to In Progress">Assign to me</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: NEW TICKET ================= -->
+  <div class="modal wide" id="modal-ticket">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">New ticket</div>
+        <div class="modal-sub">Raise it on behalf of a requester — the SLA clock starts the moment you save.</div>
+      </div>
+      <button class="btn-icon" data-modal-close id="mclose1"></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Requester name <span class="req">*</span></label><input class="input" placeholder="e.g. Aarti Nair"></div>
+        <div class="field"><label class="label">Phone <span class="hint">optional</span></label><input class="input mono" placeholder="+91 ·········"></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Category <span class="req">*</span></label>
+          <select class="select"><option>Housekeeping</option><option>Electrical</option><option>Plumbing</option><option>Equipment</option><option>IT &amp; Network</option><option>Security</option></select>
+        </div>
+        <div class="field"><label class="label">Branch <span class="req">*</span></label>
+          <select class="select"><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+      </div>
+      <div class="field mt-4"><label class="label">Priority</label>
+        <select class="select"><option>3 · Moderate</option><option>1 · Critical</option><option>2 · High</option><option>4 · Low</option></select>
+      </div>
+      <div class="field mt-4"><label class="label">Description <span class="req">*</span></label><textarea class="textarea" placeholder="What is broken, where exactly, and since when?"></textarea></div>
+      <div class="note mt-4" style="align-items:center"><span data-hint-ic></span><div class="small muted">SLA is set automatically: <strong>4h for Critical</strong>, 8h for High, 24h for Moderate and Low. This ticket will be <strong>Due in 24h</strong>.</div></div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Opened by Super Admin · desk</span>
+      <div class="actions">
+        <button class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-confirm="Ticket created|TCK-2026-00031 · SLA 24h">Create ticket</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('wrench', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('gaugeIc').innerHTML = I('timer', 15);
+document.getElementById('plusIc').innerHTML = I('plus', 15);
+document.getElementById('dtClose').innerHTML = I('x', 16);
+document.getElementById('mclose1').innerHTML = I('x', 16);
+var navIcons = { n1: 'grid', n2: 'inbox', n3: 'bar-chart' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1: 'target', m2: 'grid', m3: 'kanban', m4: 'inbox', m5: 'shield', m6: 'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+var fIcons = { f1: 'activity', f2: 'flag', f3: 'user', f4: 'building', f5: 'tag' };
+Object.keys(fIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(fIcons[k], 13); });
+['fc1', 'fc2', 'fc3', 'fc4', 'fc5'].forEach(function (k) { document.getElementById(k).innerHTML = I('chevron-down', 13); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-mc="check"]').forEach(function (el) { el.innerHTML = I('check', 13); });
+document.querySelectorAll('[data-bic]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bic'), 15); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-ls]').forEach(function (el) { el.innerHTML = I('search', 13); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 13); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-dt-ic]').forEach(function (el) { el.innerHTML = I('file-text', 16); });
+document.querySelectorAll('[data-hint-ic]').forEach(function (el) { el.innerHTML = I('timer', 16); });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'] };
+  Data.NOTIFICATIONS.tms.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- render ticket table ---------- */
+(function () {
+  var prioChip = { '1 · Critical': 'red', '2 · High': 'amber', '3 · Moderate': 'blue', '4 · Low': 'gray' };
+  var prioNum = { '1 · Critical': 1, '2 · High': 2, '3 · Moderate': 3, '4 · Low': 4 };
+  var stateChip = { Open: 'gray', 'In Progress': 'blue', 'On hold': 'amber', Resolved: 'green' };
+  function fmtDate(d) {
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var h = d.getHours() % 12 || 12, am = d.getHours() < 12 ? 'AM' : 'PM';
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + h + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + am;
+  }
+  function slaCell(t) {
+    if (t.state === 'Resolved') return '<span class="chip green nowrap">OK</span>';
+    if (t.slaBreached) {
+      var bh = t.id === 'TCK-2026-00030' ? 9 : 2 + (t.num % 7);
+      return '<span class="chip red nowrap">Breached ' + bh + 'h</span>';
+    }
+    var dh = ((t.num * 5) % 20) + 2;
+    return '<span class="chip amber nowrap">Due ' + dh + 'h</span>';
+  }
+  var tbody = document.getElementById('ticketRows');
+  tbody.innerHTML = Data.TICKETS.map(function (t) {
+    var search = (t.id + ' ' + t.desc + ' ' + t.assignee + ' ' + t.requesterName + ' ' + t.category + ' ' + t.branch + ' ' + t.state + ' ' + t.priority).toLowerCase();
+    return '<tr data-row' +
+      ' data-state="' + t.state + '"' +
+      ' data-priority="' + t.priority + '"' +
+      ' data-assignee="' + t.assignee + '"' +
+      ' data-branch="' + t.branch + '"' +
+      ' data-category="' + t.category + '"' +
+      ' data-search="' + search + '"' +
+      ' data-tid="' + t.id + '"' +
+      ' data-sort-num="' + t.num + '" data-sort-priority="' + prioNum[t.priority] + '"' +
+      ' data-sort-state="' + t.state + '" data-sort-assignee="' + t.assignee + '"' +
+      ' data-sort-opened="' + t.opened.getTime() + '">' +
+      '<td><label class="checkbox"><input type="checkbox"><span class="box">' + I('check', 11) + '</span></label></td>' +
+      '<td><button class="mono clickable-id" data-open-ticket="' + t.id + '">' + t.id + '</button></td>' +
+      '<td><span class="chip ' + prioChip[t.priority] + ' nowrap">' + t.priority + '</span></td>' +
+      '<td><span class="chip ' + stateChip[t.state] + ' nowrap">' + t.state + '</span></td>' +
+      '<td><div class="row gap-2 nowrap">' + Data.avatarHtml(t.assignee, 2) + '<span class="small strong">' + t.assignee + '</span></div></td>' +
+      '<td><div class="small truncate" style="max-width:220px" title="' + t.desc.replace(/"/g, '') + '">' + t.desc + '</div></td>' +
+      '<td class="small muted nowrap" title="' + t.requester + '">' + t.requesterName + '</td>' +
+      '<td><span class="chip gray nowrap">' + t.category + '</span></td>' +
+      '<td class="small muted nowrap">' + t.branch + '</td>' +
+      '<td>' + slaCell(t) + '</td>' +
+      '<td><div class="row-actions">' +
+      '<button class="btn-icon sm" data-tip="Open ticket" data-open-ticket="' + t.id + '">' + I('eye', 14) + '</button>' +
+      '<button class="btn-icon sm" data-tip="More" data-toast="Ticket menu|info|Reassign, escalate, merge or print">' + I('moreV', 14) + '</button>' +
+      '</div></td></tr>';
+  }).join('');
+
+  /* counts: sub line + banner + tabs */
+  var active = 0, breached = 0;
+  Data.TICKETS.forEach(function (t) {
+    if (t.state !== 'Resolved') active++;
+    if (t.slaBreached && t.state !== 'Resolved') breached++;
+  });
+  document.getElementById('subOpen').textContent = active;
+  document.getElementById('subBreach').textContent = breached;
+  document.getElementById('slaBannerTitle').textContent = breached + ' tickets past SLA — oldest breach 9h (TCK-2026-00030)';
+  var counts = { __all: Data.TICKETS.length };
+  tbody.querySelectorAll('tr[data-row]').forEach(function (r) {
+    var s = r.getAttribute('data-state');
+    counts[s] = (counts[s] || 0) + 1;
+  });
+  document.querySelectorAll('[data-tab-count]').forEach(function (el) {
+    var k = el.getAttribute('data-tab-count');
+    el.textContent = counts[k] || 0;
+  });
+
+  /* SLA monitor: scroll to banner + toast */
+  document.getElementById('slaMonitorBtn').addEventListener('click', function () {
+    document.getElementById('sla-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    UI.toast('SLA monitor', 'info', breached + ' tickets past SLA — oldest breach 9h (TCK-2026-00030)');
+  });
+
+  /* clear filters */
+  function clearAll() {
+    ['state', 'priority', 'assignee', 'branch', 'category'].forEach(function (k) { UI._tables.tickettable.setFilter(k, null); });
+    UI._tables.tickettable.search = '';
+    var inp = document.querySelector('[data-table-search="tickettable"]'); if (inp) inp.value = '';
+    UI._tables.tickettable.apply();
+    document.querySelectorAll('#ticketTabs .tab').forEach(function (t) {
+      t.classList.toggle('on', t.getAttribute('data-tab') === '__all');
+    });
+  }
+  document.getElementById('clearFilters').addEventListener('click', clearAll);
+  document.getElementById('clearFilters2').addEventListener('click', clearAll);
+
+  /* drawer population */
+  function fillDrawer(t) {
+    document.getElementById('dtId').textContent = t.id;
+    var sc = document.getElementById('dtState');
+    sc.className = 'chip ' + stateChip[t.state];
+    sc.innerHTML = '<span class="dot"></span>' + t.state;
+    var pc = document.getElementById('dtPrio');
+    pc.className = 'chip ' + prioChip[t.priority];
+    pc.textContent = t.priority;
+    document.getElementById('dtReq').textContent = t.requesterName + ' · ' + t.requester;
+    document.getElementById('dtChannel').textContent = t.channel;
+    document.getElementById('dtBranch').textContent = t.branch;
+    document.getElementById('dtOpened').textContent = fmtDate(t.opened);
+    document.getElementById('dtSla').innerHTML = slaCell(t);
+    document.getElementById('dtCat').textContent = t.category;
+    document.getElementById('dtDesc').textContent = t.desc + '. Requester reported this via ' + t.channel.toLowerCase() + ' from ' + t.branch + '.';
+    var ev = [
+      { cls: '', ic: 'plus', title: 'Ticket created', time: fmtDate(t.opened), body: 'Source: ' + t.channel + ' · Branch: ' + t.branch },
+      { cls: '', ic: 'user-plus', title: 'Assigned to ' + t.assignee, time: fmtDate(new Date(t.opened.getTime() + 3600000)), body: 'Auto-routed to the ' + t.category + ' queue' },
+      { cls: '', ic: 'message-square', title: 'Note added', time: fmtDate(new Date(t.opened.getTime() + 7200000)), body: 'Requester confirmed the exact location and shared a photo.' },
+      { cls: '', ic: 'activity', title: 'State changed', time: fmtDate(new Date(t.opened.getTime() + 9000000)), body: 'Open to ' + t.state }
+    ];
+    if (t.state === 'Resolved') ev.push({ cls: 'green', ic: 'check-circle', title: 'Resolved within SLA', time: fmtDate(new Date(t.opened.getTime() + 14400000)), body: 'Requester rated the fix ' + (t.rating || 5) + '/5.' });
+    else if (t.slaBreached) ev.push({ cls: 'red', ic: 'alert-triangle', title: 'SLA warning', time: fmtDate(new Date(t.opened.getTime() + 10800000)), body: 'Past SLA — escalated to the branch manager.' });
+    else ev.push({ cls: 'accent', ic: 'timer', title: 'SLA warning', time: fmtDate(new Date(t.opened.getTime() + 10800000)), body: 'Reminder sent to ' + t.assignee + ' — due in ' + (((t.num * 5) % 20) + 2) + 'h.' });
+    document.getElementById('dtTimeline').innerHTML = ev.map(function (e) {
+      return '<div class="tl-item ' + e.cls + '"><span class="tl-dot" data-dtl="' + e.ic + '"></span>' +
+        '<div class="tl-head"><span class="tl-title">' + e.title + '</span><span class="tl-time">' + e.time + '</span></div>' +
+        '<div class="tl-body">' + e.body + '</div></div>';
+    }).join('');
+    document.querySelectorAll('#dtTimeline [data-dtl]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-dtl'), 8); });
+    document.getElementById('dtNote').setAttribute('data-toast', 'Note added|success|Visible to the requester on ' + t.id);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-open-ticket]');
+    if (!btn) return;
+    var t = Data.TICKETS.filter(function (x) { return x.id === btn.getAttribute('data-open-ticket'); })[0];
+    if (!t) return;
+    fillDrawer(t);
+    UI.drawer('drawer-ticket', true);
+  });
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

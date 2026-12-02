@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform redesign — screen catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/layouts.css">
+<style>
+  .cat-hero { background: linear-gradient(160deg,#1B1D24 0%,#14161B 55%,#101216 100%); color: #fff; border-radius: 20px; padding: 44px 44px 38px; position: relative; overflow: hidden; }
+  .cat-hero::before { content: ""; position: absolute; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.30) 0%, rgba(99,102,241,0.08) 42%, transparent 68%); top: -180px; right: -140px; }
+  .cat-hero::after { content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(54,58,190,0.22) 0%, transparent 65%); bottom: -200px; left: -120px; }
+  .cat-hero > * { position: relative; z-index: 2; }
+  .module-sec { margin-top: 44px; }
+  .module-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .module-head .m-ic { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .module-head .m-ic svg { width: 19px; height: 19px; }
+  .module-head .m-count { margin-left: auto; }
+  .screen-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; cursor: pointer; transition: all var(--t-fast) var(--ease); }
+  .screen-card:hover { border-color: var(--primary); box-shadow: var(--sh-md); transform: translateY(-2px); }
+  .screen-card .s-title { font-weight: 700; font-size: var(--fs-14); letter-spacing: -0.01em; }
+  .screen-card .s-desc { font-size: var(--fs-12); color: var(--text-2); line-height: 1.55; flex: 1; }
+  .screen-card .s-open { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-11); font-weight: 700; color: var(--primary-text); }
+  .screen-card .s-open svg { width: 12px; height: 12px; }
+  .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="app" style="display:block">
+  <main style="max-width:1200px;margin:0 auto;padding:40px 24px 80px">
+
+    <div class="cat-hero">
+      <div class="eyebrow" style="color:#A5A9F6">Complete UI/UX redesign · v1.0 · 30 Nov 2026</div>
+      <h1 style="font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-top:12px;max-width:640px">Platform — a full <span style="background:linear-gradient(100deg,#A5A9F6,#7B80F3);-webkit-background-clip:text;background-clip:text;color:transparent">interface redesign</span> across 5 modules</h1>
+      <p style="margin-top:14px;color:#A2A7B4;font-size:15px;line-height:1.65;max-width:560px">Every screen of the internal CRM suite — auth, leads, people, tasks, tickets, admin — redesigned as a light, interactive design system. Tabs switch, filters filter, popups open, toasts fire: every page is a working mock.</p>
+      <div class="row gap-2 mt-6 wrap">
+        <span class="chip" style="background:rgba(255,255,255,0.08);color:#DFE1F5;border:1px solid rgba(255,255,255,0.12)"><span id="h1"></span>5 modules</span>
+        <span class="chip" style="background:rgba(255,255,255,0.08);color:#DFE1F5;border:1px solid rgba(255,255,255,0.12)"><span id="h2"></span><strong id="screenCount">—</strong>&nbsp;screens</span>
+        <span class="chip" style="background:rgba(255,255,255,0.08);color:#DFE1F5;border:1px solid rgba(255,255,255,0.12)"><span id="h3"></span>Light theme</span>
+        <span class="chip" style="background:rgba(255,255,255,0.08);color:#DFE1F5;border:1px solid rgba(255,255,255,0.12)"><span id="h4"></span>Fully interactive</span>
+        <a class="chip" href="screens/design-system.html" style="background:var(--primary);color:#fff;border:0"><span id="h5"></span>Open design system</a>
+      </div>
+      <div class="stats row gap-6 mt-6" style="border-top:1px solid rgba(255,255,255,0.10);padding-top:20px">
+        <div><div class="overline" style="color:#8A90A0">Start here</div><div class="row gap-2 mt-2 wrap">
+          <a class="btn btn-primary btn-sm" href="screens/auth/01-login.html">Sign in flow</a>
+          <a class="btn btn-white btn-sm" href="screens/lms/01-leads.html">Leads pipeline</a>
+          <a class="btn btn-white btn-sm" href="screens/hrms/01-dashboard.html">HRMS home</a>
+          <a class="btn btn-white btn-sm" href="screens/tms/02-tickets.html">Ticket desk</a>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar"></div>
+    <div id="catalog"></div>
+
+    <div class="card card-pad mt-8" style="background:var(--surface-2)">
+      <div class="row-between wrap gap-4">
+        <div>
+          <div class="strong" style="font-size:14px">How this catalog maps to the old tool</div>
+          <div class="small muted mt-2" style="max-width:760px;line-height:1.6">Screen names follow the original capture set (01-Leads, 02-Attendance, 90-Role-…). Popups, dropdown states and shell states are built into each page as working interactions rather than separate captures. Role screens (90-*) show the same surfaces scoped to a Sales rep or HR admin.</div>
+        </div>
+        <span class="chip indigo lg"><span class="dot"></span>Desktop-first · responsive down to mobile</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="assets/js/icons.js"></script>
+<script>
+var H = { h1: 'grid', h2: 'layers', h3: 'sun', h4: 'zap', h5: 'palette' };
+Object.keys(H).forEach(function (k) { document.getElementById(k).innerHTML = I(H[k], 12); });
+
+var MODULES = [
+  { key: 'auth', name: 'Authentication', ic: 'lock', color: ['var(--gray-bg)', 'var(--gray-text)'], desc: 'One sign-in for every tool — split-brand auth, invites, recovery, edge states.',
+    screens: [
+      ['01-login.html', 'Sign in', 'Split layout: graphite brand panel + focused form. Show/hide password, keep-me-signed-in, policy notes.'],
+      ['02-login-branded.html', 'Sign in — branded', 'Tenant theme applied end-to-end: teal accent, custom logo and tagline via Admin · Branding.'],
+      ['03-forgot-password.html', 'Forgot password', 'Single-field recovery with expiry and lockout guidance.'],
+      ['04-reset-password-form.html', 'Reset password', 'Live strength meter with four rules, mismatch guard, sessions revoked on save.'],
+      ['05-reset-password-invalid-link.html', 'Reset link expired', 'Error state with a fast path to a fresh link.'],
+      ['06-register-invitation.html', 'Accept invitation', 'Invite context chips (role, branch, modules) + account setup.'],
+      ['07-register-invalid-link.html', 'Invitation invalid', 'Claimed or expired invite, with re-invite guidance.'],
+      ['08-offline.html', 'Offline', 'Connection lost — offline-safe notes for kiosk punches and lead capture.'],
+      ['09-select-branch.html', 'Select branch', 'Post sign-in branch picker with lead counts; remembered per device.'],
+      ['10-change-password.html', 'Change password', 'Self-service change with strength meter and session revocation.'],
+      ['12-not-found.html', '404', 'Friendly not-found with module shortcuts.']
+    ]},
+  { key: 'lms', name: 'Lead management', ic: 'target', color: ['var(--primary-soft)', 'var(--primary-text)'], desc: 'The pipeline: capture, qualify, follow up and convert — with analytics and a WhatsApp inbox.',
+    screens: [
+      ['00-shell-navigation.html', 'Shell & navigation', 'App shell reference — user menu open, collapsible graphite sidebar, module switcher.'],
+      ['01-leads.html', 'Leads pipeline', 'Flagship list: 8 stage KPIs, 5 filter menus, by-source strip, sortable table, add/edit modals with 4 tabs.'],
+      ['02-follow-ups.html', 'Follow-ups', 'Due-today worklist with call/WhatsApp/visit types and rescheduling.'],
+      ['03-assignments.html', 'Assignments', 'Round-robin rules, manual assignments, load balancing.'],
+      ['04-bulk-assign.html', 'Bulk assign', 'Three-step flow: filter → choose agent → review & assign with live counters.'],
+      ['05-analytics.html', 'Analytics', 'Line, donut and funnel charts plus agent leaderboard.'],
+      ['06-leads-history.html', 'Leads history', 'Searchable archive of every event with a detail drawer.'],
+      ['07-whatsapp.html', 'WhatsApp inbox', 'Chat list + conversation view with stage context and composer.'],
+      ['08-team.html', 'Team', 'Agent cards with load, conversion and availability.'],
+      ['11-no-access.html', 'No access', 'Role-gated module state with a request-access path.'],
+      ['90-role-sales-rep-leads.html', 'Sales rep · Leads', 'Personal pipeline scoped to one agent.'],
+      ['90-role-sales-rep-follow-ups.html', 'Sales rep · Follow-ups', 'Personal follow-up queue.'],
+      ['90-role-sales-rep-leads-history.html', 'Sales rep · History', 'Personal activity trail.']
+    ]},
+  { key: 'hrms', name: 'People & attendance', ic: 'grid', color: ['var(--green-bg)', 'var(--green-text)'], desc: 'Attendance, leave, payroll and employee records — plus kiosks and roster planning.',
+    screens: [
+      ['00-shell-navigation.html', 'Shell & navigation', 'Shell reference — notifications open.'],
+      ['01-dashboard.html', 'Home', 'Greeting, live check-in hero with working timer, balances, quick actions, announcements.'],
+      ['02-attendance.html', 'My attendance', 'Punch log, slot log, shift regularization with WFH requests.'],
+      ['03-attendance-team.html', 'Team attendance', 'Today-by-person with an 86% compliance ring.'],
+      ['04-attendance-wfh.html', 'Work from home', 'Requests, approvals and a WFH calendar.'],
+      ['05-attendance-faces.html', 'Face registration', 'Kiosk face enrolment review queue.'],
+      ['06-attendance-kiosk.html', 'Kiosk fleet', 'Devices, status and pairing.'],
+      ['08-team.html', 'My team', 'Manager view: attendance bars, leave balances, swaps.'],
+      ['09-planner.html', 'Roster planner', 'Week grid with shift chips, coverage alerts and publishing.'],
+      ['10-leave.html', 'Leave', 'Balances and request history with apply modal.'],
+      ['11-leave-approvals.html', 'Leave approvals', 'Waiting-for-you cards, team calendar, comp-off & encashment.'],
+      ['13-payroll.html', 'Payroll', 'Payslip register with an itemised payslip drawer.'],
+      ['14-documents.html', 'Documents', 'HR & tax documents by category with upload.'],
+      ['15-employees.html', 'Employees', 'Directory with filters, table/cards views and add flow.'],
+      ['16-reports.html', 'Attendance register', '30-day code register (P/PS/SL/HD/A/MP/LOP…) with summary rail.'],
+      ['17-profile.html', 'My profile', 'Personal, work & skills, security tabs.'],
+      ['27-org-chart.html', 'Org chart', 'Three-level reporting tree.'],
+      ['31-employee-profile-360.html', 'Profile 360 — not found', 'Error state for missing profiles.'],
+      ['32-kiosk-test-mode.html', 'Kiosk — test mode', 'Dark kiosk screen with simulated punches.'],
+      ['33-kiosk-live.html', 'Kiosk — live', 'Live punch-in camera screen.'],
+      ['90-role-hr-admin-dashboard.html', 'HR admin · Home', 'Manager greeting with team KPIs.'],
+      ['90-role-hr-admin-employees.html', 'HR admin · Employees', 'Branch-scoped directory.'],
+      ['90-role-hr-admin-leave-approvals.html', 'HR admin · Approvals', 'Escalation-aware approvals.'],
+      ['90-role-hr-admin-reports.html', 'HR admin · Reports', 'Register with payroll export failure banner.'],
+      ['90-role-sales-rep-dashboard.html', 'Sales rep · Home', 'Personal HRMS home.'],
+      ['90-role-sales-rep-attendance.html', 'Sales rep · Attendance', 'Personal punch log.'],
+      ['90-role-sales-rep-leave.html', 'Sales rep · Leave', 'Personal leave with policy banner.'],
+      ['90-role-sales-rep-payroll.html', 'Sales rep · Payroll', 'Personal payslips.'],
+      ['90-role-sales-rep-documents.html', 'Sales rep · Documents', 'Personal documents.'],
+      ['90-role-sales-rep-profile.html', 'Sales rep · Profile', 'Personal profile.']
+    ]},
+  { key: 'tasks', name: 'Task management', ic: 'kanban', color: ['var(--amber-bg)', 'var(--amber-text)'], desc: 'Lists and boards with SLA awareness for personal and team queues.',
+    screens: [
+      ['00-shell-navigation.html', 'Shell & navigation', 'Shell reference — notifications open.'],
+      ['01-my-tasks.html', 'My tasks', 'List + kanban views, priority chips, subtask counts, new-task modal.'],
+      ['02-team-tasks.html', 'Team tasks', 'Team board with assignee filter and escalations.'],
+      ['03-lists-and-scopes.html', 'Lists & scopes', 'List cards with progress and ownership.'],
+      ['04-task-detail-not-found.html', 'Task not found', 'Error state for missing tasks.'],
+      ['90-role-sales-rep-my-tasks.html', 'Sales rep · My tasks', 'Personal queue and board.']
+    ]},
+  { key: 'tms', name: 'Ticket desk', ic: 'inbox', color: ['var(--blue-bg)', 'var(--blue-text)'], desc: 'Internal ticketing plus a public complaint portal — SLA-tracked end to end.',
+    screens: [
+      ['00-shell-navigation.html', 'Shell & navigation', 'Shell reference — notifications open.'],
+      ['01-workspace.html', 'Workspace', 'Personal worklist and branch overview.'],
+      ['02-tickets.html', 'Tickets', 'Flagship desk: state/priority/assignee filters, SLA monitor, bulk bar, detail drawer.'],
+      ['03-ticket-detail.html', 'Ticket detail', 'Five tabs: summary, activity, classification, resolution, history.'],
+      ['04-reports.html', 'Reports', 'Volume, category and SLA charts with agent performance.'],
+      ['09-public-complaint-form.html', 'Public · Complaint form', 'No-sign-in complaint intake with privacy trust row.'],
+      ['10-public-complaint-success.html', 'Public · Success', 'Reference number with tracking path.'],
+      ['11-public-track-ticket.html', 'Public · Track ticket', 'Guest-facing status timeline.'],
+      ['12-public-feedback.html', 'Public · Feedback', 'Star rating and comments.'],
+      ['13-public-unavailable.html', 'Public · Unavailable', 'Maintenance state for the portal.'],
+      ['14-ticket-detail-active.html', 'Ticket detail — SLA breach', 'Breached variant with escalation path.']
+    ]},
+  { key: 'admin', name: 'Admin console', ic: 'shield', color: ['var(--purple-bg)', 'var(--purple-text)'], desc: 'Tenant control room: people, integrations, module admins and branding.',
+    screens: [
+      ['00-shell-navigation.html', 'Shell & navigation', 'Shell reference — user menu open.'],
+      ['01-dashboard.html', 'Dashboard', 'Adoption, system health and admin activity.'],
+      ['02-team.html', 'Team', 'User CRUD with 7-tab edit drawer-style modal and role/status filters.'],
+      ['03-api-tokens.html', 'API tokens', 'Token lifecycle with rotation warnings.'],
+      ['04-leave-admin.html', 'Leave admin', 'Leave types, holidays and encashment policy.'],
+      ['05-attendance-admin.html', 'Attendance admin', 'Punch rules, devices, regularization windows.'],
+      ['06-email-and-whatsapp.html', 'Email & WhatsApp', 'SMTP config and WhatsApp templates.'],
+      ['07-tasks-admin.html', 'Tasks admin', 'Defaults and SLA policies.'],
+      ['08-tms-admin.html', 'TMS admin', 'Categories, SLA policies, public portal toggles.'],
+      ['09-branding.html', 'Branding', 'Live theme configurator — swatches and radius recolor a real preview.'],
+      ['10-login.html', 'Login config', 'Sign-in rules with live preview.'],
+      ['90-role-sales-rep-access-restricted.html', 'Sales rep · Restricted', 'Role-gated admin state.']
+    ]},
+  { key: 'super-admin', name: 'Super admin', ic: 'rocket', color: ['var(--pink-bg)', 'var(--pink-text)'], desc: 'Platform-level module control and tenant management.',
+    screens: [
+      ['00-shell-navigation.html', 'Shell & navigation', 'Shell reference — notifications open.'],
+      ['01-module-platform.html', 'Modules', 'Module cards with versions, tenancy stats and provisioning.'],
+      ['02-module-lms.html', 'LMS module', 'Tenant config, tenant table and usage charts.']
+    ]}
+];
+
+var app = document.getElementById('catalog');
+var total = 0;
+var filterBar = document.getElementById('filterBar');
+var chips = [{ key: 'all', label: 'All modules' }].concat(MODULES.map(function (m) { return { key: m.key, label: m.name }; }));
+chips.forEach(function (c, i) {
+  var b = document.createElement('button');
+  b.className = 'pill-tab' + (i === 0 ? ' on' : '');
+  b.setAttribute('data-chip', c.key);
+  b.textContent = c.label;
+  b.addEventListener('click', function () {
+    filterBar.querySelectorAll('.pill-tab').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    document.querySelectorAll('.module-sec').forEach(function (sec) {
+      sec.style.display = (c.key === 'all' || sec.getAttribute('data-mod') === c.key) ? '' : 'none';
+    });
+  });
+  filterBar.appendChild(b);
+});
+MODULES.forEach(function (m) {
+  total += m.screens.length;
+  var sec = document.createElement('section');
+  sec.className = 'module-sec';
+  sec.setAttribute('data-mod', m.key);
+  var screensHtml = m.screens.map(function (s) {
+    return '<a class="card screen-card" href="screens/' + m.key + '/' + s[0] + '" style="text-decoration:none;color:inherit">' +
+      '<div class="s-title">' + s[1] + '</div>' +
+      '<div class="s-desc">' + s[2] + '</div>' +
+      '<div class="s-open">Open screen ' + I('arrow-right', 12) + '</div></a>';
+  }).join('');
+  sec.innerHTML =
+    '<div class="module-head">' +
+    '<span class="m-ic" style="background:' + m.color[0] + ';color:' + m.color[1] + '">' + I(m.ic, 19) + '</span>' +
+    '<div><div class="strong" style="font-size:16px;letter-spacing:-0.01em">' + m.name + '</div>' +
+    '<div class="small muted">' + m.desc + '</div></div>' +
+    '<span class="m-count chip ' + (m.key === 'auth' ? 'gray' : 'indigo') + '">' + m.screens.length + ' screens</span>' +
+    '</div>' +
+    '<div class="grid grid-3">' + screensHtml + '</div>';
+  app.appendChild(sec);
+});
+document.getElementById('screenCount').textContent = total;
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS · Portal unavailable — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+<style>
+.state-brand { position: absolute; top: 22px; left: 24px; display: flex; align-items: center; gap: 10px; z-index: 5; }
+.state-brand .chip-brand { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px 8px 10px; box-shadow: var(--sh-xs); display: flex; align-items: center; gap: 9px; }
+.state-brand .logo-mark { width: 26px; height: 26px; border-radius: 8px; }
+.state-brand .logo-mark svg { width: 14px; height: 14px; }
+.state-brand .b-text { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.state-brand .b-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); margin-top: 1px; }
+</style>
+</head>
+<body>
+<div class="state-page">
+
+  <!-- absolute logo chip top-left -->
+  <div class="state-brand">
+    <div class="chip-brand">
+      <span class="logo-mark" id="logoMark"></span>
+      <div><div class="b-text">Platform</div><div class="b-sub">Ticket desk</div></div>
+    </div>
+  </div>
+
+  <div class="state-card">
+    <div class="state-ico amber" id="stateIco"></div>
+    <div class="state-title">Public portal is unavailable</div>
+    <div class="state-desc">The guest complaint portal is temporarily paused for maintenance. Branch teams can still raise tickets from the internal desk.</div>
+
+    <div class="state-actions">
+      <a class="btn btn-secondary" href="02-tickets.html" style="text-decoration:none">Go to internal desk</a>
+    </div>
+
+    <div class="state-code">PUBLIC-503 · MAINTENANCE</div>
+  </div>
+
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 15);
+document.getElementById('stateIco').innerHTML = I('wifiOff', 34);
+</script>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

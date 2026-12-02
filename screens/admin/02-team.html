@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Team — Platform redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark" id="logoMark"></span>
+      <div class="logo-text"><div class="brand">Platform</div><div class="tagline">Business suite</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-module-badge">
+        <span class="ic" id="badgeIc"></span>
+        <div class="grow"><div class="t">Administration</div><div class="s">Console &amp; modules</div></div>
+      </div>
+      <div class="sb-section-title">Console</div>
+      <a class="nav-item" href="01-dashboard.html"><span id="n1"></span><span class="nav-label">Dashboard</span></a>
+      <a class="nav-item on" href="02-team.html"><span id="n2"></span><span class="nav-label">Team</span></a>
+      <a class="nav-item" href="03-api-tokens.html"><span id="n3"></span><span class="nav-label">API tokens</span></a>
+      <a class="nav-item" href="04-leave-admin.html"><span id="n4"></span><span class="nav-label">Leave admin</span></a>
+      <a class="nav-item" href="05-attendance-admin.html"><span id="n5"></span><span class="nav-label">Attendance admin</span></a>
+      <div class="sb-section-title">Modules</div>
+      <a class="nav-item" href="06-email-and-whatsapp.html"><span id="n6"></span><span class="nav-label">Email &amp; WhatsApp</span></a>
+      <a class="nav-item" href="07-tasks-admin.html"><span id="n7"></span><span class="nav-label">Tasks admin</span></a>
+      <a class="nav-item" href="08-tms-admin.html"><span id="n8"></span><span class="nav-label">TMS admin</span></a>
+      <a class="nav-item" href="09-branding.html"><span id="n9"></span><span class="nav-label">Branding</span></a>
+      <a class="nav-item" href="10-login.html"><span id="n10"></span><span class="nav-label">Login config</span></a>
+    </nav>
+    <div class="sb-foot">
+      <div class="sb-foot-text">v2.14 · All systems normal</div>
+      <button class="collapse-btn" data-sidebar-collapse data-tip="Collapse" id="collapseIc"></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn-icon tb-burger" data-sidebar-open id="burgerIc"></button>
+      <div class="topbar-search input-wrap">
+        <span class="lead" id="searchIc"></span>
+        <input class="input has-trailing" type="text" placeholder="Search users by name or email" data-table-search="teamtable">
+        <span class="trailing"><span class="kbd">Ctrl K</span></span>
+      </div>
+      <button class="tb-branch" data-menu="menu-branch">
+        <span class="ic" id="branchIc"></span>
+        <div class="grow"><div class="lbl">Tenant · Branch</div><div class="val">Platform · All branches</div></div>
+        <span class="chev" id="branchChev"></span>
+      </button>
+      <nav class="module-switch">
+        <a class="module-pill" href="../lms/01-leads.html"><span id="m1"></span>LMS</a>
+        <a class="module-pill" href="../hrms/01-dashboard.html"><span id="m2"></span>HRMS</a>
+        <a class="module-pill" href="../tasks/01-my-tasks.html"><span id="m3"></span>Tasks</a>
+        <a class="module-pill" href="../tms/01-workspace.html"><span id="m4"></span>TMS</a>
+        <a class="module-pill on" href="01-dashboard.html"><span id="m5"></span>Admin</a>
+        <a class="module-pill" href="../super-admin/01-module-platform.html"><span id="m6"></span>SA</a>
+      </nav>
+      <div class="tb-right">
+        <div class="tb-bell">
+          <button class="btn-icon" data-menu="menu-notifs" id="bellIc" data-tip="Notifications"></button>
+          <span class="ping"></span>
+        </div>
+        <button class="tb-user" data-menu="menu-user" data-menu-align="right">
+          <span id="userAv"></span>
+          <span class="u-meta"><span class="u-name">Super Admin</span><span class="u-role">Super Admin</span></span>
+          <span class="chev" id="userChev"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content fluid">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div class="titles">
+          <div class="page-title">Team</div>
+          <div class="page-sub"><span><strong>248 accounts</strong> · 24 shown</span><span class="sep">·</span><span class="small faint">Sign-in, roles and module access</span></div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" data-modal-open="modal-new-emp"><span id="neIc"></span>New employee</button>
+          <button class="btn btn-primary" data-modal-open="modal-new-user"><span id="nuIc"></span>New user</button>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="grid mb-4" style="gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Admins</span><span class="kpi-ico indigo" id="s1"></span></div>
+          <div class="kpi-value tnum">6</div>
+          <div class="kpi-meta">super admin + platform roles</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Invited</span><span class="kpi-ico amber" id="s2"></span></div>
+          <div class="kpi-value tnum">3</div>
+          <div class="kpi-meta">invite links awaiting acceptance</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Disabled</span><span class="kpi-ico gray" id="s3"></span></div>
+          <div class="kpi-value tnum">2</div>
+          <div class="kpi-meta">sign-in revoked by admins</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card card-pad mb-4" style="padding:14px 16px">
+        <div class="row gap-2 wrap">
+          <button class="sel" data-menu="menu-role"><span id="f1"></span><span class="lbl faint">Role&nbsp;</span><span class="val">All roles</span><span class="chev" id="fc1"></span></button>
+          <button class="sel" data-menu="menu-ustatus"><span id="f2"></span><span class="lbl faint">Status&nbsp;</span><span class="val">All statuses</span><span class="chev" id="fc2"></span></button>
+          <button class="sel" data-menu="menu-fbranch"><span id="f3"></span><span class="lbl faint">Branch&nbsp;</span><span class="val">All branches</span><span class="chev" id="fc3"></span></button>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="clearFilters">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Status tabs -->
+      <div class="tabs mb-4" data-tabs="team-tabs" data-filter-table="teamtable" data-filter-key="status">
+        <button class="tab on" data-tab="__all">All <span class="badge-count" data-tab-count="__all">—</span></button>
+        <button class="tab" data-tab="Active">Active <span class="badge-count" data-tab-count="Active">—</span></button>
+        <button class="tab" data-tab="Invited">Invited <span class="badge-count" data-tab-count="Invited">—</span></button>
+        <button class="tab" data-tab="Disabled">Disabled <span class="badge-count" data-tab-count="Disabled">—</span></button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="dtable" data-table="teamtable" data-page-size="9" data-empty="team-empty">
+            <thead>
+              <tr>
+                <th data-sort="name">User <span class="sort-ic" data-si="1"></span></th>
+                <th data-sort="role" style="width:150px">Role <span class="sort-ic" data-si="2"></span></th>
+                <th data-sort="branch" style="width:170px">Branch <span class="sort-ic" data-si="3"></span></th>
+                <th data-sort="last" style="width:118px">Last active <span class="sort-ic" data-si="4"></span></th>
+                <th data-sort="status" style="width:126px">Status <span class="sort-ic" data-si="5"></span></th>
+                <th style="width:96px"></th>
+              </tr>
+            </thead>
+            <tbody id="teamRows"><!-- rendered by JS --></tbody>
+          </table>
+        </div>
+        <div class="empty hidden" id="team-empty">
+          <div class="art indigo" data-art="users"></div>
+          <div class="t">No users match these filters</div>
+          <div class="s">Try clearing the role, status or branch filter — or search by a different name.</div>
+          <div class="cta"><button class="btn btn-soft" id="clearFilters2">Reset filters</button></div>
+        </div>
+        <div class="pager" data-pager="teamtable">
+          <span class="info">—</span>
+          <div class="pages"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MENUS ================= -->
+  <div class="menu fixed-pos selectable" id="menu-branch" style="width:260px">
+    <div class="menu-head"><div class="t">Platform</div><div class="s">Switch branch context</div></div>
+    <div class="menu-scroll">
+      <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="building"></span>All branches</button>
+      <button class="menu-item" data-menu-option data-value="ashok"><span data-mi="building"></span>HQ · Ashok Vihar</button>
+      <button class="menu-item" data-menu-option data-value="gurgaon"><span data-mi="building"></span>HQ · Gurgaon Sector 102</button>
+      <button class="menu-item" data-menu-option data-value="saket"><span data-mi="building"></span>HQ · Saket</button>
+      <button class="menu-item" data-menu-option data-value="noida"><span data-mi="building"></span>HQ · Noida Sector 62</button>
+      <button class="menu-item" data-menu-option data-value="dwarka"><span data-mi="building"></span>HQ · Dwarka</button>
+    </div>
+  </div>
+
+  <div class="menu fixed-pos notif-menu" id="menu-notifs" data-align="right">
+    <div class="menu-head row-between"><div><div class="t">Notifications</div><div class="s">Administration</div></div><button class="btn-link small" data-toast="All notifications marked read|success">Mark all read</button></div>
+    <div id="notifList"></div>
+    <div class="menu-sep"></div>
+    <button class="menu-item" data-toast="Opening notification settings|info"><span data-mi="settings"></span>Notification settings</button>
+  </div>
+
+  <div class="menu fixed-pos" id="menu-user" style="width:230px">
+    <div class="menu-head">
+      <div class="row gap-3">
+        <span id="userAv2"></span>
+        <div><div class="t">Super Admin</div><div class="s">super.admin@company.com</div></div>
+      </div>
+    </div>
+    <button class="menu-item" onclick="location.href='../hrms/17-profile.html'"><span data-mi="user"></span>My profile</button>
+    <button class="menu-item" onclick="location.href='../auth/10-change-password.html'"><span data-mi="lock"></span>Change password</button>
+    <button class="menu-item" data-toast="Keyboard shortcuts panel|info"><span data-mi="list"></span>Keyboard shortcuts</button>
+    <div class="menu-sep"></div>
+    <button class="menu-item danger" onclick="location.href='../auth/01-login.html'"><span data-mi="log-out"></span>Sign out</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-role" data-filter-table="teamtable" data-filter-key="role" style="width:210px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All roles</button>
+    <button class="menu-item" data-menu-option data-value="Super admin"><span data-mi="shield"></span>Super admin</button>
+    <button class="menu-item" data-menu-option data-value="HR admin"><span data-mi="clipboard-check"></span>HR admin</button>
+    <button class="menu-item" data-menu-option data-value="Branch manager"><span data-mi="building-2"></span>Branch manager</button>
+    <button class="menu-item" data-menu-option data-value="Sales rep"><span data-mi="target"></span>Sales rep</button>
+    <button class="menu-item" data-menu-option data-value="Trainer"><span data-mi="dumbbell"></span>Trainer</button>
+    <button class="menu-item" data-menu-option data-value="Front desk"><span data-mi="doorOpen"></span>Front desk</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-ustatus" data-filter-table="teamtable" data-filter-key="status" style="width:190px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All statuses</button>
+    <button class="menu-item" data-menu-option data-value="Active"><span data-mi="check-circle"></span>Active</button>
+    <button class="menu-item" data-menu-option data-value="Invited"><span data-mi="mail"></span>Invited</button>
+    <button class="menu-item" data-menu-option data-value="Disabled"><span data-mi="circleSlash"></span>Disabled</button>
+  </div>
+
+  <div class="menu fixed-pos selectable menu-scroll" id="menu-fbranch" data-filter-table="teamtable" data-filter-key="branch" style="width:210px">
+    <button class="menu-item on" data-menu-option data-value="__all" data-all-value="__all"><span data-mi="circle"></span>All branches</button>
+    <button class="menu-item" data-menu-option data-value="Ashok Vihar"><span data-mi="building"></span>Ashok Vihar</button>
+    <button class="menu-item" data-menu-option data-value="Gurgaon Sector 102"><span data-mi="building"></span>Gurgaon Sector 102</button>
+    <button class="menu-item" data-menu-option data-value="Saket"><span data-mi="building"></span>Saket</button>
+    <button class="menu-item" data-menu-option data-value="Noida Sector 62"><span data-mi="building"></span>Noida Sector 62</button>
+    <button class="menu-item" data-menu-option data-value="Dwarka"><span data-mi="building"></span>Dwarka</button>
+  </div>
+
+  <!-- ================= MODAL: NEW USER ================= -->
+  <div class="modal" id="modal-new-user">
+    <div class="modal-head">
+      <div><div class="modal-title">New user</div><div class="modal-sub">Creates a sign-in account with module access — an invite email is queued.</div></div>
+      <button class="btn-icon" data-modal-close data-x></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Full name <span class="req">*</span></label><input class="input" placeholder="e.g. John Mathew"></div>
+        <div class="field"><label class="label">Email <span class="req">*</span></label><input class="input mono" placeholder="john@company.com"></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Role</label>
+          <select class="select"><option>Sales rep</option><option>Super admin</option><option>HR admin</option><option>Branch manager</option><option>Trainer</option><option>Front desk</option></select>
+        </div>
+        <div class="field"><label class="label">Branch</label>
+          <select class="select"><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+      </div>
+      <div class="field mt-4"><label class="label">Module access</label>
+        <div class="row gap-4 wrap">
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small">LMS</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small">HRMS</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small">Tasks</span></label>
+          <label class="row gap-2" style="cursor:pointer"><label class="checkbox"><input type="checkbox" checked><span class="box" data-box="check"></span></label><span class="small">TMS</span></label>
+        </div>
+      </div>
+      <div class="row-between mt-4" style="padding:11px 13px;border:1px solid var(--border);border-radius:10px">
+        <div><div class="strong small">Send invite email</div><div class="tiny faint">User sets a password from the email link</div></div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">Invite expires in 7 days</span>
+      <div class="actions"><button class="btn btn-ghost" data-modal-close>Cancel</button><button class="btn btn-primary" data-confirm="User invited|john@company.com · role: Sales rep">Create user</button></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: NEW EMPLOYEE ================= -->
+  <div class="modal" id="modal-new-emp">
+    <div class="modal-head">
+      <div><div class="modal-title">New employee</div><div class="modal-sub">Adds an HR record only — no platform sign-in is created.</div></div>
+      <button class="btn-icon" data-modal-close data-x></button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="label">Full name <span class="req">*</span></label><input class="input" placeholder="e.g. Kavya Nambiar"></div>
+        <div class="field"><label class="label">Employee ID</label><input class="input mono" value="EMP-2065"></div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Department</label>
+          <select class="select"><option>Sales</option><option>Trainers</option><option>Front Desk</option><option>Housekeeping</option><option>Management</option><option>Maintenance</option></select>
+        </div>
+        <div class="field"><label class="label">Branch</label>
+          <select class="select"><option>HQ · Ashok Vihar</option><option>HQ · Gurgaon Sector 102</option><option>HQ · Saket</option><option>HQ · Noida Sector 62</option><option>HQ · Dwarka</option></select>
+        </div>
+      </div>
+      <div class="field-row mt-4">
+        <div class="field"><label class="label">Shift</label>
+          <select class="select"><option>General · 9a–6p</option><option>Morning · 6a–2p</option><option>Evening · 2p–10p</option></select>
+        </div>
+        <div class="field"><label class="label">Joined on</label><input class="input" type="date" value="2026-12-01"></div>
+      </div>
+      <div class="field mt-4"><label class="label">Reports to</label>
+        <select class="select"><option>Super Admin</option><option>Jyoti Lamba</option><option>Deepali Hooda</option><option>Nisha Verma</option><option>Lata Krishnan</option></select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="small faint">HR record only · invite later from the row menu</span>
+      <div class="actions"><button class="btn btn-ghost" data-modal-close>Cancel</button><button class="btn btn-primary" data-confirm="Employee created|HR record added · no platform access yet">Create employee</button></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EDIT USER ================= -->
+  <div class="modal xwide" id="modal-edit-user">
+    <div class="modal-head">
+      <div class="row gap-3">
+        <span id="editAv"></span>
+        <div>
+          <div class="modal-title" id="editName">Deepali Hooda</div>
+          <div class="modal-sub"><span class="mono" id="editEmail">deepali.hooda@company.com</span> · <span class="chip purple" id="editRoleChip"><span class="dot"></span>Super admin</span></div>
+        </div>
+      </div>
+      <button class="btn-icon" data-modal-close data-x></button>
+    </div>
+    <div class="modal-body" style="padding-top:14px">
+      <div class="tabs mb-4" data-mtabs>
+        <button class="tab on" data-mtab="account">Account</button>
+        <button class="tab" data-mtab="employment">Employment</button>
+        <button class="tab" data-mtab="org">Org placement</button>
+        <button class="tab" data-mtab="schedule">Work schedule</button>
+        <button class="tab" data-mtab="personal">Personal</button>
+        <button class="tab" data-mtab="face">Face registration</button>
+        <button class="tab" data-mtab="history">History</button>
+      </div>
+
+      <!-- Account -->
+      <div data-mpane="account">
+        <div class="field-row">
+          <div class="field"><label class="label">Full name</label><input class="input" id="euName" value="Deepali Hooda"></div>
+          <div class="field"><label class="label">Email</label><input class="input mono" id="euEmail" value="deepali.hooda@company.com"></div>
+        </div>
+        <div class="field-row mt-4">
+          <div class="field"><label class="label">Role</label>
+            <select class="select" id="euRole"><option>Super admin</option><option>HR admin</option><option>Branch manager</option><option>Sales rep</option><option>Trainer</option><option>Front desk</option></select>
+          </div>
+          <div class="field"><label class="label">Branch</label>
+            <select class="select" id="euBranch"><option>Ashok Vihar</option><option>Gurgaon Sector 102</option><option>Saket</option><option>Noida Sector 62</option><option>Dwarka</option></select>
+          </div>
+        </div>
+        <div class="field-row mt-4">
+          <div class="field"><label class="label">2FA</label>
+            <div class="row gap-2" style="height:38px"><span class="chip green"><span class="dot"></span>Enabled</span><span class="small faint">Authenticator app · 2 devices</span></div>
+          </div>
+          <div class="field"><label class="label">Password</label>
+            <div class="row gap-2"><input class="input" type="password" value="password123" readonly style="max-width:180px"><button class="btn btn-soft" data-toast="Password reset link sent|success|User must change it within 24 hours">Reset</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employment -->
+      <div data-mpane="employment" class="hidden">
+        <div class="field-row">
+          <div class="field"><label class="label">Department</label>
+            <select class="select"><option>Management</option><option>Sales</option><option>Trainers</option><option>Front Desk</option><option>Housekeeping</option><option>Maintenance</option></select>
+          </div>
+          <div class="field"><label class="label">Designation</label><input class="input" value="Regional Manager"></div>
+        </div>
+        <div class="field-row mt-4">
+          <div class="field"><label class="label">Reports to</label>
+            <select class="select"><option>—</option><option>Super Admin</option><option>Jyoti Lamba</option><option>Deepali Hooda</option></select>
+          </div>
+          <div class="field"><label class="label">Employee type</label>
+            <select class="select"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Intern</option></select>
+          </div>
+        </div>
+        <div class="field-row mt-4">
+          <div class="field"><label class="label">Joined on</label><input class="input" type="date" value="2023-02-14"></div>
+          <div class="field"><label class="label">Probation end</label><input class="input" type="date" value="2023-05-14"></div>
+        </div>
+        <div class="banner info mt-4">
+          <span data-bi="info"></span>
+          <div><span class="b-title">Employment history</span><div class="b-text">Joined as Sales rep in Feb 2023 · promoted to Branch manager in Jun 2026 · moved to Management in Aug 2026.</div></div>
+        </div>
+      </div>
+
+      <!-- Org placement -->
+      <div data-mpane="org" class="hidden">
+        <div class="field-row">
+          <div class="field"><label class="label">Home branch</label>
+            <select class="select" id="euBranch2"><option>Ashok Vihar</option><option>Gurgaon Sector 102</option><option>Saket</option><option>Noida Sector 62</option><option>Dwarka</option></select>
+          </div>
+          <div class="field"><label class="label">Additional branches</label>
+            <select class="select"><option>None</option><option>Gurgaon Sector 102</option><option>Saket</option></select>
+          </div>
+        </div>
+        <div class="field mt-4"><label class="label">Reporting line</label>
+          <div class="card card-pad" style="background:var(--surface-2);padding:14px 16px">
+            <div class="org-line">Super Admin · platform owner</div>
+            <div class="org-line sub">└ Jyoti Lamba · Branch manager — Ashok Vihar</div>
+            <div class="org-line sub2">└ <span id="euOrgSelf">Deepali Hooda</span> · Super admin — Ashok Vihar</div>
+          </div>
+        </div>
+        <div class="note mt-3"><span data-ni="info"></span><span class="small muted">Reporting lines drive leave approvals, roster escalation and task assignment defaults.</span></div>
+      </div>
+
+      <!-- Work schedule -->
+      <div data-mpane="schedule" class="hidden">
+        <div class="field-row">
+          <div class="field"><label class="label">Shift</label>
+            <select class="select"><option>General · 9a–6p</option><option>Morning · 6a–2p</option><option>Evening · 2p–10p</option></select>
+          </div>
+          <div class="field"><label class="label">Weekly hours</label><input class="input tnum" value="40"></div>
+        </div>
+        <div class="overline mt-4 mb-3">Upcoming overrides</div>
+        <div class="stack-3">
+          <div class="file-row">
+            <span class="kpi-ico amber" style="width:34px;height:34px" data-kico="calendar"></span>
+            <div class="grow"><div class="strong small">Early close · Diwali eve</div><div class="tiny faint">Shift ends 4:00 PM instead of 6:00 PM</div></div>
+            <span class="chip gray">28 Nov</span>
+          </div>
+          <div class="file-row">
+            <span class="kpi-ico blue" style="width:34px;height:34px" data-kico="timer"></span>
+            <div class="grow"><div class="strong small">Evening cover for Lata Krishnan</div><div class="tiny faint">2:00 PM – 10:00 PM · Saket front desk</div></div>
+            <span class="chip gray">2 Dec</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal -->
+      <div data-mpane="personal" class="hidden">
+        <div class="field-row">
+          <div class="field"><label class="label">Phone</label><input class="input mono" value="+91-9899011223"></div>
+          <div class="field"><label class="label">Emergency contact</label><input class="input mono" placeholder="Name · +91-98xxx" value="Rohit Hooda · +91-9811045566"></div>
+        </div>
+        <div class="field mt-4"><label class="label">Address</label><textarea class="textarea">B-14, Model Town, Phase 2, New Delhi 110009</textarea></div>
+        <div class="field mt-4"><label class="label">Date of birth</label><input class="input" type="date" value="1991-08-02"></div>
+      </div>
+
+      <!-- Face registration -->
+      <div data-mpane="face" class="hidden">
+        <div class="row gap-5" style="align-items:flex-start">
+          <div class="face-ph" data-fp="scan-face"><span>No photo</span></div>
+          <div class="grow">
+            <div class="row gap-2 mb-3"><span class="chip gray" id="faceChip"><span class="dot"></span>Not enrolled</span><span class="small faint">Used by punch kiosks for selfie verification</span></div>
+            <div class="row gap-2">
+              <button class="btn btn-primary" data-toast="Enrollment started|success|Kiosk KIOSK-AV-01 will capture 3 frames on next punch"><span id="efIc"></span>Enroll face</button>
+              <button class="btn btn-ghost" data-toast="Registration cleared|info|Kiosks fall back to PIN verification">Clear registration</button>
+            </div>
+            <div class="note mt-4"><span data-ni="fingerprint"></span><span class="small muted">Face vectors stay on the tenant — never shared across branches or with third parties.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div data-mpane="history" class="hidden">
+        <div class="timeline">
+          <div class="tl-item green"><span class="tl-dot" data-tld="check-circle"></span>
+            <div class="tl-head"><span class="tl-title">Signed in from a new device</span><span class="tl-time">28 Nov · 9:04 AM</span></div>
+            <div class="tl-body">Chrome on Windows · New Delhi, IN · 2FA passed</div>
+          </div>
+          <div class="tl-item accent"><span class="tl-dot" data-tld="shield"></span>
+            <div class="tl-head"><span class="tl-title">Role changed · Branch manager → Super admin</span><span class="tl-time">12 Oct · 5:40 PM</span></div>
+            <div class="tl-body">Changed by Super Admin · console access granted for all modules</div>
+          </div>
+          <div class="tl-item"><span class="tl-dot" data-tld="key"></span>
+            <div class="tl-head"><span class="tl-title">Password reset by admin</span><span class="tl-time">12 Oct · 5:38 PM</span></div>
+            <div class="tl-body">Forced change on next sign-in</div>
+          </div>
+          <div class="tl-item"><span class="tl-dot" data-tld="user"></span>
+            <div class="tl-head"><span class="tl-title">Account created</span><span class="tl-time">14 Feb 2023</span></div>
+            <div class="tl-body">Invited as Sales rep · joined Ashok Vihar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger-soft btn-sm" data-toast="User disabled|error|Sign-in revoked until re-enabled">Disable user</button>
+      <div class="actions"><button class="btn btn-ghost" data-modal-close>Cancel</button><button class="btn btn-primary" data-confirm="Changes saved|Account updated successfully">Save changes</button></div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script>
+/* ---------- inject icons & static content ---------- */
+document.getElementById('logoMark').innerHTML = I('zap', 17);
+document.getElementById('badgeIc').innerHTML = I('shield', 14);
+document.getElementById('collapseIc').innerHTML = I('chevrons-left', 15);
+document.getElementById('burgerIc').innerHTML = I('menu', 18);
+document.getElementById('searchIc').innerHTML = I('search', 15);
+document.getElementById('branchIc').innerHTML = I('building', 14);
+document.getElementById('branchChev').innerHTML = I('chevron-down', 13);
+document.getElementById('bellIc').innerHTML = I('bell', 16);
+document.getElementById('userChev').innerHTML = I('chevron-down', 13);
+document.getElementById('userAv').innerHTML = Data.avatarHtml('Super Admin', 0);
+document.getElementById('userAv2').innerHTML = Data.avatarHtml('Super Admin', 1);
+document.getElementById('neIc').innerHTML = I('user-plus', 15);
+document.getElementById('nuIc').innerHTML = I('user-plus', 15);
+document.getElementById('s1').innerHTML = I('shield-check', 14);
+document.getElementById('s2').innerHTML = I('mail', 14);
+document.getElementById('s3').innerHTML = I('circleSlash', 14);
+document.getElementById('efIc').innerHTML = I('camera', 14);
+var navIcons = { n1:'grid', n2:'users', n3:'key', n4:'plane', n5:'timer', n6:'mail', n7:'kanban', n8:'inbox', n9:'palette', n10:'lock' };
+Object.keys(navIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(navIcons[k], 16.5); });
+var modIcons = { m1:'target', m2:'grid', m3:'kanban', m4:'inbox', m5:'shield', m6:'rocket' };
+Object.keys(modIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(modIcons[k], 13); });
+var fIcons = { f1:'shield', f2:'activity', f3:'building' };
+Object.keys(fIcons).forEach(function (k) { document.getElementById(k).innerHTML = I(fIcons[k], 13); });
+['fc1', 'fc2', 'fc3'].forEach(function (k) { document.getElementById(k).innerHTML = I('chevron-down', 13); });
+document.querySelectorAll('[data-si]').forEach(function (el) { el.innerHTML = I('chevron-down', 12); });
+document.querySelectorAll('[data-mi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-mi'), 15); });
+document.querySelectorAll('[data-kico]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-kico'), 15); });
+document.querySelectorAll('[data-tld]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-tld'), 8); });
+document.querySelectorAll('[data-bi]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-bi'), 15); });
+document.querySelectorAll('[data-ni]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-ni'), 14); });
+document.querySelectorAll('[data-x]').forEach(function (el) { el.innerHTML = I('x', 16); });
+document.querySelectorAll('[data-box="check"]').forEach(function (el) { el.innerHTML = I('check', 11); });
+document.querySelectorAll('[data-lb]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-lb'), 13); });
+document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-art'), 24); });
+document.querySelectorAll('[data-fp]').forEach(function (el) { el.innerHTML = I(el.getAttribute('data-fp'), 22) + '<span>No photo</span>'; });
+
+/* ---------- notifications ---------- */
+(function () {
+  var list = document.getElementById('notifList');
+  var tone = { indigo: ['var(--primary-soft)', 'var(--primary-text)'], red: ['var(--red-bg)', 'var(--red-text)'], green: ['var(--green-bg)', 'var(--green-text)'], amber: ['var(--amber-bg)', 'var(--amber-text)'], blue: ['var(--blue-bg)', 'var(--blue-text)'], purple: ['var(--purple-bg)', 'var(--purple-text)'] };
+  Data.NOTIFICATIONS.admin.forEach(function (n, i) {
+    var t = tone[n.tone] || tone.indigo;
+    list.insertAdjacentHTML('beforeend',
+      '<div class="notif-item' + (i === 0 ? ' unread' : '') + '"><span class="n-ic" style="background:' + t[0] + ';color:' + t[1] + '">' + I(n.ic, 15) + '</span>' +
+      '<div class="grow"><div class="n-t">' + n.t + '</div><div class="n-s">' + n.s + '</div></div><span class="n-time">' + n.time + '</span></div>');
+  });
+})();
+
+/* ---------- render team rows from Data.EMPLOYEES ---------- */
+(function () {
+  var ROLES = ['Super admin', 'HR admin', 'Branch manager', 'Sales rep', 'Trainer', 'Front desk'];
+  var roleChip = { 'Super admin': 'purple', 'HR admin': 'indigo', 'Branch manager': 'blue', 'Sales rep': 'gray', 'Trainer': 'teal', 'Front desk': 'gray' };
+  var statusChip = { 'Active': 'green', 'Invited': 'amber', 'Disabled': 'gray' };
+  var LAST = [['2m ago', 2], ['14m ago', 14], ['42m ago', 42], ['1h ago', 60], ['3h ago', 180], ['7h ago', 420], ['1d ago', 1440], ['3d ago', 4320]];
+  var tbody = document.getElementById('teamRows');
+  var html = Data.EMPLOYEES.map(function (emp, i) {
+    var role = ROLES[i % 6];
+    var ustatus = (i % 8 === 3) ? 'Invited' : (i % 12 === 5 ? 'Disabled' : 'Active');
+    var lastLabel, lastMin;
+    if (ustatus === 'Invited') { lastLabel = '—'; lastMin = 999999; }
+    else if (ustatus === 'Disabled') { lastLabel = '27d ago'; lastMin = 38880; }
+    else { lastLabel = LAST[i % LAST.length][0]; lastMin = LAST[i % LAST.length][1]; }
+    var search = (emp.name + ' ' + emp.email + ' ' + role + ' ' + emp.branch + ' ' + emp.dept).toLowerCase();
+    return '<tr data-row' +
+      ' data-role="' + role + '"' +
+      ' data-status="' + ustatus + '"' +
+      ' data-branch="' + emp.branch + '"' +
+      ' data-search="' + search + '"' +
+      ' data-sort-name="' + emp.name.toLowerCase() + '" data-sort-role="' + role + '" data-sort-branch="' + emp.branch + '" data-sort-last="' + lastMin + '" data-sort-status="' + ustatus + '">' +
+      '<td><div class="row gap-3" style="min-width:200px">' + Data.avatarHtml(emp.name, 0) + '<div class="grow"><div class="cell-main nowrap">' + emp.name + '</div><div class="cell-sub mono nowrap">' + emp.email + '</div></div></div></td>' +
+      '<td><span class="chip ' + roleChip[role] + '"><span class="dot"></span>' + role + '</span></td>' +
+      '<td class="small muted nowrap">' + emp.branch + '</td>' +
+      '<td class="small muted nowrap">' + lastLabel + '</td>' +
+      '<td><span class="chip ' + statusChip[ustatus] + '"><span class="dot"></span>' + ustatus + '</span></td>' +
+      '<td><div class="row-actions">' +
+      '<button class="btn-icon sm" data-tip="Edit user" data-edit-user>' + I('pencil-line', 14) + '</button>' +
+      '<button class="btn-icon sm" data-tip="More" data-toast="Row menu|info|Reset password, resend invite, audit log">' + I('moreV', 14) + '</button>' +
+      '</div></td></tr>';
+  }).join('');
+  tbody.innerHTML = html;
+
+  // tab counts
+  var counts = { __all: 0 };
+  tbody.querySelectorAll('tr[data-row]').forEach(function (r) {
+    var s = r.getAttribute('data-status');
+    counts[s] = (counts[s] || 0) + 1;
+    counts.__all++;
+  });
+  document.querySelectorAll('[data-tab-count]').forEach(function (el) {
+    var k = el.getAttribute('data-tab-count');
+    el.textContent = counts[k] || 0;
+  });
+
+  // edit modal binding
+  function titleCase(s) { return s.replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-edit-user]');
+    if (!btn) return;
+    var tr = btn.closest('tr');
+    var name = titleCase(tr.getAttribute('data-sort-name'));
+    var role = tr.getAttribute('data-role');
+    var branch = tr.getAttribute('data-branch');
+    var email = tr.querySelector('.cell-sub').textContent;
+    document.getElementById('editName').textContent = name;
+    document.getElementById('editEmail').textContent = email;
+    var chip = document.getElementById('editRoleChip');
+    chip.className = 'chip ' + roleChip[role];
+    chip.innerHTML = '<span class="dot"></span>' + role;
+    var av = document.getElementById('editAv');
+    av.outerHTML = '<span id="editAv">' + Data.avatarHtml(name, 3) + '</span>';
+    document.getElementById('euName').value = name;
+    document.getElementById('euEmail').value = email;
+    document.getElementById('euOrgSelf').textContent = name;
+    var roleSel = document.getElementById('euRole'); if (roleSel) roleSel.value = role;
+    var brSel = document.getElementById('euBranch'); if (brSel) brSel.value = branch;
+    var brSel2 = document.getElementById('euBranch2'); if (brSel2) brSel2.value = branch;
+    UI.modal('modal-edit-user', true);
+  });
+
+  // clear filters
+  function clearAll() {
+    ['role', 'status', 'branch'].forEach(function (k) { UI._tables.teamtable.setFilter(k, null); });
+    UI._tables.teamtable.search = ''; var inp = document.querySelector('[data-table-search="teamtable"]'); if (inp) inp.value = '';
+    UI._tables.teamtable.apply();
+  }
+  document.getElementById('clearFilters').addEventListener('click', clearAll);
+  document.getElementById('clearFilters2').addEventListener('click', clearAll);
+})();
+</script>
+<script src="../../assets/js/ui.js"></script>
+<style>
+.face-ph {
+  width: 132px; height: 132px; border-radius: 14px; border: 1.5px dashed var(--border-strong);
+  background: var(--surface-2); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; color: var(--text-3); font-size: 11.5px; font-weight: 600; flex: none;
+}
+.org-line { font-size: 13px; font-weight: 650; }
+.org-line.sub { color: var(--text-2); font-weight: 550; margin-top: 6px; }
+.org-line.sub2 { color: var(--text-2); font-weight: 550; margin-top: 6px; padding-left: 18px; border-left: 1.5px solid var(--border-strong); margin-left: 8px; }
+</style>
+</body>
+</html>
